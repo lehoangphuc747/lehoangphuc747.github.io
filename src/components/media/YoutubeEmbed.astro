@@ -1,0 +1,66 @@
+---
+interface Props {
+    url: string;
+    title: string;
+}
+
+const { url, title } = Astro.props;
+
+// Helper to extract Video ID
+function getYouTubeId(url: string) {
+    const regExp =
+        /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return match && match[2].length === 11 ? match[2] : null;
+}
+
+const videoId = getYouTubeId(url);
+---
+
+{
+    videoId ? (
+        <div class="video-container">
+            <iframe
+                src={`https://www.youtube.com/embed/${videoId}`}
+                title={title}
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+            />
+        </div>
+    ) : (
+        <div class="video-error">
+            <p>Invalid Video URL</p>
+        </div>
+    )
+}
+
+<style>
+    .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+        background-color: #000;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .video-error {
+        padding: var(--spacing-lg);
+        background: var(--color-bg-alt);
+        text-align: center;
+        color: var(--color-text-light);
+        border: 1px dashed var(--color-border);
+    }
+</style>

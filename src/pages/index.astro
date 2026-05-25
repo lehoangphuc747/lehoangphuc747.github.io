@@ -1,11 +1,267 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleCard from "../components/cards/ArticleCard.astro";
+import BookCard from "../components/cards/BookCard.astro";
+import MediaCard from "../components/cards/MediaCard.astro";
+import { getCollection } from "astro:content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Fetch content
+const allArticles = await getCollection("bai-viet");
+const latestArticles = allArticles
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 3);
+
+const allBooks = await getCollection("sach");
+const featuredBooks = allBooks.slice(0, 4);
+
+const allMedia = await getCollection("media");
+const latestMedia = allMedia.slice(0, 2);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Trang Chủ">
+	<!-- Hero Section - Zen Minimalist -->
+	<section class="hero">
+		<div class="container hero-content">
+			<!-- Dharma Wheel Icon -->
+			<svg
+				class="hero-icon"
+				viewBox="0 0 64 64"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+			>
+				<circle cx="32" cy="32" r="28"></circle>
+				<circle cx="32" cy="32" r="8"></circle>
+				<path d="M32 4v20M32 40v20M4 32h20M40 32h20"></path>
+				<path
+					d="M11.4 11.4l14.1 14.1M38.5 38.5l14.1 14.1M11.4 52.6l14.1-14.1M38.5 25.5l14.1-14.1"
+				></path>
+			</svg>
+
+			<h1 class="hero-title">Pháp Học - Pháp Hành - Pháp Thành</h1>
+			<p class="hero-subtitle">
+				Lưu trữ tài liệu tu học cá nhân trên con đường Giác Ngộ
+			</p>
+		</div>
+	</section>
+
+	<!-- Latest Articles -->
+	<section class="section">
+		<div class="container">
+			<header class="section-header">
+				<h2 class="section-title">Bài Viết Mới Nhất</h2>
+			</header>
+			{
+				latestArticles.length > 0 ? (
+					<div class="grid-articles">
+						{latestArticles.map((article) => (
+							<ArticleCard article={article} />
+						))}
+					</div>
+				) : (
+					<p class="empty-state">Chưa có bài viết nào.</p>
+				)
+			}
+			<footer class="section-footer">
+				<a href="/bai-viet" class="btn btn-ghost">
+					Xem tất cả bài viết →
+				</a>
+			</footer>
+		</div>
+	</section>
+
+	<!-- Featured Books -->
+	<section class="section section-alt">
+		<div class="container">
+			<header class="section-header text-center">
+				<h2 class="section-title">Tủ Sách Kinh Điển</h2>
+			</header>
+			{
+				featuredBooks.length > 0 ? (
+					<div class="grid-books">
+						{featuredBooks.map((book) => (
+							<BookCard book={book} />
+						))}
+					</div>
+				) : (
+					<p class="empty-state text-center">Đang cập nhật sách...</p>
+				)
+			}
+			<footer class="section-footer text-center">
+				<a href="/sach" class="btn btn-primary"> Vào thư viện sách </a>
+			</footer>
+		</div>
+	</section>
+
+	<!-- Latest Media -->
+	<section class="section">
+		<div class="container">
+			<header class="section-header">
+				<h2 class="section-title">Pháp Thoại & Nhạc Thiền</h2>
+			</header>
+			{
+				latestMedia.length > 0 ? (
+					<div class="grid-media">
+						{latestMedia.map((item) => (
+							<MediaCard media={item} />
+						))}
+					</div>
+				) : (
+					<p class="empty-state">Chưa có media nào.</p>
+				)
+			}
+			<footer class="section-footer">
+				<a href="/media" class="btn btn-ghost">
+					Xem tất cả pháp thoại →
+				</a>
+			</footer>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	/* ==========================================
+	   Hero Section - Zen Minimalist
+	   ========================================== */
+	.hero {
+		padding: var(--spacing-4xl) 0;
+		text-align: center;
+		background-color: var(--color-bg);
+	}
+
+	.hero-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-lg);
+		max-width: 800px;
+	}
+
+	.hero-icon {
+		width: 64px;
+		height: 64px;
+		color: var(--color-saffron);
+		stroke-width: 1;
+	}
+
+	.hero-title {
+		font-size: var(--text-4xl);
+		font-weight: var(--font-semibold);
+		color: var(--color-text);
+		letter-spacing: -0.02em;
+		margin: 0;
+	}
+
+	.hero-subtitle {
+		font-size: var(--text-xl);
+		color: var(--color-text-light);
+		max-width: 600px;
+		margin: 0;
+		line-height: var(--leading-relaxed);
+	}
+
+	/* Responsive Hero */
+	@media (min-width: 640px) {
+		.hero-title {
+			font-size: var(--text-5xl);
+		}
+	}
+
+	/* ==========================================
+	   Section Styles
+	   ========================================== */
+	.section {
+		padding: var(--spacing-3xl) 0;
+	}
+
+	.section-alt {
+		background-color: var(--color-bg-alt);
+	}
+
+	.section-header {
+		margin-bottom: var(--spacing-xl);
+	}
+
+	.section-title {
+		font-size: var(--text-2xl);
+		font-weight: var(--font-semibold);
+		color: var(--color-text);
+		margin: 0;
+	}
+
+	.section-footer {
+		margin-top: var(--spacing-xl);
+	}
+
+	/* ==========================================
+	   Grids - Generous Spacing for Zen
+	   ========================================== */
+	.grid-articles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: var(--spacing-xl);
+	}
+
+	.grid-books {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+		gap: var(--spacing-xl);
+		justify-items: center;
+	}
+
+	.grid-media {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+		gap: var(--spacing-xl);
+	}
+
+	/* Responsive Grids */
+	@media (max-width: 480px) {
+		.grid-media {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* ==========================================
+	   Media Items
+	   ========================================== */
+	.media-item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-md);
+	}
+
+	.media-info {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-xs);
+	}
+
+	.media-title {
+		font-family: var(--font-heading);
+		font-size: var(--text-lg);
+		font-weight: var(--font-medium);
+		color: var(--color-text);
+		margin: 0;
+	}
+
+	.media-author {
+		font-size: var(--text-sm);
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+
+	/* ==========================================
+	   Utilities
+	   ========================================== */
+	.empty-state {
+		color: var(--color-text-muted);
+		font-style: italic;
+		padding: var(--spacing-xl);
+		text-align: center;
+	}
+
+	.text-center {
+		text-align: center;
+	}
+</style>

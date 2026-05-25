@@ -1,0 +1,106 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MediaCard from "../../components/cards/MediaCard.astro";
+
+const allMedia = await getCollection("media");
+---
+
+<BaseLayout title="Pháp Thoại & Nhạc Thiền">
+    <section class="page-hero">
+        <div class="container">
+            <!-- Bell Icon -->
+            <svg
+                class="page-icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+            >
+                <path d="M24 4v4"></path>
+                <path
+                    d="M24 8c-8 0-14 6-14 14v8c0 2-2 4-4 4h36c-2 0-4-2-4-4v-8c0-8-6-14-14-14z"
+                ></path>
+                <circle cx="24" cy="40" r="4"></circle>
+            </svg>
+
+            <h1 class="page-title">Pháp Thoại & Nhạc Thiền</h1>
+            <p class="page-intro">
+                Nghe pháp thoại và âm nhạc Phật giáo để nuôi dưỡng tâm hồn
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            {
+                allMedia.length > 0 ? (
+                    <div class="grid-media">
+                        {allMedia.map((item) => (
+                            <MediaCard media={item} />
+                        ))}
+                    </div>
+                ) : (
+                    <p class="empty-state">Chưa có pháp thoại nào.</p>
+                )
+            }
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    /* Page Hero */
+    .page-hero {
+        padding: var(--spacing-3xl) 0;
+        text-align: center;
+        background-color: var(--color-bg-alt);
+    }
+
+    .page-icon {
+        width: 48px;
+        height: 48px;
+        color: var(--color-saffron);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .page-title {
+        font-size: var(--text-4xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: 0 0 var(--spacing-sm);
+    }
+
+    .page-intro {
+        font-size: var(--text-lg);
+        color: var(--color-text-light);
+        margin: 0;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Media Grid */
+    .section {
+        padding: var(--spacing-3xl) 0;
+    }
+
+    .grid-media {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: var(--spacing-xl);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: var(--spacing-2xl);
+        color: var(--color-text-muted);
+        font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+        .grid-media {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

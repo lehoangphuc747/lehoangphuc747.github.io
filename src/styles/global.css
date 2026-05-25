@@ -1,0 +1,494 @@
+/* 
+  PhucPhatPhap - Zen Minimalist Buddhist Design System
+  =====================================================
+  Target: U30-U40 users seeking serene, accessible experience
+  Philosophy: Less is more. Embrace emptiness. Let content breathe.
+*/
+
+/* ============================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   ============================================ */
+:root {
+  /* --- Colors: Traditional Buddhist Palette --- */
+  
+  /* Primary - Deep Burgundy (Buddhist robe) */
+  --color-primary: #8B1538;
+  --color-primary-dark: #6B1028;
+  --color-primary-light: #A52048;
+  
+  /* Accent - Warm Saffron (Monk's robe) */
+  --color-saffron: #D4A017;
+  --color-saffron-light: #E8B832;
+  --color-saffron-dark: #B8890F;
+  
+  /* Accent 2 - Lotus Pink (Soft feminine energy) */
+  --color-lotus: #E8A5A5;
+  --color-lotus-light: #F2C4C4;
+  
+  /* Backgrounds - Warm Paper Tones */
+  --color-bg: #FAF8F3;           /* Rice Paper - Main background */
+  --color-bg-alt: #F2EFE9;       /* Soft Beige - Section backgrounds */
+  --color-bg-card: #FFFFFF;      /* Pure White - Cards */
+  
+  /* Text Colors */
+  --color-text: #1A1A1A;         /* Charcoal - Primary text */
+  --color-text-light: #6B6B6B;   /* Grey - Secondary text */
+  --color-text-muted: #8B8B8B;   /* Muted - Meta text */
+  
+  /* Borders & Dividers */
+  --color-border: #D9D4CC;       /* Light Taupe */
+  --color-border-light: #E8E4DD; /* Very light border */
+  
+  /* --- Typography: Lora + Raleway --- */
+  --font-heading: 'Lora', 'Georgia', serif;
+  --font-body: 'Raleway', 'Segoe UI', sans-serif;
+  
+  /* Font Sizes - Modular Scale (1.25 ratio) */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  
+  /* --- Spacing: Generous for Zen Breathing --- */
+  --spacing-xs: 0.25rem;  /* 4px */
+  --spacing-sm: 0.5rem;   /* 8px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2.5rem;   /* 40px */
+  --spacing-2xl: 4rem;    /* 64px */
+  --spacing-3xl: 6rem;    /* 96px */
+  --spacing-4xl: 8rem;    /* 128px */
+  
+  /* --- Layout --- */
+  --container-width: 1200px;
+  --container-narrow: 800px;
+  --container-wide: 1400px;
+  
+  /* --- Effects --- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.1);
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions - Smooth & Calm */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   2. DARK MODE SUPPORT
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1A1816;
+    --color-bg-alt: #242220;
+    --color-bg-card: #2A2826;
+    
+    --color-text: #F5F3EF;
+    --color-text-light: #A8A4A0;
+    --color-text-muted: #7A7672;
+    
+    --color-border: #3D3B38;
+    --color-border-light: #333130;
+    
+    /* Adjust accent colors for dark mode */
+    --color-saffron: #E8B832;
+    --color-primary: #C42050;
+  }
+}
+
+/* ============================================
+   3. BASE RESET & DEFAULTS
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   4. TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+}
+
+h1 {
+  font-size: var(--text-4xl);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+strong, b {
+  font-weight: var(--font-semibold);
+}
+
+em, i {
+  font-style: italic;
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+/* ============================================
+   5. IMAGES & MEDIA
+   ============================================ */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+img {
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   6. LAYOUT UTILITIES
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+}
+
+.container-wide {
+  max-width: var(--container-wide);
+}
+
+/* Section spacing for zen breathing */
+.section {
+  padding: var(--spacing-3xl) 0;
+}
+
+.section-hero {
+  padding: var(--spacing-4xl) 0;
+}
+
+/* ============================================
+   7. TEXT UTILITIES
+   ============================================ */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--color-primary); }
+.text-saffron { color: var(--color-saffron); }
+.text-muted { color: var(--color-text-muted); }
+.text-light { color: var(--color-text-light); }
+
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+
+/* ============================================
+   8. INTERACTIVE STATES
+   ============================================ */
+/* All clickable elements should have pointer cursor */
+button,
+[role="button"],
+.clickable,
+a {
+  cursor: pointer;
+}
+
+/* Focus states for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-saffron);
+  color: var(--color-text);
+}
+
+/* ============================================
+   9. TABLE STYLES - Zen Aesthetic
+   ============================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spacing-lg) 0;
+  font-size: var(--text-sm);
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+thead {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+}
+
+th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+}
+
+td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+  line-height: var(--leading-relaxed);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) {
+  background-color: var(--color-bg-alt);
+}
+
+tr:hover {
+  background-color: rgba(212, 160, 23, 0.06);
+}
+
+/* ============================================
+   10. BUTTON STYLES
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  line-height: 1;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  min-height: 44px; /* Touch target */
+  min-width: 44px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-saffron {
+  background-color: var(--color-saffron);
+  color: var(--color-text);
+}
+
+.btn-saffron:hover {
+  background-color: var(--color-saffron-dark);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Link button (text only) */
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  padding: var(--spacing-sm);
+  font-weight: var(--font-medium);
+}
+
+.btn-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* ============================================
+   11. CARD STYLES - Base
+   ============================================ */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   12. SCREEN READER ONLY
+   ============================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   13. RESPONSIVE BREAKPOINTS
+   ============================================ */
+/* Mobile first approach */
+/* sm: 640px, md: 768px, lg: 1024px, xl: 1280px */
+
+@media (min-width: 640px) {
+  h1 { font-size: var(--text-5xl); }
+  .section { padding: var(--spacing-3xl) 0; }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-hero { padding: var(--spacing-4xl) 0; }
+}

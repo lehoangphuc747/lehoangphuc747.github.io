@@ -1,0 +1,120 @@
+---
+interface Props {
+    size?: number;
+    color?: string;
+    class?: string;
+}
+
+const {
+    size = 48,
+    color = "currentColor",
+    class: className = "",
+} = Astro.props;
+---
+
+<svg
+    class={`dharma-wheel ${className}`}
+    width={size}
+    height={size}
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <!-- Outer Ring -->
+    <circle cx="50" cy="50" r="45" stroke={color} stroke-width="4" fill="none"
+    ></circle>
+
+    <!-- Inner Ring -->
+    <circle cx="50" cy="50" r="35" stroke={color} stroke-width="3" fill="none"
+    ></circle>
+
+    <!-- Center Hub -->
+    <circle cx="50" cy="50" r="8" stroke={color} stroke-width="3" fill="none"
+    ></circle>
+
+    <!-- Center Dot -->
+    <circle cx="50" cy="50" r="3" fill={color}></circle>
+
+    <!-- 8 Spokes -->
+    <!-- Top -->
+    <line
+        x1="50"
+        y1="15"
+        x2="50"
+        y2="42"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Bottom -->
+    <line
+        x1="50"
+        y1="58"
+        x2="50"
+        y2="85"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Left -->
+    <line
+        x1="15"
+        y1="50"
+        x2="42"
+        y2="50"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Right -->
+    <line
+        x1="58"
+        y1="50"
+        x2="85"
+        y2="50"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+
+    <!-- Diagonal Spokes -->
+    <!-- Top-Right -->
+    <line
+        x1="75.25"
+        y1="24.75"
+        x2="55.66"
+        y2="44.34"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Bottom-Right -->
+    <line
+        x1="75.25"
+        y1="75.25"
+        x2="55.66"
+        y2="55.66"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Bottom-Left -->
+    <line
+        x1="24.75"
+        y1="75.25"
+        x2="44.34"
+        y2="55.66"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+    <!-- Top-Left -->
+    <line
+        x1="24.75"
+        y1="24.75"
+        x2="44.34"
+        y2="44.34"
+        stroke={color}
+        stroke-width="3"
+        stroke-linecap="round"></line>
+</svg>
+
+<style>
+    .dharma-wheel {
+        display: inline-block;
+        vertical-align: middle;
+    }
+</style>

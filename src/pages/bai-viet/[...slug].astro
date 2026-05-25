@@ -1,0 +1,309 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+
+export async function getStaticPaths() {
+    const articles = await getCollection("bai-viet");
+    return articles.map((entry) => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, date, author, cover, description, tags } = entry.data;
+
+// Format date for display
+const formattedDate = date.toLocaleDateString("vi-VN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+});
+---
+
+<BaseLayout title={title} description={description}>
+    <article class="article-detail">
+        <!-- Article Header -->
+        <header class="article-header">
+            {
+                cover && (
+                    <div class="cover-wrapper">
+                        <Image
+                            src={cover}
+                            alt={title}
+                            width={1200}
+                            height={600}
+                            class="article-cover"
+                        />
+                    </div>
+                )
+            }
+
+            <div class="container header-content">
+                <!-- Meta Info -->
+                <div class="article-meta">
+                    <time datetime={date.toISOString()} class="meta-date">
+                        {formattedDate}
+                    </time>
+                    {
+                        author && (
+                            <>
+                                <span class="meta-divider">·</span>
+                                <span class="meta-author">{author}</span>
+                            </>
+                        )
+                    }
+                </div>
+
+                <!-- Title -->
+                <h1 class="article-title">{title}</h1>
+
+                <!-- Tags -->
+                {
+                    tags && tags.length > 0 && (
+                        <div class="article-tags">
+                            {tags.map((tag) => (
+                                <span class="tag">{tag}</span>
+                            ))}
+                        </div>
+                    )
+                }
+            </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="container article-container">
+            <div class="article-content">
+                <Content />
+            </div>
+
+            <!-- Back Link -->
+            <footer class="article-footer">
+                <a href="/bai-viet" class="btn btn-ghost">
+                    ← Xem thêm bài viết
+                </a>
+            </footer>
+        </div>
+    </article>
+</BaseLayout>
+
+<style>
+    /* ==========================================
+       Article Detail
+       ========================================== */
+    .article-detail {
+        padding-bottom: var(--spacing-3xl);
+    }
+
+    /* Header */
+    .article-header {
+        text-align: center;
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    .cover-wrapper {
+        background-color: var(--color-bg-alt);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .article-cover {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: cover;
+    }
+
+    .header-content {
+        max-width: 800px;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+    }
+
+    .meta-date {
+        color: var(--color-saffron);
+        font-weight: var(--font-medium);
+    }
+
+    .meta-divider {
+        color: var(--color-border);
+    }
+
+    .article-title {
+        font-size: var(--text-4xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        line-height: var(--leading-tight);
+        margin: 0 0 var(--spacing-lg);
+    }
+
+    @media (min-width: 640px) {
+        .article-title {
+            font-size: var(--text-5xl);
+        }
+    }
+
+    .article-tags {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .tag {
+        background-color: var(--color-bg-alt);
+        color: var(--color-text-light);
+        padding: var(--spacing-xs) var(--spacing-md);
+        border-radius: var(--radius-full);
+        font-size: var(--text-sm);
+    }
+
+    /* Container */
+    .article-container {
+        max-width: 720px;
+    }
+
+    /* ==========================================
+       Article Content - Prose Styles
+       ========================================== */
+    .article-content {
+        font-size: var(--text-lg);
+        line-height: var(--leading-relaxed);
+        color: var(--color-text);
+    }
+
+    /* Paragraphs */
+    .article-content :global(p) {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* Headings */
+    .article-content :global(h2) {
+        font-family: var(--font-heading);
+        font-size: var(--text-2xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: var(--spacing-2xl) 0 var(--spacing-lg);
+    }
+
+    .article-content :global(h3) {
+        font-family: var(--font-heading);
+        font-size: var(--text-xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: var(--spacing-xl) 0 var(--spacing-md);
+    }
+
+    .article-content :global(h2)::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 2px;
+        background-color: var(--color-saffron);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    /* Lists */
+    .article-content :global(ul),
+    .article-content :global(ol) {
+        margin: var(--spacing-lg) 0;
+        padding-left: var(--spacing-xl);
+    }
+
+    .article-content :global(li) {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    /* Blockquotes */
+    .article-content :global(blockquote) {
+        border-left: 3px solid var(--color-saffron);
+        padding-left: var(--spacing-lg);
+        margin: var(--spacing-xl) 0;
+        font-style: italic;
+        color: var(--color-text-light);
+    }
+
+    /* Strong */
+    .article-content :global(strong) {
+        font-weight: var(--font-semibold);
+        color: var(--color-primary);
+    }
+
+    /* Links */
+    .article-content :global(a) {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-decoration-color: var(--color-saffron);
+        text-underline-offset: 3px;
+    }
+
+    .article-content :global(a:hover) {
+        color: var(--color-primary-dark);
+    }
+
+    /* Images */
+    .article-content :global(img) {
+        border-radius: var(--radius-md);
+        margin: var(--spacing-xl) 0;
+    }
+
+    /* Poem / Thơ */
+    .article-content :global(.poem) {
+        white-space: pre-line;
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        line-height: 2.2;
+        text-align: center;
+        color: var(--color-text);
+        margin: var(--spacing-lg) 0;
+    }
+
+    .article-content :global(.poem strong) {
+        color: var(--color-primary-dark);
+        font-weight: var(--font-semibold);
+    }
+
+    .article-content :global(.poem.highlight) {
+        background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+        border-radius: var(--radius-md);
+        border-top: 2px solid var(--color-saffron);
+        border-bottom: 2px solid var(--color-saffron);
+        padding: var(--spacing-lg) var(--spacing-xl);
+        color: var(--color-primary-dark);
+    }
+
+    /* Verse / Kệ / Thơ */
+    .article-content :global(.verse) {
+        text-align: center;
+        padding: var(--spacing-lg) var(--spacing-xl);
+        margin: var(--spacing-lg) 0;
+        background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+        border-radius: var(--radius-md);
+        border-top: 2px solid var(--color-saffron);
+        border-bottom: 2px solid var(--color-saffron);
+    }
+
+    .article-content :global(.verse p) {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        line-height: 2.2;
+        color: var(--color-primary-dark);
+        margin-bottom: 0;
+    }
+
+    /* Footer */
+    .article-footer {
+        margin-top: var(--spacing-2xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border-light);
+    }
+</style>

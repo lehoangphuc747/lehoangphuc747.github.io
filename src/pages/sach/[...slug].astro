@@ -1,0 +1,360 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+
+export async function getStaticPaths() {
+    const books = await getCollection("sach");
+    return books.map((entry) => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { title, author, cover, description, totalChapters } = entry.data;
+const { Content } = await entry.render();
+
+// Fetch chapters for this book
+const allChapters = await getCollection("chuong");
+
+const bookChapters = allChapters.filter((chapter) => {
+    const refId =
+        typeof chapter.data.bookId === "string"
+            ? chapter.data.bookId
+            : chapter.data.bookId.id;
+    return refId === entry.slug;
+});
+
+const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={title} description={description}>
+    <section class="book-hero">
+        <div class="container book-hero-grid">
+            <!-- Book Cover -->
+            <aside class="book-sidebar">
+                <div class="book-cover-wrapper">
+                    <Image
+                        src={cover}
+                        alt={title}
+                        width={300}
+                        height={450}
+                        class="book-cover"
+                    />
+                </div>
+            </aside>
+
+            <!-- Book Info -->
+            <div class="book-info">
+                <h1 class="book-title">{title}</h1>
+                <p class="book-author">{author}</p>
+                {description && <p class="book-desc">{description}</p>}
+                <div class="book-meta">
+                    <span class="meta-item">
+                        <svg
+                            class="meta-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                        >
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path
+                                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                            ></path>
+                        </svg>
+                        {totalChapters} chương
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section book-content">
+        <div class="container">
+            <!-- Book Introduction -->
+            {
+                Content && (
+                    <div class="book-intro prose">
+                        <Content />
+                    </div>
+                )
+            }
+
+            <!-- Chapter List -->
+            <div class="chapter-section">
+                <h2 class="section-title">
+                    <svg
+                        class="section-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    >
+                        <path d="M4 6h16M4 12h16M4 18h12"></path>
+                    </svg>
+                    Mục Lục
+                </h2>
+
+                {
+                    sortedChapters.length > 0 ? (
+                        <ol class="chapter-list">
+                            {sortedChapters.map((chapter) => (
+                                <li>
+                                    <a
+                                        href={`/chuong/${chapter.slug}`}
+                                        class="chapter-link"
+                                    >
+                                        <span class="chapter-number">
+                                            {chapter.data.order}
+                                        </span>
+                                        <span class="chapter-title">
+                                            {chapter.data.title}
+                                        </span>
+                                        <svg
+                                            class="arrow-icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path d="M9 18l6-6-6-6" />
+                                        </svg>
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    ) : (
+                        <p class="empty-state">
+                            Chưa có chương nào được cập nhật.
+                        </p>
+                    )
+                }
+            </div>
+
+            <!-- Back to Books -->
+            <footer class="section-footer">
+                <a href="/sach" class="btn btn-ghost">
+                    ← Quay lại thư viện sách
+                </a>
+            </footer>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    /* ==========================================
+       Book Hero
+       ========================================== */
+    .book-hero {
+        background-color: var(--color-bg-alt);
+        padding: var(--spacing-3xl) 0;
+    }
+
+    .book-hero-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: var(--spacing-2xl);
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .book-hero-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+
+    /* Book Cover */
+    .book-cover-wrapper {
+        position: sticky;
+        top: calc(var(--spacing-lg) + 60px);
+    }
+
+    .book-cover {
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    @media (max-width: 768px) {
+        .book-cover {
+            margin: 0 auto;
+            max-width: 200px;
+        }
+        .book-cover-wrapper {
+            position: static;
+        }
+    }
+
+    /* Book Info */
+    .book-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .book-title {
+        font-size: var(--text-4xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        line-height: var(--leading-tight);
+        margin: 0;
+    }
+
+    .book-author {
+        font-size: var(--text-lg);
+        color: var(--color-primary);
+        font-style: italic;
+        margin: 0;
+    }
+
+    .book-desc {
+        font-size: var(--text-lg);
+        color: var(--color-text-light);
+        line-height: var(--leading-relaxed);
+        margin: 0;
+        max-width: 600px;
+    }
+
+    .book-meta {
+        display: flex;
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-sm);
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+    }
+
+    .meta-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* ==========================================
+       Book Content
+       ========================================== */
+    .book-content {
+        padding: var(--spacing-3xl) 0;
+    }
+
+    .book-intro {
+        margin-bottom: var(--spacing-2xl);
+        padding-bottom: var(--spacing-2xl);
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    /* Prose styles for rendered markdown */
+    .prose :global(p) {
+        line-height: var(--leading-relaxed);
+        margin-bottom: var(--spacing-md);
+    }
+
+    /* ==========================================
+       Chapter Section
+       ========================================== */
+    .chapter-section {
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-size: var(--text-2xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .section-icon {
+        width: 24px;
+        height: 24px;
+        color: var(--color-saffron);
+    }
+
+    /* Chapter List */
+    .chapter-list {
+        list-style: none;
+        counter-reset: chapter;
+    }
+
+    .chapter-link {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
+        background-color: var(--color-bg-card);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-sm);
+        transition: all var(--transition-fast);
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .chapter-link:hover {
+        background-color: var(--color-bg-alt);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .chapter-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background-color: var(--color-saffron);
+        color: var(--color-text);
+        font-weight: var(--font-semibold);
+        font-size: var(--text-sm);
+        border-radius: var(--radius-full);
+        flex-shrink: 0;
+    }
+
+    .chapter-title {
+        flex: 1;
+        font-size: var(--text-base);
+        color: var(--color-text);
+    }
+
+    .chapter-link:hover .chapter-title {
+        color: var(--color-primary);
+    }
+
+    .arrow-icon {
+        width: 16px;
+        height: 16px;
+        color: var(--color-text-muted);
+        transition: transform var(--transition-fast);
+    }
+
+    .chapter-link:hover .arrow-icon {
+        transform: translateX(4px);
+        color: var(--color-primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: var(--spacing-2xl);
+        color: var(--color-text-muted);
+        font-style: italic;
+        background-color: var(--color-bg-alt);
+        border-radius: var(--radius-md);
+    }
+
+    /* Footer */
+    .section-footer {
+        margin-top: var(--spacing-2xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border-light);
+    }
+</style>

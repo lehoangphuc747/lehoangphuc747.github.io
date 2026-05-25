@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start *)",
+      "Bash(git config *)",
+      "Bash(curl -L -o \"/d/A Web/PhucPhatPhap/src/assets/bai-viet/chu-thien-cao-ngu-tang-khong.jpg\" \"https://scontent-icn2-1.xx.fbcdn.net/v/t39.30808-6/703997468_26971699002491881_7404797804011660211_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Kq5ic749wVYQ7kNvwGZIWGt&_nc_oc=Adq3kHuELF2e2TuJCyujYjeCFjLe3UEsyzyMe2y9bzqGw7Sn2S7UgwcSkxyjy4q3yDQ&_nc_zt=23&_nc_ht=scontent-icn2-1.xx&_nc_gid=l8QkWpCJrepHklb9KRIsEw&_nc_ss=7b2a8&oh=00_Af7zjmbBt9H7UT5dHUSNYl0-NgAUw3wkyNgHg319TMV1TQ&oe=6A1A1EAE\")",
+      "Bash(curl -L -o \"/d/A Web/PhucPhatPhap/src/assets/bai-viet/co-that-chi-can-tin-vao-dieu-tot-dep.jpg\" \"https://scontent-icn2-1.xx.fbcdn.net/v/t39.30808-6/703954287_26967543776240737_1432666493243808035_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_ohc=6PULOmILIDEQ7kNvwGUi5ee&_nc_oc=Ado7YyhxJnO2J12j0v0EHX7GMyuEn-C_fBsrrue07dKitZblUe9qZtvFLLhwW2EShLM&_nc_zt=23&_nc_ht=scontent-icn2-1.xx&_nc_gid=GkFYq5yN0YCfVQ-y0mDLeg&_nc_ss=7b2a8&oh=00_Af7VS-vphzSWZvDgnZEv7MGNNX0l73pZ3XU2KNKUskyvlw&oe=6A1A175C\")",
+      "Bash(npx wrangler *)",
+      "Bash(npm run *)",
+      "Bash(curl *)"
+    ]
+  }
+}

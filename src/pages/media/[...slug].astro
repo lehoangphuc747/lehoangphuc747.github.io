@@ -1,0 +1,194 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import YoutubeEmbed from "../../components/media/YoutubeEmbed.astro";
+
+export async function getStaticPaths() {
+    const media = await getCollection("media");
+    return media.map((entry) => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, url, author, description } = entry.data;
+---
+
+<BaseLayout title={title} description={description}>
+    <article class="media-detail">
+        <!-- Video Section -->
+        <section class="video-section">
+            <div class="container">
+                <YoutubeEmbed url={url} title={title} />
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="content-section">
+            <div class="container content-container">
+                <!-- Header -->
+                <header class="media-header">
+                    <h1 class="media-title">{title}</h1>
+                    <div class="media-meta">
+                        <span class="meta-author">
+                            <svg
+                                class="meta-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                                ></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            {author}
+                        </span>
+                    </div>
+                    {description && <p class="media-desc">{description}</p>}
+                </header>
+
+                <!-- Body Content -->
+                <div class="media-content">
+                    <Content />
+                </div>
+
+                <!-- Back Link -->
+                <footer class="media-footer">
+                    <a href="/media" class="btn btn-ghost">
+                        ← Xem thêm pháp thoại
+                    </a>
+                </footer>
+            </div>
+        </section>
+    </article>
+</BaseLayout>
+
+<style>
+    /* ==========================================
+       Video Section
+       ========================================== */
+    .video-section {
+        background-color: #000;
+        padding: var(--spacing-lg) 0;
+    }
+
+    .video-section .container {
+        max-width: 960px;
+    }
+
+    /* ==========================================
+       Content Section
+       ========================================== */
+    .content-section {
+        padding: var(--spacing-2xl) 0;
+    }
+
+    .content-container {
+        max-width: 720px;
+    }
+
+    /* Header */
+    .media-header {
+        margin-bottom: var(--spacing-2xl);
+        padding-bottom: var(--spacing-xl);
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .media-title {
+        font-size: var(--text-3xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: 0 0 var(--spacing-md);
+        line-height: var(--leading-tight);
+    }
+
+    @media (min-width: 640px) {
+        .media-title {
+            font-size: var(--text-4xl);
+        }
+    }
+
+    .media-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .meta-author {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-size: var(--text-base);
+        color: var(--color-saffron);
+        font-weight: var(--font-medium);
+    }
+
+    .meta-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .media-desc {
+        font-size: var(--text-lg);
+        color: var(--color-text-light);
+        margin: 0;
+        line-height: var(--leading-relaxed);
+    }
+
+    /* Content */
+    .media-content {
+        font-size: var(--text-lg);
+        line-height: var(--leading-relaxed);
+        color: var(--color-text);
+    }
+
+    .media-content :global(p) {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .media-content :global(h2) {
+        font-family: var(--font-heading);
+        font-size: var(--text-2xl);
+        font-weight: var(--font-semibold);
+        margin: var(--spacing-2xl) 0 var(--spacing-lg);
+    }
+
+    .media-content :global(h2)::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 2px;
+        background-color: var(--color-saffron);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .media-content :global(blockquote) {
+        border-left: 3px solid var(--color-saffron);
+        padding-left: var(--spacing-lg);
+        margin: var(--spacing-xl) 0;
+        font-style: italic;
+        color: var(--color-text-light);
+    }
+
+    .media-content :global(ul),
+    .media-content :global(ol) {
+        margin: var(--spacing-lg) 0;
+        padding-left: var(--spacing-xl);
+    }
+
+    .media-content :global(li) {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    /* Footer */
+    .media-footer {
+        margin-top: var(--spacing-2xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border-light);
+    }
+</style>

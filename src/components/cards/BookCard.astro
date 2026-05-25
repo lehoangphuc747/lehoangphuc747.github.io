@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    book: CollectionEntry<"sach">;
+}
+
+const { book } = Astro.props;
+const { title, author, cover } = book.data;
+---
+
+<a href={`/sach/${book.slug}`} class="book-card">
+    <div class="book-cover-wrapper">
+        <Image
+            src={cover}
+            alt={title}
+            width={300}
+            height={450}
+            class="book-cover"
+        />
+        <!-- Subtle glow effect on hover -->
+        <div class="book-glow"></div>
+    </div>
+    <div class="book-info">
+        <h3 class="book-title">{title}</h3>
+        <p class="book-author">{author}</p>
+    </div>
+</a>
+
+<style>
+    .book-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-md);
+        text-align: center;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    /* Book Cover */
+    .book-cover-wrapper {
+        position: relative;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: box-shadow var(--transition-base);
+    }
+
+    .book-card:hover .book-cover-wrapper {
+        box-shadow: var(--shadow-lg);
+    }
+
+    .book-cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+    }
+
+    /* Subtle glow on hover */
+    .book-glow {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            transparent 0%,
+            rgba(212, 160, 23, 0.1) 50%,
+            transparent 100%
+        );
+        opacity: 0;
+        transition: opacity var(--transition-base);
+        pointer-events: none;
+    }
+
+    .book-card:hover .book-glow {
+        opacity: 1;
+    }
+
+    /* Book Info */
+    .book-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .book-title {
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: 0;
+        line-height: var(--leading-tight);
+        transition: color var(--transition-fast);
+    }
+
+    .book-card:hover .book-title {
+        color: var(--color-primary);
+    }
+
+    .book-author {
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+        font-style: italic;
+        margin: 0;
+    }
+</style>

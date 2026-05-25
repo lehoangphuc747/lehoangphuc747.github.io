@@ -1,0 +1,58 @@
+---
+import Header from "../components/common/Header.astro";
+import Footer from "../components/common/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const { title, description = "Lưu trữ tài liệu Phật học - Phúc Phật Pháp" } =
+    Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+
+        <!-- Fonts: Lora (Serif) + Raleway (Sans) for Zen Aesthetic -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap&subset=vietnamese"
+            rel="stylesheet"
+        />
+
+        <!-- Theme Color -->
+        <meta name="theme-color" content="#FAF8F3" />
+
+        <title>{title} | Phúc Phật Pháp</title>
+    </head>
+    <body>
+        <div class="layout-wrapper">
+            <Header />
+            <main class="site-main">
+                <slot />
+            </main>
+            <Footer />
+        </div>
+    </body>
+</html>
+
+<style>
+    .layout-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    .site-main {
+        flex: 1;
+        padding-top: var(--spacing-lg);
+    }
+</style>

@@ -1,0 +1,119 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <!-- Lotus Divider -->
+        <div class="footer-divider">
+            <svg class="lotus-icon" viewBox="0 0 48 24" fill="none">
+                <path
+                    d="M24 4c-4 6-12 8-12 14 0 2 2 4 4 4 2-4 6-8 8-12 2 4 6 8 8 12 2 0 4-2 4-4 0-6-8-8-12-14z"
+                    fill="currentColor"
+                    opacity="0.2"></path>
+                <path
+                    d="M24 2c-3 5-8 7-8 12 0 2 1 3 2 3 2-4 5-7 6-10 1 3 4 6 6 10 1 0 2-1 2-3 0-5-5-7-8-12z"
+                    fill="currentColor"
+                    opacity="0.5"></path>
+            </svg>
+        </div>
+
+        <!-- Footer Content -->
+        <div class="footer-content">
+            <p class="footer-text">"Pháp Học - Pháp Hành - Pháp Thành"</p>
+            <p class="footer-copyright">
+                &copy; {year} Phúc Phật Pháp — Lưu trữ tài liệu Phật giáo cá nhân
+            </p>
+        </div>
+
+        <!-- Footer Links -->
+        <nav class="footer-nav">
+            <a href="/bai-viet">Bài Viết</a>
+            <span class="divider">•</span>
+            <a href="/sach">Sách</a>
+            <span class="divider">•</span>
+            <a href="/media">Pháp Thoại</a>
+        </nav>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        background-color: var(--color-bg-alt);
+        padding: var(--spacing-2xl) 0 var(--spacing-xl);
+        margin-top: var(--spacing-3xl);
+        text-align: center;
+    }
+
+    .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-lg);
+    }
+
+    /* Lotus Divider */
+    .footer-divider {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .lotus-icon {
+        width: 48px;
+        height: 24px;
+        color: var(--color-saffron);
+    }
+
+    /* Footer Content */
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .footer-text {
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        font-style: italic;
+        color: var(--color-text-light);
+    }
+
+    .footer-copyright {
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+    }
+
+    /* Footer Navigation */
+    .footer-nav {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-sm);
+    }
+
+    .footer-nav a {
+        font-size: var(--text-sm);
+        font-weight: var(--font-medium);
+        color: var(--color-text-light);
+        transition: color var(--transition-fast);
+    }
+
+    .footer-nav a:hover {
+        color: var(--color-primary);
+    }
+
+    .divider {
+        color: var(--color-border);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+        .footer-nav {
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .divider {
+            display: none;
+        }
+    }
+</style>

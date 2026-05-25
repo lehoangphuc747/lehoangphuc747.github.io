@@ -1,0 +1,392 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+    const chapters = await getCollection("chuong");
+    return chapters.map((entry) => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { title, bookId, part, order } = entry.data;
+const { Content } = await entry.render();
+
+// Get book info for breadcrumb
+const book = await getEntry("sach", bookId.id); // bookId is reference with { collection, id }
+---
+
+<BaseLayout title={`${title} - ${book.data.title}`}>
+    <div class="reader-container container">
+        <nav class="breadcrumb">
+            <a href="/sach">Sách</a> &rsaquo;
+            <a href={`/sach/${book.slug}`}>{book.data.title}</a> &rsaquo;
+            <span class="current">{title}</span>
+        </nav>
+
+        <article class="chapter-content-wrapper">
+            <header class="chapter-header text-center">
+                {part && <span class="part-title">{part}</span>}
+                <h1 class="chapter-title">{title}</h1>
+            </header>
+
+            <div class="prose">
+                <Content />
+            </div>
+
+            <!-- Simple Navigation Links (Could be improved with logic to find prev/next) -->
+            <div class="chapter-nav">
+                <a href={`/sach/${book.slug}`} class="btn-link"
+                    >&larr; Về Mục Lục</a
+                >
+            </div>
+        </article>
+    </div>
+</BaseLayout>
+
+<style>
+    /* ==========================================
+       Reader Container
+       ========================================== */
+    .reader-container {
+        max-width: 720px;
+        padding-bottom: var(--spacing-3xl);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-xl);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.3em;
+    }
+
+    .breadcrumb a {
+        color: var(--color-text-light);
+        transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover {
+        color: var(--color-primary);
+    }
+
+    .breadcrumb .current {
+        color: var(--color-text);
+        font-weight: var(--font-medium);
+    }
+
+    /* ==========================================
+       Chapter Header
+       ========================================== */
+    .chapter-header {
+        margin-bottom: var(--spacing-2xl);
+        padding-bottom: var(--spacing-xl);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .part-title {
+        display: inline-block;
+        font-family: var(--font-heading);
+        color: var(--color-saffron);
+        font-size: var(--text-sm);
+        font-weight: var(--font-medium);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: var(--spacing-sm);
+        background: color-mix(in srgb, var(--color-saffron) 10%, transparent);
+        padding: var(--spacing-xs) var(--spacing-md);
+        border-radius: var(--radius-full);
+    }
+
+    .chapter-title {
+        font-size: var(--text-4xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        line-height: var(--leading-tight);
+        margin: 0;
+    }
+
+    @media (min-width: 640px) {
+        .chapter-title {
+            font-size: var(--text-5xl);
+        }
+    }
+
+    /* ==========================================
+       Prose Content Styles
+       ========================================== */
+    .prose {
+        font-family: var(--font-body);
+        font-size: var(--text-lg);
+        line-height: var(--leading-relaxed);
+        color: var(--color-text);
+    }
+
+    /* Paragraphs */
+    .prose :global(p) {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* Headings */
+    .prose :global(h2) {
+        font-family: var(--font-heading);
+        font-size: var(--text-2xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: var(--spacing-2xl) 0 var(--spacing-lg);
+    }
+
+    .prose :global(h2)::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 2px;
+        background-color: var(--color-saffron);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .prose :global(h3) {
+        font-family: var(--font-heading);
+        font-size: var(--text-xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: var(--spacing-xl) 0 var(--spacing-md);
+    }
+
+    .prose :global(h4) {
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--color-text-light);
+        margin: var(--spacing-lg) 0 var(--spacing-md);
+    }
+
+    /* Lists */
+    .prose :global(ul),
+    .prose :global(ol) {
+        margin: var(--spacing-lg) 0;
+        padding-left: var(--spacing-xl);
+    }
+
+    .prose :global(li) {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .prose :global(li strong) {
+        color: var(--color-primary);
+    }
+
+    /* Blockquotes — kinh văn, lời nguyện */
+    .prose :global(blockquote) {
+        border-left: 3px solid var(--color-saffron);
+        padding: var(--spacing-md) var(--spacing-lg);
+        margin: var(--spacing-xl) 0;
+        background: color-mix(in srgb, var(--color-saffron) 5%, transparent);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        font-style: italic;
+        color: var(--color-text-light);
+    }
+
+    .prose :global(blockquote p) {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .prose :global(blockquote p:last-child) {
+        margin-bottom: 0;
+    }
+
+    .prose :global(blockquote h3) {
+        font-style: normal;
+        color: var(--color-primary-dark);
+        margin-top: 0;
+    }
+
+    /* Strong / Bold */
+    .prose :global(strong) {
+        font-weight: var(--font-semibold);
+        color: var(--color-primary);
+    }
+
+    /* Emphasis */
+    .prose :global(em) {
+        color: var(--color-text-light);
+    }
+
+    /* Links */
+    .prose :global(a) {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-decoration-color: var(--color-saffron);
+        text-underline-offset: 3px;
+        transition: color 0.2s;
+    }
+
+    .prose :global(a:hover) {
+        color: var(--color-primary-dark);
+    }
+
+    /* Horizontal Rules — ngăn cách các bước */
+    .prose :global(hr) {
+        border: none;
+        height: 1px;
+        background: var(--color-border);
+        margin: var(--spacing-2xl) 0;
+    }
+
+    /* Tables */
+    .prose :global(table) {
+        width: 100%;
+        border-collapse: collapse;
+        margin: var(--spacing-lg) 0;
+        font-size: var(--text-base);
+    }
+
+    .prose :global(th),
+    .prose :global(td) {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 1px solid var(--color-border);
+        text-align: left;
+    }
+
+    .prose :global(th) {
+        background: var(--color-bg-alt);
+        font-weight: var(--font-semibold);
+    }
+
+    /* Images */
+    .prose :global(img) {
+        border-radius: var(--radius-md);
+        margin: var(--spacing-xl) 0;
+    }
+
+    /* ==========================================
+       Mantra / Kinh Văn Section
+       ========================================== */
+    .prose :global(.mantra) {
+        background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--color-saffron) 6%, transparent),
+            color-mix(in srgb, var(--color-primary) 4%, transparent)
+        );
+        border: 1px solid color-mix(in srgb, var(--color-saffron) 20%, transparent);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+        margin: var(--spacing-xl) 0;
+    }
+
+    .prose :global(.mantra h3) {
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--color-primary-dark);
+        letter-spacing: 0.03em;
+        margin: 0 0 var(--spacing-lg);
+        padding-bottom: var(--spacing-md);
+        border-bottom: 1px solid color-mix(in srgb, var(--color-saffron) 25%, transparent);
+    }
+
+    .prose :global(.mantra h3)::before {
+        display: none;
+    }
+
+    .prose :global(.mantra p) {
+        font-family: 'Noto Serif', var(--font-heading), serif;
+        font-size: 1.15rem;
+        line-height: 2.1;
+        text-align: left;
+        color: var(--color-text);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* ==========================================
+       Prayer / Lời Nguyện Section
+       ========================================== */
+    .prose :global(.prayer) {
+        border-left: 3px solid var(--color-saffron);
+        padding: var(--spacing-md) var(--spacing-lg);
+        margin: var(--spacing-lg) 0;
+        background: color-mix(in srgb, var(--color-saffron) 5%, transparent);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .prose :global(.prayer p) {
+        font-family: var(--font-heading);
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--color-text);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .prose :global(.prayer p:last-child) {
+        margin-bottom: 0;
+    }
+
+    /* ==========================================
+       Verse / Kệ Section
+       ========================================== */
+    .prose :global(.verse) {
+        text-align: center;
+        padding: var(--spacing-lg) var(--spacing-xl);
+        margin: var(--spacing-lg) 0;
+        background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+        border-radius: var(--radius-md);
+        border-top: 2px solid var(--color-saffron);
+        border-bottom: 2px solid var(--color-saffron);
+    }
+
+    .prose :global(.verse p) {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        line-height: 2.2;
+        color: var(--color-primary-dark);
+        margin-bottom: 0;
+    }
+
+    /* ==========================================
+       Instruction / Hành Động
+       ========================================== */
+    .prose :global(.instruction) {
+        display: flex;
+        align-items: baseline;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md) var(--spacing-lg);
+        margin: var(--spacing-lg) 0;
+        background: var(--color-bg-alt);
+        border-radius: var(--radius-md);
+        font-size: 0.95rem;
+        color: var(--color-text-light);
+        line-height: 1.7;
+    }
+
+    .prose :global(.instruction)::before {
+        content: "🪷";
+        flex-shrink: 0;
+    }
+
+    /* ==========================================
+       Subtitle
+       ========================================== */
+    .prose :global(.subtitle) {
+        text-align: center;
+        font-style: italic;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* ==========================================
+       Chapter Navigation
+       ========================================== */
+    .chapter-nav {
+        margin-top: var(--spacing-2xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border);
+        text-align: center;
+    }
+</style>

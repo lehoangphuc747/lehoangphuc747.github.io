@@ -1,0 +1,110 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/cards/ArticleCard.astro";
+
+const allArticles = await getCollection("bai-viet");
+const sortedArticles = allArticles.sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Bài Viết">
+    <section class="page-hero">
+        <div class="container">
+            <!-- Dharma Wheel Icon -->
+            <svg
+                class="page-icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+            >
+                <circle cx="24" cy="24" r="20"></circle>
+                <circle cx="24" cy="24" r="5"></circle>
+                <path d="M24 4v15M24 29v15M4 24h15M29 24h15"></path>
+                <path
+                    d="M9.8 9.8l10.6 10.6M27.6 27.6l10.6 10.6M9.8 38.2l10.6-10.6M27.6 20.4l10.6-10.6"
+                ></path>
+            </svg>
+
+            <h1 class="page-title">Bài Viết</h1>
+            <p class="page-intro">
+                Chia sẻ về Phật học, tu tập và con đường giác ngộ
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            {
+                sortedArticles.length > 0 ? (
+                    <div class="grid-articles">
+                        {sortedArticles.map((article) => (
+                            <ArticleCard article={article} />
+                        ))}
+                    </div>
+                ) : (
+                    <p class="empty-state">Chưa có bài viết nào.</p>
+                )
+            }
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    /* Page Hero */
+    .page-hero {
+        padding: var(--spacing-3xl) 0;
+        text-align: center;
+        background-color: var(--color-bg-alt);
+    }
+
+    .page-icon {
+        width: 48px;
+        height: 48px;
+        color: var(--color-saffron);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .page-title {
+        font-size: var(--text-4xl);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        margin: 0 0 var(--spacing-sm);
+    }
+
+    .page-intro {
+        font-size: var(--text-lg);
+        color: var(--color-text-light);
+        margin: 0;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Articles Grid */
+    .section {
+        padding: var(--spacing-3xl) 0;
+    }
+
+    .grid-articles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: var(--spacing-xl);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: var(--spacing-2xl);
+        color: var(--color-text-muted);
+        font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+        .grid-articles {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
