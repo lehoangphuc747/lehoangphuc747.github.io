@@ -2,7 +2,7 @@
 title: "Thẻ Bài Gỗ Trong Đình Cổ — Câu Chuyện Về Vị Quan Hàng Ma Và Bảy Vong Phó Tướng"
 description: "Câu chuyện tâm linh rùng rợn về những thẻ bài gỗ bí ẩn ẩn giấu dưới mái ngói đình cổ, lời cảnh cáo của vong quỷ và cái giá phải trả khi xúc phạm điều thiêng liêng."
 date: 2026-05-26
-author: "Dinglang"
+author: "Dinglang Food and Horror"
 source: "https://youtu.be/-esFoupaK8I"
 tags: ["chuyện ma", "tâm linh", "đình cổ", "thầy pháp", "hàng ma phục yêu", "nhân quả"]
 ---
