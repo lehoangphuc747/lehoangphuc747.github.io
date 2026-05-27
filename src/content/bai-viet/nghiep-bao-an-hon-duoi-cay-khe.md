@@ -3,7 +3,7 @@ title: "Nghiệp Báo Và Oan Hồn Dưới Cây Khế"
 date: 2026-05-27
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/V6npCf2QsgU"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/nghiep-bao-an-hon-duoi-cay-khe.jpg
 description: "Câu chuyện về bà O Huyền ở Huế, vì lòng tham mà đầu độc chính con gái ruột để chiếm đoạt năm cây vàng — và cái giá phải trả khi nghiệp báo trổ ngày về trên hai con trâu."
 tags: ["Tâm Linh", "Nghiệp Báo", "Oan Hồn", "Phật Pháp", "Kể Chuyện"]
 ---

@@ -3,7 +3,7 @@ title: "Nhà Khoa Học Bị Đồng Ám — Bài Học Từ Người Thầy Ph�
 date: 2026-05-27
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/esvBXAgIY7k"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/nha-khoa-hoc-bi-dong-am.jpg
 description: "Một nhà khoa học Anh Quốc nghiên cứu tâm linh châu Á bị đồng ám suốt nhiều năm, nằm trong bệnh viện tâm thần tại Việt Nam. Chỉ có người thầy pháp mới giúp ông trở lại."
 tags: ["Tâm Linh", "Đồng Ám", "Thầy Pháp", "Bệnh Viện Tâm Thần", "Kể Chuyện"]
 ---

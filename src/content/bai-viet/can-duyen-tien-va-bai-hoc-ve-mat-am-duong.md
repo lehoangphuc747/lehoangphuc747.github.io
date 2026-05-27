@@ -3,7 +3,7 @@ title: "Căn Duyên Tiên Và Bài Học Về Mắt Âm Dương"
 date: 2026-05-27
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/ryxux8XUlqk"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/can-duyen-tien-va-bai-hoc-ve-mat-am-duong.jpg
 description: "Câu chuyện về một người có quan khí, sở hữu Mắt Âm Dương nhưng chưa biết cách bảo vệ bản thân — và bài học về việc gặp ma mà không biết là ma."
 tags: ["Tâm Linh", "Nhân Quả", "Căn Duyên", "Mắt Âm Dương", "Kể Chuyện"]
 ---

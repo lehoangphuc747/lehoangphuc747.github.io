@@ -3,7 +3,7 @@ title: "Khách Sạn Ma — Khi Lòng Tham Đè Lên Nỗi Sợ"
 date: 2026-05-28
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/aglzoXmcO-M"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/khach-san-ma.jpg
 description: "Cô Loan lấy chồng nghèo, gia đình cho khách sạn — nhưng khách sạn đó từng có gia đình bốn người chết cháy. Chồng cô quyết định nhận, và cái giá phải trả bắt đầu."
 tags: ["Tâm Linh", "Khách Sạn Ma", "Chết Cháy", "Nghiệp Báo", "Kể Chuyện"]
 ---

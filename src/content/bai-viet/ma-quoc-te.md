@@ -3,7 +3,7 @@ title: "Ma Quỷ Quốc Tế — Khi Người Ta Mang Theo Thế Lực Từ Xa"
 date: 2026-05-28
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/IZeJ8tx00j0"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/ma-quoc-te.jpg
 description: "Ông cụ giao báo gặp thầy pháp, hai người đàm đạo về khoa học và tâm linh. Nhưng phía sau cuộc trò chuyện đó là câu chuyện về những loài quỷ không thuộc về châu Á."
 tags: ["Tâm Linh", "Ma Quỷ Quốc Tế", "Phi Nhân", "Khoa Học", "Kể Chuyện"]
 ---

@@ -3,7 +3,7 @@ title: "Vật Thờ Ngoại Quốc — Cái Giá Phải Trả Khi Mua Đồ Tâm
 date: 2026-05-27
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/7GWPP9rHWmo"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/vat-tho-ngoai-quoc-cai-gia-phai-tra.jpg
 description: "Câu chuyện về anh rể mua vật thờ ngoại quốc về nhà để trêu đùa, nhưng thứ anh nhận lại không phải tiếng cười mà là sự mất mát không thể bù đắp."
 tags: ["Tâm Linh", "Nhân Quả", "Vật Thờ", "Phong Thủy", "Kể Chuyện"]
 ---

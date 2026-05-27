@@ -3,7 +3,7 @@ title: "Rừng Thiêng Nước Độc — Bí Ẩn Về Những Người Mất T
 date: 2026-05-27
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/PsRFuEVo_LU"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/rung-thieng-nuoc-doc.jpg
 description: "Gia đình chuyển lên vùng kinh tế mới gần rừng, liên tục có người mất tích. Khi tìm đến thầy pháp, họ phát hiện ra rằng rừng thiêng có luật riêng — và con người không nên xâm phạm."
 tags: ["Tâm Linh", "Rừng Thiêng", "Phong Thủy", "Mất Tích", "Kể Chuyện"]
 ---

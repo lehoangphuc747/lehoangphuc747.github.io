@@ -3,7 +3,7 @@ title: "Ma Gỗ Vào Ngón Tay — Khi Nghiệp Báo Tự Tìm Đến Thầy Ph�
 date: 2026-05-28
 author: "Dinglang Food and Horror"
 source: "https://youtu.be/Q0UImP6KGgI"
-cover: ../../assets/bai-viet/nghiep-la-gi.jpg
+cover: ../../assets/bai-viet/ma-go-vao-ngon-tay.jpg
 description: "Ngón tay sưng phù, thuốc trụ sinh không khỏi, bác sĩ bảo phải cắt. Nhưng ayuda đến từ một người phụ nữ dân tộc bán đồ tre trên thuyền — và bà ấy biết chính xác con ma gỗ nào đang ẩn náu."
 tags: ["Tâm Linh", "Nghiệp Báo", "Thầy Pháp", "Ma Gỗ", "Kể Chuyện"]
 ---
