@@ -2,6 +2,7 @@
 title: "Bùa Lỗ Bàng Và Người Có Căn Số — Câu Chuyện Từ Xứ Người"
 description: "Câu chuyện về Duy — một thanh niên sinh năm 1999 tại Đức, người có căn số tâm linh từ nhỏ, gắn liền với duyên nghiệp của gia đình và bùa Lỗ Bàng mà mẹ anh từng mắc phải."
 date: 2026-05-28
+cover: ../../assets/bai-viet/bua-lo-bang-va-nguoi-co-can-so.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/ZInkK06ADY0"
 tags: ["căn số", "bùa lỗ bàng", "tâm linh", "gia đình", "duyên nghiệp"]

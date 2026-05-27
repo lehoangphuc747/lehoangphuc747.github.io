@@ -2,6 +2,7 @@
 title: "Người Con Gái Công Giáo Và Hành Trình Khám Phá Căn Số"
 description: "Câu chuyện về Uyên — một cô gái sinh năm 2000, lớn lên trong gia đình Công giáo thuần thành, người đã trải qua những trải nghiệm tâm linh bất ngờ trong đại dịch COVID-19."
 date: 2026-05-28
+cover: ../../assets/bai-viet/nguoi-con-gai-cong-giao-co-can-so.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/lm_Id7HIMjs"
 tags: ["căn số", "công giáo", "tâm linh", "covid-19", "đức tin"]

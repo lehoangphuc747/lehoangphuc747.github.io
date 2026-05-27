@@ -2,6 +2,7 @@
 title: "Em Thảo — Người Có Căn Tai Tâm Linh Từ Nhỏ"
 description: "Câu chuyện về Thảo — một người phụ nữ sinh ra tại Đà Nẵng, lớn lên tại Texas, người có căn tai tâm linh từ nhỏ với khả năng mơ thấy trước tương lai và cảm nhận được thế giới tâm linh."
 date: 2026-05-28
+cover: ../../assets/bai-viet/thao-nguoi-co-can-tai-tam-linh.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/lNax0QRBZ-k"
 tags: ["căn số", "tai tâm linh", "mơ báo", "tâm linh", "đà nẵng", "mỹ"]

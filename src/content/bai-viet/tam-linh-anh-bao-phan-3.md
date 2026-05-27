@@ -1,6 +1,7 @@
 ---
 title: "Hành Trình Tâm Linh Của Anh Bảo — Phần 3: Khi Quá Khứ Đuổi Theo Hiện Tại"
 date: 2026-05-28
+cover: ../../assets/bai-viet/tam-linh-anh-bao-phan-3.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/PdFQsptv21A"
 description: "Phần 3 của hành trình tâm linh anh Bảo — khi những trải nghiệm tâm linh từ thời thơ ấu đuổi theo vào đời sống hiện tại."

@@ -1,6 +1,7 @@
 ---
 title: "Ông Nội Hy Sinh Tại Thành Cổ Quảng Trị — Điềm Báo Tâm Linh Từ Cõi Âm"
 date: 2026-05-28
+cover: ../../assets/bai-viet/ong-noi-hy-sinh-quang-tri.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/T2_WfbCsIkE"
 description: "Câu chuyện về người ông nội hy sinh tại Thành Cổ Quảng Trị và những điềm báo tâm linh mà gia đình nhận được từ cõi âm."

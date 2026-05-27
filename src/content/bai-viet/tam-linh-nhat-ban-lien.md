@@ -1,6 +1,7 @@
 ---
 title: "Sống Ở Nhật Bản Và Những Cuộc Gặp Ma — Trải Nghiệm Tâm Linh Của Em Liên"
 date: 2026-05-28
+cover: ../../assets/bai-viet/tam-linh-nhat-ban-lien.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/c-W1yJ21TU4"
 description: "Câu chuyện về Liên — cô gái Việt Nam sang Nhật Bản du học và trải qua những trải nghiệm tâm linh đáng sợ sau khi bạn thân qua đời."

@@ -2,6 +2,7 @@
 title: "Phật Mẫu Và Những Câu Chuyện Tâm Linh Từ Thời Xưa"
 description: "Bốn câu chuyện tâm linh từ thời xưa, trong đó có câu chuyện về Phật Mẫu — một nữ tu sĩ tâm linh được ngưỡng mộ tại Quận Tư cách đây hơn 40 năm."
 date: 2026-05-28
+cover: ../../assets/bai-viet/phat-mau-va-nhung-cau-chuyen-tam-linh.jpg
 author: "Nguyễn Nguyễn"
 source: "https://youtu.be/sCSqycxZQS0"
 tags: ["phật mẫu", "tâm linh", "tín ngưỡng", "việt nam", "truyền thống"]
