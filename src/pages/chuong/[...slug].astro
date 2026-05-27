@@ -16,6 +16,19 @@ const { Content } = await entry.render();
 
 // Get book info for breadcrumb
 const book = await getEntry("sach", bookId.id); // bookId is reference with { collection, id }
+
+// Get all chapters of this book sorted by order
+const allChapters = await getCollection("chuong", ({ data }) => {
+    return data.bookId.id === bookId.id;
+});
+allChapters.sort((a, b) => a.data.order - b.data.order);
+
+// Find current chapter index
+const currentIndex = allChapters.findIndex((c) => c.slug === entry.slug);
+
+// Previous and next chapters
+const prevChapter = currentIndex > 0 ? allChapters[currentIndex - 1] : null;
+const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentIndex + 1] : null;
 ---
 
 <BaseLayout title={`${title} - ${book.data.title}`}>
@@ -36,11 +49,52 @@ const book = await getEntry("sach", bookId.id); // bookId is reference with { co
                 <Content />
             </div>
 
-            <!-- Simple Navigation Links (Could be improved with logic to find prev/next) -->
+            <!-- Chapter Navigation -->
             <div class="chapter-nav">
-                <a href={`/sach/${book.slug}`} class="btn-link"
-                    >&larr; Về Mục Lục</a
-                >
+                {
+                    prevChapter ? (
+                        <a href={`/chuong/${prevChapter.slug}`} class="nav-btn prev-btn">
+                            <span class="nav-arrow">&larr;</span>
+                            <div class="nav-text-wrapper">
+                                <span class="nav-label">Chương trước</span>
+                                <span class="nav-title" title={prevChapter.data.title}>{prevChapter.data.title}</span>
+                            </div>
+                        </a>
+                    ) : (
+                        <div class="nav-btn disabled">
+                            <span class="nav-arrow">&larr;</span>
+                            <div class="nav-text-wrapper">
+                                <span class="nav-label">Chương trước</span>
+                                <span class="nav-title">Đầu sách</span>
+                            </div>
+                        </div>
+                    )
+                }
+
+                <a href={`/sach/${book.slug}`} class="nav-btn toc-btn" title="Về Mục Lục">
+                    <span class="toc-icon">🪷</span>
+                    <span class="nav-label">Mục lục</span>
+                </a>
+
+                {
+                    nextChapter ? (
+                        <a href={`/chuong/${nextChapter.slug}`} class="nav-btn next-btn">
+                            <div class="nav-text-wrapper text-right">
+                                <span class="nav-label">Chương tiếp</span>
+                                <span class="nav-title" title={nextChapter.data.title}>{nextChapter.data.title}</span>
+                            </div>
+                            <span class="nav-arrow">&rarr;</span>
+                        </a>
+                    ) : (
+                        <div class="nav-btn disabled">
+                            <div class="nav-text-wrapper text-right">
+                                <span class="nav-label">Chương tiếp</span>
+                                <span class="nav-title">Hết sách</span>
+                            </div>
+                            <span class="nav-arrow">&rarr;</span>
+                        </div>
+                    )
+                }
             </div>
         </article>
     </div>
@@ -384,9 +438,118 @@ const book = await getEntry("sach", bookId.id); // bookId is reference with { co
        Chapter Navigation
        ========================================== */
     .chapter-nav {
-        margin-top: var(--spacing-2xl);
+        margin-top: var(--spacing-3xl);
         padding-top: var(--spacing-xl);
         border-top: 1px solid var(--color-border);
-        text-align: center;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
+    .nav-btn {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-card);
+        color: var(--color-text-light);
+        text-decoration: none;
+        transition: all 0.25s ease;
+        min-width: 0;
+    }
+
+    .nav-btn:hover:not(.disabled) {
+        border-color: var(--color-saffron);
+        color: var(--color-primary);
+        background: color-mix(in srgb, var(--color-saffron) 5%, transparent);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        background: transparent;
+    }
+
+    .toc-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-sm) var(--spacing-lg);
+        background: var(--color-bg-alt);
+    }
+    
+    .toc-icon {
+        font-size: var(--text-lg);
+    }
+
+    .nav-text-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .nav-label {
+        font-size: var(--text-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text-muted);
+        font-weight: var(--font-medium);
+    }
+
+    .nav-title {
+        font-family: var(--font-heading);
+        font-size: var(--text-sm);
+        font-weight: var(--font-semibold);
+        color: var(--color-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-arrow {
+        font-size: var(--text-lg);
+        color: var(--color-text-muted);
+        transition: transform 0.2s ease;
+    }
+
+    .prev-btn:hover .nav-arrow {
+        transform: translateX(-3px);
+        color: var(--color-primary);
+    }
+
+    .next-btn:hover .nav-arrow {
+        transform: translateX(3px);
+        color: var(--color-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .chapter-nav {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-sm);
+        }
+        
+        .toc-btn {
+            order: -1;
+            flex-direction: row;
+            padding: var(--spacing-sm);
+        }
+        
+        .nav-title {
+            white-space: normal;
+        }
     }
 </style>
