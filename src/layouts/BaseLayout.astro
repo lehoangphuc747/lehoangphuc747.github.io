@@ -1,6 +1,7 @@
 ---
 import Header from "../components/common/Header.astro";
 import Footer from "../components/common/Footer.astro";
+import ScrollToTop from "../components/common/ScrollToTop.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -42,6 +43,7 @@ const { title, description = "Lưu trữ tài liệu Phật học - Phúc Phật
             </main>
             <Footer />
         </div>
+        <ScrollToTop />
     </body>
 </html>
 

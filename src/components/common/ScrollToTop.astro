@@ -1,0 +1,122 @@
+---
+// src/components/common/ScrollToTop.astro
+---
+
+<button id="scroll-to-top" class="scroll-btn" aria-label="Cuộn lên đầu trang" title="Cuộn lên đầu trang">
+  <svg class="scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<style>
+  .scroll-btn {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    z-index: 99;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    
+    /* Smooth transitions for fade, slide, and hover animations */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px) scale(0.9);
+    transition: 
+      opacity var(--transition-base),
+      transform var(--transition-base),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .scroll-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .scroll-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform var(--transition-fast);
+  }
+
+  /* Hover & Active Effects */
+  .scroll-btn:hover:not(:active) {
+    background-color: color-mix(in srgb, var(--color-saffron) 8%, var(--color-bg-card));
+    border-color: var(--color-saffron);
+    color: var(--color-primary-dark);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .scroll-btn:hover .scroll-icon {
+    transform: translateY(-2px);
+  }
+
+  .scroll-btn:active {
+    transform: translateY(-1px) scale(0.95);
+    background-color: color-mix(in srgb, var(--color-saffron) 15%, var(--color-bg-card));
+  }
+
+  /* Focus indicator for accessibility */
+  .scroll-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /* Fade out on print */
+  @media print {
+    .scroll-btn {
+      display: none !important;
+    }
+  }
+
+  /* Responsive adjustment for small screens */
+  @media (max-width: 640px) {
+    .scroll-btn {
+      bottom: var(--spacing-md);
+      right: var(--spacing-md);
+      width: 42px;
+      height: 42px;
+    }
+    
+    .scroll-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+</style>
+
+<script>
+  const scrollBtn = document.getElementById('scroll-to-top');
+
+  if (scrollBtn) {
+    // Show button when scrolled down past 400px
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    // Smooth scroll to top on click
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+</script>
