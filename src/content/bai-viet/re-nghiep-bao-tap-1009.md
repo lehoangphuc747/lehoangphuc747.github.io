@@ -1,7 +1,7 @@
 ---
 title: "Rễ Nghiệp Báo: Câu chuyện về một gia nghiệp lụn bại"
 date: 2024-01-20
-author: "Dinglang Food And Horror"
+author: "Dinglang Food and Horror"
 source: "https://www.youtube.com/watch?v=kp9MuE4TzcQ"
 cover: ../../assets/bai-viet/re-nghiep-bao-tap-1009.webp
 description: "Câu chuyện người thật việc thật về một gia đình có truyền thống bán hủ tiếu mì lâu đời ở Sài Gòn — và cách quả báo của sát sanh đã âm thầm phá hủy cả một cơ đồ chỉ từ một lời nói vô tình."

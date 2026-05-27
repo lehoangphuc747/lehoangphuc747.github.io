@@ -1,7 +1,7 @@
 ---
 title: "Quỉ Nhi: Khi tượng Phật chứa hồn đứa trẻ chết yểu"
 date: 2024-01-22
-author: "Dinglang Food And Horror"
+author: "Dinglang Food and Horror"
 source: "https://youtu.be/zGwStSZbe9Q"
 cover: ../../assets/bai-viet/qui-nhi-tap-1588.webp
 description: "Câu chuyện về một mạnh thường quân sưu tầm pháp bảo, vô tình mang về nhà một pho tượng đá ngọc tuyệt đẹp - nhưng đó là cốt một đứa bé chết lưu hai trăm năm trước, hóa thạch và bị tạc thành tượng Phật."

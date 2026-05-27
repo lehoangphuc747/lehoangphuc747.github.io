@@ -1,7 +1,7 @@
 ---
 title: "Thánh Cốt Miếu Âm: Khi không phải đình miếu nào cũng là thờ thần"
 date: 2024-01-21
-author: "Dinglang Food And Horror"
+author: "Dinglang Food and Horror"
 source: "https://youtu.be/uFbsazsKubU"
 cover: ../../assets/bai-viet/thanh-cot-mieu-am-tap-1594.webp
 description: "Câu chuyện về một người chị kết nghĩa với thánh cốt ở Đài Loan để cứu chồng - và hành trình lần ngược lịch sử về một loại miếu âm thờ cốt người được phong thánh từ thời nhà Minh."

@@ -1,7 +1,7 @@
 ---
 title: "Âm Binh Ngã Tư Đường: Định Thần Phù và sự thật về tà thuật"
 date: 2024-01-23
-author: "Dinglang Food And Horror"
+author: "Dinglang Food and Horror"
 source: "https://youtu.be/j69j_H7H1FE"
 cover: ../../assets/bai-viet/am-binh-nga-tu-duong-tap-1580.webp
 description: "Câu chuyện về một gia đình bị thảm sát bằng âm binh ngã tư đường - và lý giải về Định Thần Phù, một tà thuật cổ dùng thai chết lưu để gạt cốt lính chết trận làm việc cho thầy pháp tà đạo."

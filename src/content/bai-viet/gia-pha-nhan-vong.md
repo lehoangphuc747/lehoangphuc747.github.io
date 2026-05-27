@@ -1,9 +1,9 @@
 ---
-title: "Gia Phú Nhận Vong — Bài Học Về Sát Sanh Và Hóa Giải Nghiệp Quả Nhãn Tiền"
+title: "Gia Phá Nhân Vong — Bài Học Về Sát Sanh Và Hóa Giải Nghiệp Quả Nhãn Tiền"
 description: "Câu chuyện nhân quả sâu sắc về nghiệp báo sát sanh, hành trình vượt qua nghịch cảnh hiếm muộn nhờ kinh Địa Tạng, và những báo ứng nhãn tiền kỳ lạ khó giải thích."
 date: 2026-05-27
 author: "Dinglang Food and Horror"
-cover: ../../assets/bai-viet/gia-phu-nhan-vong.webp
+cover: ../../assets/bai-viet/gia-pha-nhan-vong.webp
 source: "https://youtu.be/VU1HbK4EL7U"
 tags: ["chuyện ma", "tâm linh", "nhân quả", "sát sanh", "kinh địa tạng", "báo ứng"]
 ---
@@ -17,7 +17,7 @@ Nhân quả vốn không phải là điều để đe dọa, mà là tấm gươ
 
 ## Nỗi Đau Hiếm Muộn Và Lời Cầu Khấn Nơi Đền Cổ
 
-Trong hành trình hơn mười năm lập nghiệp của kênh Đinh Lag, có một người trợ lý thân cận luôn đồng hành cùng người dẫn chuyện. Vợ chồng người trợ lý này cưới nhau đã lâu nhưng rơi vào cảnh hiếm muộn, khát khao có một mụn con để ẵm bồng nhưng y học hiện đại đành buông tay do điều kiện sức khỏe lẫn kinh tế không cho phép. Nỗi đau ấy âm ỉ kéo dài, khiến không khí gia đình lúc nào cũng trĩu nặng.
+Trong hành trình hơn mười năm lập nghiệp của kênh Dinglang, có một người trợ lý thân cận luôn đồng hành cùng người dẫn chuyện. Vợ chồng người trợ lý này cưới nhau đã lâu nhưng rơi vào cảnh hiếm muộn, khát khao có một mụn con để ẵm bồng nhưng y học hiện đại đành buông tay do điều kiện sức khỏe lẫn kinh tế không cho phép. Nỗi đau ấy âm ỉ kéo dài, khiến không khí gia đình lúc nào cũng trĩu nặng.
 
 Trong cơn tuyệt vọng, hai vợ chồng tìm đến đình Ngọc Hoàng — ngôi đình cổ kính và linh thiêng nằm nép mình bên một góc phố. Nơi đây khói nhang nghi ngút, mang theo những lời cầu xin thành kính của biết bao số phận khổ đau. Họ quỳ dưới chân điện thờ, dâng trọn niềm tin tâm linh để cầu xin một đứa con.
 
@@ -31,7 +31,7 @@ Từ tháng thứ ba của thai kỳ, những biến cố kỳ lạ bắt đầu
 
 Trong giấc mơ, bà chứng kiến những vong hồn oán hận đang chặt tay, chặt chân nhau trong vũng máu. Đáng sợ hơn, có những bóng đen luôn vây quanh giường ngủ, đòi bằng mọi giá phải mổ bụng, moi gan ăn ruột của bà để đền mạng. Những cơn ác mộng lặp đi lặp lại hằng đêm khiến người mẹ trẻ suy nhược nghiêm trọng, đứng trước bờ vực của chứng trầm cảm thai kỳ. 
 
-Nhận thấy gương mặt tiều tụy và thần sắc xám ngoét của người vợ trong một buổi gặp gỡ, người dẫn chuyện Đinh Lag liền khuyên hai vợ chồng nên tìm đến các bậc cao tăng để khai mở lối thoát tâm linh.
+Nhận thấy gương mặt tiều tụy và thần sắc xám ngoét của người vợ trong một buổi gặp gỡ, người dẫn chuyện Dinglang liền khuyên hai vợ chồng nên tìm đến các bậc cao tăng để khai mở lối thoát tâm linh.
 
 > *"Nếu đã tin vào sự linh ứng của Phật pháp khi cầu con, thì nay phải tin vào sự hóa giải của Phật pháp để giữ con. Hãy mang đứa bé lên chùa cầu tự, gửi gắm dưới sự gia hộ của Đức Quan Thế Âm hoặc các vị hộ pháp vị thần, để che chở cho sinh mạng nhỏ bé này trước những oán lực vô hình."*
 
@@ -49,7 +49,7 @@ Sức mạnh của lời kinh và lòng sám hối chân thành đã cảm hóa 
 
 ## Duyên Khởi Ù Tai Và Bài Học Từ Lỗ Tai Heo
 
-Không chỉ có gia đình người trợ lý, chính người dẫn chuyện của Đinh Lag cũng từng trải qua một bài học nhân quả nhớ đời. Từ thuở nhỏ, người này có sở thích đặc biệt với món lỗ tai heo cuốn bánh tráng. Sở thích ấy kéo dài nhiều năm, đến mức bản thân tự mày mò học cách chế biến rất tài tình, từ khìa nước dừa, nướng cho đến chiên giòn, xem đó là món ăn không thể thiếu trong các bữa tiệc.
+Không chỉ có gia đình người trợ lý, chính người dẫn chuyện của Dinglang cũng từng trải qua một bài học nhân quả nhớ đời. Từ thuở nhỏ, người này có sở thích đặc biệt với món lỗ tai heo cuốn bánh tráng. Sở thích ấy kéo dài nhiều năm, đến mức bản thân tự mày mò học cách chế biến rất tài tình, từ khìa nước dừa, nướng cho đến chiên giòn, xem đó là món ăn không thể thiếu trong các bữa tiệc.
 
 Đến năm gần ba mươi tuổi, một chứng bệnh kỳ lạ xuất hiện: tai của người dẫn chuyện liên tục bị ù buốt. Suốt một thời gian dài, dù đã đi khám tại rất nhiều bệnh viện tai mũi họng lớn nhỏ, các bác sĩ đều kết luận cơ địa hoàn toàn bình thường, không có bất kỳ tổn thương thực thể nào. 
 
