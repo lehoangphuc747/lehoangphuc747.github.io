@@ -10,7 +10,7 @@ const { article } = Astro.props;
 const { title, description, cover, date, tags } = article.data;
 ---
 
-<a href={`/bai-viet/${article.slug}`} class="article-card">
+<a href={`/bai-viet/${article.slug}`} class="article-card" target="_blank" rel="noopener noreferrer">
     <div class="card-image-wrapper">
         {
             cover ? (
