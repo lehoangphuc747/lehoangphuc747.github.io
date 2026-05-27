@@ -49,7 +49,23 @@ python .agent/skills/viet-bai/scripts/viet_bai_helper.py download <URL> --output
 - Nếu lệnh trả về **exit code 1** → Cảnh báo người dùng: *"Video này không có phụ đề tiếng Việt. Vui lòng cung cấp transcript thủ công hoặc chọn video khác."* → DỪNG.
 - Nếu thành công → Tiếp tục Bước 2.
 
-### Bước 2: Làm sạch transcript
+### Bước 2: Tải thumbnail YouTube làm ảnh cover
+
+Sau khi có video ID, tải ảnh thumbnail từ YouTube:
+
+```python
+import urllib.request
+video_id = "VIDEO_ID"
+slug = "ten-bai-viet"
+url = f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg"
+out = f"src/assets/bai-viet/{slug}.jpg"
+urllib.request.urlretrieve(url, out)
+```
+
+- Nếu `maxresdefault` trả về < 1000 bytes → thử lại với `hqdefault` hoặc `sddefault`.
+- Ảnh sẽ được dùng làm `cover` trong frontmatter: `cover: ../../assets/bai-viet/{slug}.jpg`
+
+### Bước 3: Làm sạch transcript
 
 ```powershell
 python .agent/skills/viet-bai/scripts/viet_bai_helper.py clean transcript.vi.srt --output transcript.vi.txt
@@ -57,7 +73,7 @@ python .agent/skills/viet-bai/scripts/viet_bai_helper.py clean transcript.vi.srt
 
 Đọc nội dung file `transcript.vi.txt` để làm nguồn nội dung cho bước viết bài.
 
-### Bước 3: Viết bài theo thể loại
+### Bước 4: Viết bài theo thể loại
 
 Đọc nội dung transcript sạch và viết lại theo **Văn phong Dinglang** (xem Mục 4) tương ứng với thể loại đã xác nhận.
 
