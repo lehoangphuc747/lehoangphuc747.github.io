@@ -18,7 +18,7 @@ export const prerender = false;
 
   <section class="section">
     <div class="container">
-      <div id="card-grid" class="card-grid" style="display: none;"></div>
+      <div id="card-grid" class="grid-articles" style="display: none;"></div>
       <div id="empty-state" class="empty-state" style="display: none;">
         <div class="empty-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -80,27 +80,28 @@ export const prerender = false;
     padding: var(--spacing-3xl) 0;
   }
 
-  /* Card Grid */
-  .card-grid {
+  /* Grid — same as bai-viet */
+  .grid-articles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: var(--spacing-xl);
   }
 
-  /* Card */
-  .card {
+  /* Card — identical to ArticleCard */
+  .article-card {
     display: flex;
     flex-direction: column;
     background: var(--color-bg-card);
     border-radius: var(--radius-lg);
     overflow: hidden;
     transition: box-shadow var(--transition-base);
+    height: 100%;
+    cursor: pointer;
     box-shadow: var(--shadow-xs);
     position: relative;
-    cursor: pointer;
   }
 
-  .card:hover {
+  .article-card:hover {
     box-shadow: var(--shadow-md);
   }
 
@@ -115,9 +116,14 @@ export const prerender = false;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: opacity var(--transition-base);
   }
 
-  .card-placeholder {
+  .article-card:hover .card-image {
+    opacity: 0.95;
+  }
+
+  .placeholder-image {
     width: 100%;
     height: 100%;
     display: flex;
@@ -126,71 +132,10 @@ export const prerender = false;
     background: linear-gradient(135deg, var(--color-bg-alt), var(--color-border-light));
   }
 
-  .card-placeholder svg {
+  .placeholder-icon {
     width: 48px;
     height: 48px;
     color: var(--color-border);
-  }
-
-  .card-remove {
-    position: absolute;
-    top: var(--spacing-sm);
-    right: var(--spacing-sm);
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
-    border-radius: var(--radius-full);
-    color: var(--color-text-muted);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    z-index: 2;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
-
-  .card-remove:hover {
-    background: #dc2626;
-    color: #fff;
-  }
-
-  .card-remove svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .card-remove {
-      background: rgba(26, 24, 22, 0.85);
-      color: var(--color-text-light);
-    }
-    .card-remove:hover {
-      background: #dc2626;
-      color: #fff;
-    }
-  }
-
-  .card-type-badge {
-    position: absolute;
-    top: var(--spacing-sm);
-    left: var(--spacing-sm);
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    font-size: var(--text-xs);
-    font-weight: var(--font-medium);
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--color-saffron);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .card-type-badge {
-      background: rgba(26, 24, 22, 0.85);
-    }
   }
 
   .card-content {
@@ -208,11 +153,11 @@ export const prerender = false;
     font-size: var(--text-sm);
   }
 
-  .card-date {
+  .date {
     color: var(--color-text-muted);
   }
 
-  .card-tag {
+  .tag {
     background-color: var(--color-saffron);
     color: var(--color-text);
     padding: var(--spacing-xs) var(--spacing-sm);
@@ -231,7 +176,7 @@ export const prerender = false;
     transition: color var(--transition-fast);
   }
 
-  .card:hover .card-title {
+  .article-card:hover .card-title {
     color: var(--color-primary);
   }
 
@@ -246,11 +191,51 @@ export const prerender = false;
     margin: 0;
   }
 
-  .card-author {
-    font-size: var(--text-sm);
+  /* Remove button — subtle, top-right */
+  .card-remove {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    border-radius: var(--radius-full);
     color: var(--color-text-muted);
-    font-style: italic;
-    margin: 0;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    z-index: 2;
+    opacity: 0;
+  }
+
+  .article-card:hover .card-remove {
+    opacity: 1;
+  }
+
+  .card-remove:hover {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .card-remove svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .card-remove {
+      background: rgba(26, 24, 22, 0.88);
+      color: var(--color-text-light);
+    }
+    .card-remove:hover {
+      background: #dc2626;
+      color: #fff;
+    }
   }
 
   /* Empty State */
@@ -328,7 +313,7 @@ export const prerender = false;
   }
 
   @media (max-width: 640px) {
-    .card-grid {
+    .grid-articles {
       grid-template-columns: 1fr;
     }
   }
@@ -339,74 +324,39 @@ export const prerender = false;
   const emptyEl = document.getElementById("empty-state")!;
   const notLoggedInEl = document.getElementById("not-logged-in")!;
 
-  const typeLabels: Record<string, string> = {
-    article: "Bài Viết",
-    book: "Sách",
-    media: "Pháp Thoại",
-  };
-
   async function loadBookmarks() {
     try {
-      // Fetch bookmarks
-      const res = await fetch("/api/bookmarks?type=read-later", {
-        credentials: "include",
-      });
-      if (res.status === 401) {
-        notLoggedInEl.style.display = "";
-        return;
-      }
+      const res = await fetch("/api/bookmarks?type=read-later", { credentials: "include" });
+      if (res.status === 401) { notLoggedInEl.style.display = ""; return; }
       if (!res.ok) return;
 
-      const rows: { slug: string; type: string }[] = await res.json();
-      if (!rows.length) {
-        emptyEl.style.display = "";
-        return;
-      }
+      const rows: { slug: string }[] = await res.json();
+      if (!rows.length) { emptyEl.style.display = ""; return; }
 
-      // Fetch search index
       const indexRes = await fetch("/search-index.json");
       const searchIndex: Array<{
-        slug: string;
-        title: string;
-        description: string;
-        cover: string | null;
-        date: string | null;
-        tags: string[];
-        author: string;
-        type: string;
-        url: string;
+        slug: string; title: string; description: string;
+        cover: string | null; date: string | null;
+        tags: string[]; author: string; type: string; url: string;
       }> = await indexRes.json();
 
-      // Build index map
       const indexMap = new Map(searchIndex.map((item) => [item.slug, item]));
+      const enriched = rows.map((r) => indexMap.get(r.slug)).filter(Boolean);
 
-      // Render cards
-      const bookmarkSlugs = rows.map((r) => r.slug);
-      const enriched = bookmarkSlugs
-        .map((slug) => indexMap.get(slug))
-        .filter(Boolean);
+      if (!enriched.length) { emptyEl.style.display = ""; return; }
 
-      if (!enriched.length) {
-        emptyEl.style.display = "";
-        return;
-      }
-
-      gridEl.innerHTML = enriched
-        .map(
-          (item) => `
-        <div class="card" data-slug="${item.slug}">
+      gridEl.innerHTML = enriched.map((item) => `
+        <a href="${item.url}" class="article-card" data-slug="${item.slug}">
           <div class="card-image-wrapper">
-            ${
-              item.cover
-                ? `<img src="${item.cover}" alt="${item.title}" class="card-image" loading="lazy" />`
-                : `<div class="card-placeholder">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                      <path d="M12 6.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 12a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 17.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1z" />
-                      <circle cx="12" cy="12" r="10" />
-                    </svg>
-                  </div>`
+            ${item.cover
+              ? `<img src="${item.cover}" alt="${item.title}" class="card-image" loading="lazy" />`
+              : `<div class="placeholder-image">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 6.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 12a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 17.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1z" />
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </div>`
             }
-            <span class="card-type-badge">${typeLabels[item.type] || item.type}</span>
             <button class="card-remove" data-slug="${item.slug}" title="Xóa khỏi danh sách">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -416,17 +366,14 @@ export const prerender = false;
           </div>
           <div class="card-content">
             <div class="card-meta">
-              ${item.date ? `<span class="card-date">${new Date(item.date).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</span>` : ""}
-              ${item.tags && item.tags.length > 0 ? `<span class="card-tag">${item.tags[0]}</span>` : ""}
+              ${item.date ? `<time class="date" datetime="${item.date}">${new Date(item.date).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
+              ${item.tags?.length > 0 ? `<span class="tag">${item.tags[0]}</span>` : ""}
             </div>
             <h3 class="card-title">${item.title}</h3>
             ${item.description ? `<p class="card-desc">${item.description}</p>` : ""}
-            ${item.author ? `<p class="card-author">${item.author}</p>` : ""}
           </div>
-        </div>
-      `
-        )
-        .join("");
+        </a>
+      `).join("");
 
       gridEl.style.display = "";
 
@@ -438,7 +385,7 @@ export const prerender = false;
           const slug = btn.dataset.slug;
           if (!slug) return;
 
-          const card = btn.closest(".card");
+          const card = btn.closest(".article-card");
           if (card) {
             card.style.opacity = "0";
             card.style.transform = "scale(0.95)";
@@ -454,22 +401,8 @@ export const prerender = false;
 
           setTimeout(() => {
             card?.remove();
-            if (!gridEl.children.length) {
-              emptyEl.style.display = "";
-            }
+            if (!gridEl.children.length) emptyEl.style.display = "";
           }, 200);
-        });
-      });
-
-      // Click card to navigate
-      gridEl.querySelectorAll<HTMLElement>(".card").forEach((card) => {
-        card.addEventListener("click", (e) => {
-          if ((e.target as HTMLElement).closest(".card-remove")) return;
-          const slug = card.dataset.slug;
-          if (slug) {
-            const item = indexMap.get(slug);
-            if (item) window.location.href = item.url;
-          }
         });
       });
     } catch {}
