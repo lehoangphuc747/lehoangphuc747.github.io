@@ -56,14 +56,6 @@ const links = [
                     <a href="/dang-nhap" id="auth-login-link">Đăng nhập</a>
                 </li>
                 <li id="auth-user" style="display: none;">
-                    <a href="/doc-sau" id="auth-readlater-link" title="Đọc sau">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align: middle;">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                    </a>
-                </li>
-                <li id="auth-user-profile" style="display: none;">
                     <a href="/ho-so" id="auth-profile-link">Hồ sơ</a>
                 </li>
                 <li id="auth-user-logout" style="display: none;">
@@ -236,12 +228,10 @@ const links = [
             if (data.session) {
                 document.getElementById("auth-guest")!.style.display = "none";
                 document.getElementById("auth-user")!.style.display = "";
-                document.getElementById("auth-user-profile")!.style.display = "";
                 document.getElementById("auth-user-logout")!.style.display = "";
             } else {
                 document.getElementById("auth-guest")!.style.display = "";
                 document.getElementById("auth-user")!.style.display = "none";
-                document.getElementById("auth-user-profile")!.style.display = "none";
                 document.getElementById("auth-user-logout")!.style.display = "none";
             }
         } catch {

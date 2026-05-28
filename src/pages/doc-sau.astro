@@ -7,24 +7,42 @@ export const prerender = false;
 <BaseLayout title="Đọc Sau">
   <section class="page-hero">
     <div class="container">
-      <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="12" r="10"></circle>
-        <polyline points="12 6 12 12 16 14"></polyline>
+      <svg class="page-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="20"></circle>
+        <polyline points="24 12 24 24 32 28"></polyline>
       </svg>
       <h1 class="page-title">Đọc Sau</h1>
-      <p class="page-intro">Danh sách nội dung bạn muốn đọc sau</p>
+      <p class="page-intro">Những nội dung bạn muốn đọc lúc khác</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <div id="content-list" class="content-list" style="display: none;"></div>
+    <div class="container container-narrow">
+      <div id="content-list" class="bookmark-list" style="display: none;"></div>
       <div id="empty-state" class="empty-state" style="display: none;">
-        <p>Chưa có nội dung nào trong danh sách đọc sau.</p>
-        <a href="/bai-viet" class="btn btn-primary">Khám phá bài viết</a>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h2>Chưa có nội dung nào</h2>
+        <p>Thêm bài viết, sách hoặc pháp thoại vào danh sách đọc sau từ trang chi tiết.</p>
+        <div class="empty-actions">
+          <a href="/bai-viet" class="btn btn-primary">Bài Viết</a>
+          <a href="/sach" class="btn btn-secondary">Sách</a>
+          <a href="/media" class="btn btn-secondary">Pháp Thoại</a>
+        </div>
       </div>
       <div id="not-logged-in" class="empty-state" style="display: none;">
-        <p>Bạn chưa đăng nhập.</p>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h2>Bạn chưa đăng nhập</h2>
+        <p>Đăng nhập để lưu nội dung vào danh sách đọc sau.</p>
         <a href="/dang-nhap" class="btn btn-primary">Đăng nhập</a>
       </div>
     </div>
@@ -62,13 +80,19 @@ export const prerender = false;
     padding: var(--spacing-3xl) 0;
   }
 
-  .content-list {
+  .container-narrow {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Bookmark List */
+  .bookmark-list {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
   }
 
-  .content-item {
+  .bookmark-item {
     display: flex;
     align-items: center;
     gap: var(--spacing-lg);
@@ -77,53 +101,81 @@ export const prerender = false;
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-lg);
     text-decoration: none;
-    transition: box-shadow var(--transition-base);
+    transition: all var(--transition-base);
+    position: relative;
   }
 
-  .content-item:hover {
+  .bookmark-item:hover {
     box-shadow: var(--shadow-md);
+    border-color: var(--color-border);
   }
 
-  .item-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-  }
-
-  .item-type {
+  .bookmark-type {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
     font-size: var(--text-xs);
     font-weight: var(--font-medium);
     color: var(--color-saffron);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    background: rgba(212, 160, 23, 0.1);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
   }
 
-  .item-title {
+  .bookmark-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+    color: var(--color-saffron);
+  }
+
+  .bookmark-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bookmark-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bookmark-title {
     font-family: var(--font-heading);
     font-size: var(--text-lg);
     font-weight: var(--font-semibold);
     color: var(--color-text);
-    margin: 0;
+    margin: 0 0 var(--spacing-xs);
+    line-height: var(--leading-tight);
   }
 
-  .item-slug {
+  .bookmark-slug {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .item-actions {
+  .bookmark-actions {
     flex-shrink: 0;
   }
 
   .btn-remove {
-    padding: var(--spacing-xs) var(--spacing-sm);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: transparent;
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
     cursor: pointer;
     transition: all var(--transition-fast);
   }
@@ -131,21 +183,58 @@ export const prerender = false;
   .btn-remove:hover {
     border-color: #dc2626;
     color: #dc2626;
+    background: rgba(220, 38, 38, 0.05);
   }
 
+  .btn-remove svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Empty State */
   .empty-state {
     text-align: center;
-    padding: var(--spacing-3xl);
-    color: var(--color-text-muted);
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-xl);
+    color: var(--color-border);
+  }
+
+  .empty-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .empty-state h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
   }
 
   .empty-state p {
-    margin-bottom: var(--spacing-lg);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-xl);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .empty-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
   }
 
   .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: var(--spacing-sm) var(--spacing-lg);
     border-radius: var(--radius-md);
     font-size: var(--text-base);
@@ -164,18 +253,39 @@ export const prerender = false;
   .btn-primary:hover {
     opacity: 0.9;
   }
+
+  .btn-secondary {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-saffron);
+    color: var(--color-saffron);
+  }
+
+  @media (max-width: 640px) {
+    .bookmark-item {
+      flex-wrap: wrap;
+    }
+
+    .bookmark-actions {
+      position: absolute;
+      top: var(--spacing-sm);
+      right: var(--spacing-sm);
+    }
+
+    .bookmark-type {
+      display: none;
+    }
+  }
 </style>
 
 <script>
   const listEl = document.getElementById("content-list")!;
   const emptyEl = document.getElementById("empty-state")!;
   const notLoggedInEl = document.getElementById("not-logged-in")!;
-
-  const typeLabels: Record<string, string> = {
-    "read-later": "Đọc sau",
-    bookmark: "Đánh dấu",
-    favorite: "Yêu thích",
-  };
 
   async function loadBookmarks() {
     try {
@@ -188,7 +298,7 @@ export const prerender = false;
       }
       if (!res.ok) return;
 
-      const rows: { slug: string; type: string; created_at: string }[] = await res.json();
+      const rows: { slug: string; type: string }[] = await res.json();
       if (!rows.length) {
         emptyEl.style.display = "";
         return;
@@ -197,14 +307,24 @@ export const prerender = false;
       listEl.innerHTML = rows
         .map(
           (row) => `
-        <div class="content-item" data-slug="${row.slug}" data-type="${row.type}">
-          <div class="item-info">
-            <span class="item-type">${typeLabels[row.type] || row.type}</span>
-            <h3 class="item-title">${row.slug.replace(/-/g, " ")}</h3>
-            <p class="item-slug">/ ${row.slug}</p>
+        <div class="bookmark-item" data-slug="${row.slug}">
+          <div class="bookmark-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
           </div>
-          <div class="item-actions">
-            <button class="btn-remove" data-slug="${row.slug}" data-type="${row.type}">Xóa</button>
+          <div class="bookmark-info">
+            <h3 class="bookmark-title">${row.slug.replace(/-/g, " ")}</h3>
+            <p class="bookmark-slug">/ ${row.slug}</p>
+          </div>
+          <div class="bookmark-actions">
+            <button class="btn-remove" data-slug="${row.slug}" title="Xóa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
           </div>
         </div>
       `
@@ -213,26 +333,42 @@ export const prerender = false;
 
       listEl.style.display = "";
 
-      // Add remove handlers
       listEl.querySelectorAll<HTMLButtonElement>(".btn-remove").forEach((btn) => {
         btn.addEventListener("click", async (e) => {
           e.preventDefault();
           e.stopPropagation();
           const slug = btn.dataset.slug;
-          const type = btn.dataset.type;
-          if (!slug || !type) return;
+          if (!slug) return;
+
+          const item = btn.closest(".bookmark-item");
+          if (item) {
+            item.style.opacity = "0";
+            item.style.transform = "translateX(20px)";
+            item.style.transition = "all 0.2s ease";
+          }
 
           await fetch("/api/bookmarks", {
             method: "DELETE",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
-            body: JSON.stringify({ slug, type }),
+            body: JSON.stringify({ slug, type: "read-later" }),
           });
 
-          btn.closest(".content-item")?.remove();
-          if (!listEl.children.length) {
-            emptyEl.style.display = "";
-          }
+          setTimeout(() => {
+            item?.remove();
+            if (!listEl.children.length) {
+              emptyEl.style.display = "";
+            }
+          }, 200);
+        });
+      });
+
+      // Click item to navigate
+      listEl.querySelectorAll<HTMLElement>(".bookmark-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          if ((e.target as HTMLElement).closest(".btn-remove")) return;
+          const slug = item.dataset.slug;
+          if (slug) window.location.href = `/bai-viet/${slug}`;
         });
       });
     } catch {}
