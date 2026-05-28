@@ -331,7 +331,7 @@ export const prerender = false;
       const rows: { slug: string }[] = await res.json();
       if (!rows.length) { emptyEl.style.display = ""; return; }
 
-      const indexRes = await fetch("/search-index.json");
+      const indexRes = await fetch("/content-data.json");
       const searchIndex: Array<{
         slug: string; title: string; description: string;
         cover: string | null; date: string | null;
