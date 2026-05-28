@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/cards/ArticleCard.astro";
 
+export const prerender = true;
+
 const allArticles = await getCollection("bai-viet");
 const sortedArticles = allArticles.sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -89,6 +91,7 @@ const authors = [
                             <div
                                 class="article-wrapper"
                                 data-author={article.data.author ?? ""}
+                                data-slug={article.slug}
                             >
                                 <ArticleCard article={article} />
                             </div>
@@ -159,6 +162,40 @@ const authors = [
             }
         });
     });
+
+    // Fetch reading progress and add badges
+    async function loadProgress() {
+        try {
+            const res = await fetch("/api/progress?all=true", { credentials: "include" });
+            if (!res.ok) return;
+            const rows: { slug: string; percent: number }[] = await res.json();
+            if (!rows.length) return;
+
+            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+
+            wrappers.forEach((wrapper) => {
+                const slug = wrapper.dataset.slug;
+                if (!slug) return;
+                const percent = progressMap.get(slug);
+                if (!percent || percent <= 0) return;
+
+                const card = wrapper.querySelector(".article-card");
+                const imageWrapper = card?.querySelector(".card-image-wrapper");
+                if (!imageWrapper) return;
+
+                // Don't add duplicate badge
+                if (imageWrapper.querySelector(".progress-badge")) return;
+
+                const badge = document.createElement("span");
+                badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
+                badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
+                (imageWrapper as HTMLElement).style.position = "relative";
+                imageWrapper.appendChild(badge);
+            });
+        } catch {}
+    }
+
+    loadProgress();
 </script>
 
 <style>
@@ -289,6 +326,41 @@ const authors = [
 
     .article-wrapper {
         height: 100%;
+    }
+
+    /* Progress Badge */
+    .article-wrapper :global(.progress-badge) {
+        position: absolute;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        background: rgba(255, 255, 255, 0.92);
+        color: #16a34a;
+        border: 1px solid #16a34a;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 2;
+    }
+
+    .article-wrapper :global(.progress-badge.completed) {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .article-wrapper :global(.progress-badge) {
+            background: rgba(26, 24, 22, 0.88);
+            color: #4ade80;
+            border-color: #4ade80;
+        }
+        .article-wrapper :global(.progress-badge.completed) {
+            background: #16a34a;
+            color: #fff;
+        }
     }
 
     .empty-state,

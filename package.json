@@ -9,6 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.16.8"
+    "@astrojs/cloudflare": "^12.6.13",
+    "@cloudflare/workers-types": "^4.20260528.1",
+    "astro": "^5.16.8",
+    "better-auth": "^1.6.11",
+    "drizzle-orm": "^0.45.2"
   }
 }

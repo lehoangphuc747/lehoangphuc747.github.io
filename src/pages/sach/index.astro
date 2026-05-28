@@ -3,7 +3,22 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BookCard from "../../components/cards/BookCard.astro";
 
+export const prerender = true;
+
 const allBooks = await getCollection("sach");
+const allChapters = await getCollection("chuong");
+
+// Build bookSlug -> chapterSlugs mapping
+const bookChapterMap: Record<string, string[]> = {};
+for (const book of allBooks) {
+    bookChapterMap[book.slug] = [];
+}
+for (const ch of allChapters) {
+    const refId = typeof ch.data.bookId === "string" ? ch.data.bookId : ch.data.bookId.id;
+    if (bookChapterMap[refId]) {
+        bookChapterMap[refId].push(ch.slug);
+    }
+}
 ---
 
 <BaseLayout title="Tủ Sách Phật Học">
@@ -35,7 +50,13 @@ const allBooks = await getCollection("sach");
                 allBooks.length > 0 ? (
                     <div class="grid-books">
                         {allBooks.map((book) => (
-                            <BookCard book={book} />
+                            <div
+                                class="book-wrapper"
+                                data-slug={book.slug}
+                                data-chapters={JSON.stringify(bookChapterMap[book.slug] || [])}
+                            >
+                                <BookCard book={book} />
+                            </div>
                         ))}
                     </div>
                 ) : (
@@ -96,6 +117,41 @@ const allBooks = await getCollection("sach");
         font-style: italic;
     }
 
+    /* Progress Badge */
+    .book-wrapper :global(.progress-badge) {
+        position: absolute;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        background: rgba(255, 255, 255, 0.92);
+        color: #16a34a;
+        border: 1px solid #16a34a;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 2;
+    }
+
+    .book-wrapper :global(.progress-badge.completed) {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .book-wrapper :global(.progress-badge) {
+            background: rgba(26, 24, 22, 0.88);
+            color: #4ade80;
+            border-color: #4ade80;
+        }
+        .book-wrapper :global(.progress-badge.completed) {
+            background: #16a34a;
+            color: #fff;
+        }
+    }
+
     /* Responsive */
     @media (min-width: 768px) {
         .grid-books {
@@ -103,3 +159,66 @@ const allBooks = await getCollection("sach");
         }
     }
 </style>
+
+<script>
+    const wrappers = document.querySelectorAll<HTMLElement>(".book-wrapper");
+
+    async function loadProgress() {
+        try {
+            const res = await fetch("/api/progress?all=true", { credentials: "include" });
+            if (!res.ok) return;
+            const rows: { slug: string; percent: number }[] = await res.json();
+            if (!rows.length) return;
+
+            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+
+            wrappers.forEach((wrapper) => {
+                const bookSlug = wrapper.dataset.slug;
+                if (!bookSlug) return;
+
+                // Get chapter slugs for this book
+                let chapterSlugs: string[] = [];
+                try {
+                    chapterSlugs = JSON.parse(wrapper.dataset.chapters || "[]");
+                } catch {}
+
+                // Calculate book progress from chapter progress
+                let totalPercent = 0;
+                let count = 0;
+
+                // Check direct book progress first
+                const bookPercent = progressMap.get(bookSlug);
+                if (bookPercent && bookPercent > 0) {
+                    totalPercent += bookPercent;
+                    count++;
+                }
+
+                // Aggregate chapter progress
+                for (const chSlug of chapterSlugs) {
+                    const chPercent = progressMap.get(chSlug);
+                    if (chPercent && chPercent > 0) {
+                        totalPercent += chPercent;
+                        count++;
+                    }
+                }
+
+                // Calculate average
+                const avgPercent = count > 0 ? Math.round(totalPercent / count) : 0;
+                if (avgPercent <= 0) return;
+
+                const card = wrapper.querySelector(".book-card");
+                const coverWrapper = card?.querySelector(".book-cover-wrapper");
+                if (!coverWrapper) return;
+                if (coverWrapper.querySelector(".progress-badge")) return;
+
+                const badge = document.createElement("span");
+                badge.className = `progress-badge${avgPercent === 100 ? " completed" : ""}`;
+                badge.textContent = avgPercent === 100 ? "✓ Hoàn thành" : `Đã đọc ${avgPercent}%`;
+                (coverWrapper as HTMLElement).style.position = "relative";
+                coverWrapper.appendChild(badge);
+            });
+        } catch {}
+    }
+
+    loadProgress();
+</script>

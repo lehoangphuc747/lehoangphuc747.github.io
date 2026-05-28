@@ -4,9 +4,10 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
     book: CollectionEntry<"sach">;
+    percent?: number;
 }
 
-const { book } = Astro.props;
+const { book, percent = 0 } = Astro.props;
 const { title, author, cover } = book.data;
 ---
 
@@ -21,6 +22,11 @@ const { title, author, cover } = book.data;
         />
         <!-- Subtle glow effect on hover -->
         <div class="book-glow"></div>
+        {percent > 0 && (
+            <span class={`progress-badge ${percent === 100 ? "completed" : ""}`}>
+                {percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`}
+            </span>
+        )}
     </div>
     <div class="book-info">
         <h3 class="book-title">{title}</h3>
@@ -106,5 +112,40 @@ const { title, author, cover } = book.data;
         color: var(--color-text-muted);
         font-style: italic;
         margin: 0;
+    }
+
+    /* Progress Badge */
+    .progress-badge {
+        position: absolute;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        background: rgba(255, 255, 255, 0.92);
+        color: #16a34a;
+        border: 1px solid #16a34a;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 2;
+    }
+
+    .progress-badge.completed {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .progress-badge {
+            background: rgba(26, 24, 22, 0.88);
+            color: #4ade80;
+            border-color: #4ade80;
+        }
+        .progress-badge.completed {
+            background: #16a34a;
+            color: #fff;
+        }
     }
 </style>

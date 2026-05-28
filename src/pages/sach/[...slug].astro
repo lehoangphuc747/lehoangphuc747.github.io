@@ -3,6 +3,8 @@ import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
     const books = await getCollection("sach");
     return books.map((entry) => ({
@@ -14,6 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { title, author, cover, description, totalChapters } = entry.data;
 const { Content } = await entry.render();
+const slug = entry.slug;
 
 // Fetch chapters for this book
 const allChapters = await getCollection("chuong");
@@ -72,7 +75,7 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
     </section>
 
     <section class="section book-content">
-        <div class="container">
+        <div class="container" data-article-slug={slug}>
             <!-- Book Introduction -->
             {
                 Content && (
@@ -101,7 +104,7 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
                     sortedChapters.length > 0 ? (
                         <ol class="chapter-list">
                             {sortedChapters.map((chapter) => (
-                                <li>
+                                <li data-chapter-slug={chapter.slug}>
                                     <a
                                         href={`/chuong/${chapter.slug}`}
                                         class="chapter-link"
@@ -112,6 +115,7 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
                                         <span class="chapter-title">
                                             {chapter.data.title}
                                         </span>
+                                        <span class="chapter-progress"></span>
                                         <svg
                                             class="arrow-icon"
                                             viewBox="0 0 24 24"
@@ -141,6 +145,7 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
             </footer>
         </div>
     </section>
+    <div id="reading-progress"></div>
 </BaseLayout>
 
 <style>
@@ -357,4 +362,153 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
         padding-top: var(--spacing-xl);
         border-top: 1px solid var(--color-border-light);
     }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: var(--color-saffron);
+        z-index: 9999;
+        pointer-events: none;
+        transition: width 100ms ease-out;
+    }
+
+    /* Chapter Progress Badge */
+    .chapter-progress {
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        color: #16a34a;
+        background: rgba(22, 163, 74, 0.1);
+        border: 1px solid rgba(22, 163, 74, 0.3);
+        padding: 2px 8px;
+        border-radius: var(--radius-full);
+        white-space: nowrap;
+    }
+
+    .chapter-progress.completed {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .chapter-progress {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border-color: rgba(74, 222, 128, 0.3);
+        }
+        .chapter-progress.completed {
+            background: #16a34a;
+            color: #fff;
+        }
+    }
 </style>
+
+<script>
+    (function () {
+        const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");
+        if (!slug) return;
+
+        const bar = document.getElementById("reading-progress");
+
+        let lastSaved = 0;
+        let lastPercent = 0;
+        let saving = false;
+
+        async function saveProgress(percent: number) {
+            if (saving) return;
+            saving = true;
+            try {
+                await fetch("/api/progress", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({ slug, percent }),
+                });
+            } catch {}
+            saving = false;
+        }
+
+        function calcPercent(): number {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight <= 0) return 100;
+            return Math.min(100, Math.round((scrollTop / docHeight) * 100));
+        }
+
+        let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+
+        function onScroll() {
+            if (bar) {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                bar.style.width = `${pct}%`;
+            }
+
+            if (scrollTimer) return;
+            scrollTimer = setTimeout(() => {
+                scrollTimer = null;
+                const now = Date.now();
+                const percent = calcPercent();
+
+                if (now - lastSaved > 5000 || Math.abs(percent - lastPercent) >= 20) {
+                    if (percent !== lastPercent) {
+                        lastPercent = percent;
+                        lastSaved = now;
+                        saveProgress(percent);
+                    }
+                }
+            }, 200);
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        window.addEventListener("beforeunload", () => {
+            const percent = calcPercent();
+            if (percent > lastPercent) {
+                navigator.sendBeacon("/api/progress", new Blob(
+                    [JSON.stringify({ slug, percent })],
+                    { type: "application/json" }
+                ));
+            }
+        });
+
+        saveProgress(0);
+    })();
+</script>
+
+<script>
+    // Load chapter progress badges
+    (async function () {
+        const items = document.querySelectorAll<HTMLElement>("[data-chapter-slug]");
+        if (!items.length) return;
+
+        try {
+            const res = await fetch("/api/progress?all=true", { credentials: "include" });
+            if (!res.ok) return;
+            const rows: { slug: string; percent: number }[] = await res.json();
+            if (!rows.length) return;
+
+            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+
+            items.forEach((li) => {
+                const chSlug = li.dataset.chapterSlug;
+                if (!chSlug) return;
+                const percent = progressMap.get(chSlug);
+                if (!percent || percent <= 0) return;
+
+                const progressEl = li.querySelector(".chapter-progress");
+                if (!progressEl) return;
+
+                progressEl.textContent = percent === 100 ? "✓ Hoàn thành" : `${percent}%`;
+                if (percent === 100) {
+                    progressEl.classList.add("completed");
+                }
+            });
+        } catch {}
+    })();
+</script>

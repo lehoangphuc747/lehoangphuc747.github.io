@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MediaCard from "../../components/cards/MediaCard.astro";
 
+export const prerender = true;
+
 const allMedia = await getCollection("media");
 ---
 
@@ -37,7 +39,9 @@ const allMedia = await getCollection("media");
                 allMedia.length > 0 ? (
                     <div class="grid-media">
                         {allMedia.map((item) => (
-                            <MediaCard media={item} />
+                            <div class="media-wrapper" data-slug={item.slug}>
+                                <MediaCard media={item} />
+                            </div>
                         ))}
                     </div>
                 ) : (
@@ -97,6 +101,41 @@ const allMedia = await getCollection("media");
         font-style: italic;
     }
 
+    /* Progress Badge */
+    .media-wrapper :global(.progress-badge) {
+        position: absolute;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        background: rgba(255, 255, 255, 0.92);
+        color: #16a34a;
+        border: 1px solid #16a34a;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 2;
+    }
+
+    .media-wrapper :global(.progress-badge.completed) {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .media-wrapper :global(.progress-badge) {
+            background: rgba(26, 24, 22, 0.88);
+            color: #4ade80;
+            border-color: #4ade80;
+        }
+        .media-wrapper :global(.progress-badge.completed) {
+            background: #16a34a;
+            color: #fff;
+        }
+    }
+
     /* Responsive */
     @media (max-width: 480px) {
         .grid-media {
@@ -104,3 +143,38 @@ const allMedia = await getCollection("media");
         }
     }
 </style>
+
+<script>
+    const wrappers = document.querySelectorAll<HTMLElement>(".media-wrapper");
+
+    async function loadProgress() {
+        try {
+            const res = await fetch("/api/progress?all=true", { credentials: "include" });
+            if (!res.ok) return;
+            const rows: { slug: string; percent: number }[] = await res.json();
+            if (!rows.length) return;
+
+            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+
+            wrappers.forEach((wrapper) => {
+                const slug = wrapper.dataset.slug;
+                if (!slug) return;
+                const percent = progressMap.get(slug);
+                if (!percent || percent <= 0) return;
+
+                const card = wrapper.querySelector(".media-card");
+                const thumbWrapper = card?.querySelector(".thumbnail-wrapper");
+                if (!thumbWrapper) return;
+                if (thumbWrapper.querySelector(".progress-badge")) return;
+
+                const badge = document.createElement("span");
+                badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
+                badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
+                (thumbWrapper as HTMLElement).style.position = "relative";
+                thumbWrapper.appendChild(badge);
+            });
+        } catch {}
+    }
+
+    loadProgress();
+</script>

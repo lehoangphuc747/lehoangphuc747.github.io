@@ -1,0 +1,296 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout title="Hồ Sơ">
+  <section class="profile-section">
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="avatar">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="32" cy="32" r="28"></circle>
+            <circle cx="32" cy="32" r="8"></circle>
+            <path d="M32 4v20M32 40v20M4 32h20M40 32h20"></path>
+          </svg>
+        </div>
+        <h1 class="profile-title">Hồ Sơ</h1>
+      </div>
+
+      <div id="profile-content" class="profile-content" style="display: none;">
+        <div class="info-group">
+          <label>Tên</label>
+          <span id="user-name"></span>
+        </div>
+        <div class="info-group">
+          <label>Email</label>
+          <span id="user-email"></span>
+        </div>
+        <div class="info-group">
+          <label>Ngày tạo</label>
+          <span id="user-created"></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <form id="update-form" class="auth-form">
+          <div class="form-group">
+            <label for="new-name">Cập nhật tên</label>
+            <input type="text" id="new-name" name="name" />
+          </div>
+          <div id="update-message" class="update-message" style="display: none;"></div>
+          <button type="submit" class="btn btn-primary btn-full">Lưu</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <button id="logout-btn" class="btn btn-logout btn-full">Đăng xuất</button>
+      </div>
+
+      <div id="not-logged-in" class="not-logged-in" style="display: none;">
+        <p>Bạn chưa đăng nhập.</p>
+        <a href="/dang-nhap" class="btn btn-primary btn-full">Đăng nhập</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .profile-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3xl) var(--spacing-md);
+  }
+
+  .profile-container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+  }
+
+  .profile-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-md);
+    color: var(--color-saffron);
+  }
+
+  .avatar svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1;
+  }
+
+  .profile-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .info-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .info-group label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+  }
+
+  .info-group span {
+    font-size: var(--text-base);
+    color: var(--color-text);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--spacing-sm) 0;
+  }
+
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .form-group label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+  }
+
+  .form-group input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--color-saffron);
+  }
+
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--color-saffron);
+    color: var(--color-bg);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-full {
+    width: 100%;
+  }
+
+  .btn-logout {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .btn-logout:hover {
+    background: var(--color-bg-alt);
+  }
+
+  .update-message {
+    font-size: var(--text-sm);
+    text-align: center;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+  }
+
+  .update-message.success {
+    color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  .update-message.error {
+    color: #dc2626;
+    background: #fef2f2;
+  }
+
+  .not-logged-in {
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .not-logged-in p {
+    margin-bottom: var(--spacing-lg);
+  }
+</style>
+
+<script>
+  const contentEl = document.getElementById("profile-content")!;
+  const notLoggedInEl = document.getElementById("not-logged-in")!;
+  const nameEl = document.getElementById("user-name")!;
+  const emailEl = document.getElementById("user-email")!;
+  const createdEl = document.getElementById("user-created")!;
+  const newNameInput = document.getElementById("new-name") as HTMLInputElement;
+  const updateForm = document.getElementById("update-form") as HTMLFormElement;
+  const updateMsg = document.getElementById("update-message")!;
+  const logoutBtn = document.getElementById("logout-btn")!;
+
+  async function loadProfile() {
+    try {
+      const res = await fetch("/api/auth/get-session", { credentials: "include" });
+      const data = await res.json();
+
+      if (!data.session) {
+        notLoggedInEl.style.display = "";
+        return;
+      }
+
+      const user = data.user;
+      nameEl.textContent = user.name;
+      emailEl.textContent = user.email;
+      createdEl.textContent = new Date(user.createdAt).toLocaleDateString("vi-VN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      newNameInput.value = user.name;
+
+      contentEl.style.display = "";
+    } catch {
+      notLoggedInEl.style.display = "";
+    }
+  }
+
+  loadProfile();
+
+  updateForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const newName = newNameInput.value.trim();
+    if (!newName) return;
+
+    try {
+      const res = await fetch("/api/auth/update-user", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ name: newName }),
+      });
+
+      if (res.ok) {
+        nameEl.textContent = newName;
+        updateMsg.textContent = "Cập nhật thành công!";
+        updateMsg.className = "update-message success";
+      } else {
+        updateMsg.textContent = "Có lỗi xảy ra";
+        updateMsg.className = "update-message error";
+      }
+    } catch {
+      updateMsg.textContent = "Không thể kết nối server";
+      updateMsg.className = "update-message error";
+    }
+    updateMsg.style.display = "";
+    setTimeout(() => { updateMsg.style.display = "none"; }, 3000);
+  });
+
+  logoutBtn?.addEventListener("click", async () => {
+    await fetch("/api/auth/sign-out", { method: "POST", credentials: "include" });
+    window.location.href = "/";
+  });
+</script>

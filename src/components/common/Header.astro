@@ -52,6 +52,15 @@ const links = [
                         </li>
                     ))
                 }
+                <li id="auth-guest">
+                    <a href="/dang-nhap" id="auth-login-link">Đăng nhập</a>
+                </li>
+                <li id="auth-user" style="display: none;">
+                    <a href="/ho-so" id="auth-profile-link">Hồ sơ</a>
+                </li>
+                <li id="auth-user-logout" style="display: none;">
+                    <a href="#" id="auth-logout-link">Đăng xuất</a>
+                </li>
             </ul>
         </nav>
     </div>
@@ -206,5 +215,36 @@ const links = [
     toggle?.addEventListener("click", () => {
         const isOpen = nav?.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Auth state check
+    async function checkAuth() {
+        try {
+            const res = await fetch("/api/auth/get-session", {
+                credentials: "include",
+            });
+            const data = await res.json();
+
+            if (data.session) {
+                document.getElementById("auth-guest")!.style.display = "none";
+                document.getElementById("auth-user")!.style.display = "";
+                document.getElementById("auth-user-logout")!.style.display = "";
+            } else {
+                document.getElementById("auth-guest")!.style.display = "";
+                document.getElementById("auth-user")!.style.display = "none";
+                document.getElementById("auth-user-logout")!.style.display = "none";
+            }
+        } catch {
+            // silently ignore
+        }
+    }
+
+    checkAuth();
+
+    // Logout
+    document.getElementById("auth-logout-link")?.addEventListener("click", async (e) => {
+        e.preventDefault();
+        await fetch("/api/auth/sign-out", { method: "POST", credentials: "include" });
+        window.location.href = "/";
     });
 </script>

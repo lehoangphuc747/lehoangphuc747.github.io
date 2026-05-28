@@ -5,6 +5,8 @@ import BookCard from "../components/cards/BookCard.astro";
 import MediaCard from "../components/cards/MediaCard.astro";
 import { getCollection } from "astro:content";
 
+export const prerender = true;
+
 // Fetch content
 const allArticles = await getCollection("bai-viet");
 const latestArticles = allArticles

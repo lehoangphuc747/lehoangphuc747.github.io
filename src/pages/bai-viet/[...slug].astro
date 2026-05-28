@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
     const articles = await getCollection("bai-viet");
     return articles.map((entry) => ({
@@ -14,6 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const { title, date, author, cover, description, tags } = entry.data;
+const slug = entry.slug;
 
 // Format date for display
 const formattedDate = date.toLocaleDateString("vi-VN", {
@@ -75,7 +78,7 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
 
         <!-- Article Content -->
         <div class="container article-container">
-            <div class="article-content">
+            <div class="article-content" data-article-slug={slug}>
                 <Content />
             </div>
 
@@ -87,6 +90,7 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
             </footer>
         </div>
     </article>
+    <div id="reading-progress"></div>
 </BaseLayout>
 
 <style>
@@ -306,4 +310,93 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
         padding-top: var(--spacing-xl);
         border-top: 1px solid var(--color-border-light);
     }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: var(--color-saffron);
+        z-index: 9999;
+        pointer-events: none;
+        transition: width 100ms ease-out;
+    }
 </style>
+
+<script>
+    (function () {
+        const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");
+        if (!slug) return;
+
+        const bar = document.getElementById("reading-progress");
+
+        let lastSaved = 0;
+        let lastPercent = 0;
+        let saving = false;
+
+        async function saveProgress(percent: number) {
+            if (saving) return;
+            saving = true;
+            try {
+                await fetch("/api/progress", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({ slug, percent }),
+                });
+            } catch {}
+            saving = false;
+        }
+
+        function calcPercent(): number {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight <= 0) return 100;
+            return Math.min(100, Math.round((scrollTop / docHeight) * 100));
+        }
+
+        let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+
+        function onScroll() {
+            // Update progress bar immediately
+            if (bar) {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                bar.style.width = `${pct}%`;
+            }
+
+            // Throttle save to DB
+            if (scrollTimer) return;
+            scrollTimer = setTimeout(() => {
+                scrollTimer = null;
+                const now = Date.now();
+                const percent = calcPercent();
+
+                if (now - lastSaved > 5000 || Math.abs(percent - lastPercent) >= 20) {
+                    if (percent !== lastPercent) {
+                        lastPercent = percent;
+                        lastSaved = now;
+                        saveProgress(percent);
+                    }
+                }
+            }, 200);
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        window.addEventListener("beforeunload", () => {
+            const percent = calcPercent();
+            if (percent > lastPercent) {
+                navigator.sendBeacon("/api/progress", new Blob(
+                    [JSON.stringify({ slug, percent })],
+                    { type: "application/json" }
+                ));
+            }
+        });
+
+        saveProgress(0);
+    })();
+</script>
