@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BookmarkButton from "../../components/common/BookmarkButton.astro";
 import YoutubeEmbed from "../../components/media/YoutubeEmbed.astro";
 
 export const prerender = true;
@@ -50,6 +51,12 @@ const slug = entry.slug;
                             </svg>
                             {author}
                         </span>
+                    </div>
+
+                    <!-- Bookmark Actions -->
+                    <div class="bookmark-actions">
+                        <BookmarkButton slug={slug} type="read-later" />
+                        <BookmarkButton slug={slug} type="favorite" />
                     </div>
                     {description && <p class="media-desc">{description}</p>}
                 </header>
@@ -135,6 +142,12 @@ const slug = entry.slug;
     .meta-icon {
         width: 18px;
         height: 18px;
+    }
+
+    .bookmark-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
     }
 
     .media-desc {

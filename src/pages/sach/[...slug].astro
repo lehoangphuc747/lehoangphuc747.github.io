@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BookmarkButton from "../../components/common/BookmarkButton.astro";
 import { Image } from "astro:assets";
 
 export const prerender = true;
@@ -69,6 +70,12 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
                         </svg>
                         {totalChapters} chương
                     </span>
+                </div>
+
+                <!-- Bookmark Actions -->
+                <div class="bookmark-actions">
+                    <BookmarkButton slug={slug} type="read-later" />
+                    <BookmarkButton slug={slug} type="favorite" />
                 </div>
             </div>
         </div>
@@ -242,6 +249,12 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
     .meta-icon {
         width: 18px;
         height: 18px;
+    }
+
+    .bookmark-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
     }
 
     /* ==========================================

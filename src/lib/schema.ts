@@ -63,3 +63,13 @@ export const readingProgress = sqliteTable("reading_progress", {
   percent: integer("percent").notNull().default(0),
   updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
 });
+
+export const bookmarks = sqliteTable("bookmarks", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  slug: text("slug").notNull(),
+  type: text("type").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+});

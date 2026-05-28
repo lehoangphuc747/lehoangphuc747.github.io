@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BookmarkButton from "../../components/common/BookmarkButton.astro";
 import { Image } from "astro:assets";
 
 export const prerender = true;
@@ -73,6 +74,12 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
                         </div>
                     )
                 }
+
+                <!-- Bookmark Actions -->
+                <div class="bookmark-actions">
+                    <BookmarkButton slug={slug} type="read-later" />
+                    <BookmarkButton slug={slug} type="favorite" />
+                </div>
             </div>
         </header>
 
@@ -161,6 +168,13 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
         justify-content: center;
         flex-wrap: wrap;
         gap: var(--spacing-sm);
+    }
+
+    .bookmark-actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-lg);
     }
 
     .tag {
