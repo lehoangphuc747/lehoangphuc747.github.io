@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DharmaWheel from "../components/icons/DharmaWheel.astro";
 import ArticleCard from "../components/cards/ArticleCard.astro";
 import BookCard from "../components/cards/BookCard.astro";
 import MediaCard from "../components/cards/MediaCard.astro";
@@ -25,20 +26,7 @@ const latestMedia = allMedia.slice(0, 2);
 	<section class="hero">
 		<div class="container hero-content">
 			<!-- Dharma Wheel Icon -->
-			<svg
-				class="hero-icon"
-				viewBox="0 0 64 64"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-			>
-				<circle cx="32" cy="32" r="28"></circle>
-				<circle cx="32" cy="32" r="8"></circle>
-				<path d="M32 4v20M32 40v20M4 32h20M40 32h20"></path>
-				<path
-					d="M11.4 11.4l14.1 14.1M38.5 38.5l14.1 14.1M11.4 52.6l14.1-14.1M38.5 25.5l14.1-14.1"
-				></path>
-			</svg>
+			<DharmaWheel size={64} color="var(--color-saffron)" class="hero-icon" />
 
 			<h1 class="hero-title">Pháp Học - Pháp Hành - Pháp Thành</h1>
 			<p class="hero-subtitle">
@@ -139,19 +127,13 @@ const latestMedia = allMedia.slice(0, 2);
 		max-width: 800px;
 	}
 
-	.hero-icon {
-		width: 64px;
-		height: 64px;
-		color: var(--color-saffron);
-		stroke-width: 1;
-	}
-
 	.hero-title {
 		font-size: var(--text-4xl);
 		font-weight: var(--font-semibold);
 		color: var(--color-text);
 		letter-spacing: -0.02em;
 		margin: 0;
+		white-space: nowrap;
 	}
 
 	.hero-subtitle {
