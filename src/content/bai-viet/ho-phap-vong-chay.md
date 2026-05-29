@@ -112,6 +112,43 @@ Trước cửa nhà có **hai trang thờ** của người Hoa:
 
 Ba vị thần này coi quản trong tam giới, sẽ giúp gia đình nếu mất đi sẽ có Hắc Bạch Vô Thường dẫn vong hồn về âm ti.
 
+### Tam Quan Đại Đế — Ba Vị Thần Cai Quản Tam Giới
+
+Để hiểu rõ hơn về ba vị thần được nhắc đến trong câu chuyện, chúng ta cần biết về **Tam Quan Đại Đế** (hay còn gọi là Tam Giới Công) — ba vị thần tối cao cai quản ba cõi (Thiên - Địa - Thủy) trong Đạo giáo và tín ngưỡng dân gian.
+
+**Bản chất:** Ba vị thần đại diện cho bộ máy hành pháp của đất trời, chuyên trách việc **Ban phúc - Xá tội - Giải ách** nhằm điều hòa âm dương và giữ gìn trật tự vũ trụ.
+
+#### 1. Thiên Quan Tứ Phúc — Vua cõi Trời
+
+- **Tên đầy đủ:** Thượng Nguyên Nhất Phẩm Thiên Quan Tứ Phúc Tử Vi Đại Đế
+- **Nhiệm vụ:** Cai quản cõi trời, kiểm soát vận mệnh và chuyên ban phước lành cho nhân gian
+- **Ngày vía:** Rằm tháng Giêng (Lễ Thượng Nguyên)
+- **Hiểu đơn giản:** Ngày này là ngày mở kho phúc. Người dân làm lễ cầu xin Ngài ban tài lộc, may mắn và bình an cho cả năm mới
+
+#### 2. Địa Quan Xá Tội — Vua cõi Đất
+
+- **Tên đầy đủ:** Trung Nguyên Nhị Phẩm Địa Quan Xá Tội Thanh Hư Đại Đế
+- **Nhiệm vụ:** Cai quản cõi đất, quản lý danh sách thọ mệnh và chuyên tha thứ tội lỗi, giảm nhẹ nghiệp lực
+- **Ngày vía:** Rằm tháng Bảy (Lễ Trung Nguyên — trùng với lễ Vu Lan)
+- **Hiểu đơn giản:** Đây là dịp để con người sám hối lỗi lầm. Ngài sẽ đại xá cho các vong hồn dưới âm thế và xá tội cho người trần gian nếu họ biết quay đầu hướng thiện
+
+#### 3. Thủy Quan Giải Ách — Vua cõi Nước
+
+- **Tên đầy đủ:** Hạ Nguyên Tam Phẩm Thuỷ Quan Giải Ách Động Âm Đại Đế
+- **Nhiệm vụ:** Cai quản sông ngòi, biển cả và thủy thần; chuyên giải trừ tai ương, ách nạn và hoạn nạn cho chúng sinh
+- **Ngày vía:** Rằm tháng Mười (Lễ Hạ Nguyên — hay còn gọi là Tết Cơm Mới)
+- **Hiểu đơn giản:** Khi gặp vận xui, tai nạn bất ngờ hoặc bệnh tật đeo bám, người ta cầu xin vị thần này để Ngài dùng nguồn nước mát lành gột rửa, tiêu trừ các hoạ hại tai ương
+
+#### Tóm Tắt Dễ Nhớ
+
+| Nhu cầu | Cầu vị thần | Ngày |
+|---------|------------|------|
+| Cầu may mắn, tài lộc | Thiên Quan | Rằm tháng 1 |
+| Sám hối, xóa bỏ lỗi lầm | Địa Quan | Rằm tháng 7 |
+| Tai qua nạn khỏi, bớt xui xẻo | Thủy Quan | Rằm tháng 10 |
+
+> Tại Việt Nam, hình tượng Tam Quan Đại Đế được thờ tự khá phổ biến ở các đạo quán cổ, hoặc được tích hợp phối thờ ngay trong các ngôi chùa cổ ở khu vực đồng bằng Bắc Bộ.
+
 ### Vấn Đề
 
 Cô gái tự thiêu khi chết đã **đập phá hai trang thờ** trước cửa. Vì vậy:
