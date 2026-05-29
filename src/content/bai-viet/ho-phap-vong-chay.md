@@ -105,10 +105,10 @@ Một thầy pháp giỏi được mời đến. Ông phát hiện:
 
 ### Hai Trang Thờ Bị Che Mắt
 
-Trước cửa nhà có **hai trang thờ** của người Hoa:
-- **Thổ Địa** (Nhất phẩm Tứ Phúc Thiên Quan)
-- **Xá Tội Địa Quan** (Trung phẩm)
-- **Giáp Ấp Thủy Quan** (Hạ phẩm)
+Trước cửa nhà có **hai trang thờ** của người Hoa, thờ Tam Quan Đại Đế (Tam Giới Công):
+- **Thiên Quan Tứ Phúc** (Nhất phẩm) — Vua cõi Trời
+- **Địa Quan Xá Tội** (Nhị phẩm) — Vua cõi Đất
+- **Thủy Quan Giải Ách** (Tam phẩm) — Vua cõi Nước
 
 Ba vị thần này coi quản trong tam giới, sẽ giúp gia đình nếu mất đi sẽ có Hắc Bạch Vô Thường dẫn vong hồn về âm ti.
 
@@ -159,7 +159,7 @@ Cô gái tự thiêu khi chết đã **đập phá hai trang thờ** trước c�
 ### Cách Giải Quyết
 
 1. **Lập đàn** khai quang lập lại hai trang thờ
-2. Mời Tam Công và Thổ Địa lên chính ủy
+2. Mời Tam Quan Đại Đế và Thổ Địa lên chính ủy
 3. **Vẽ bùa** lại, mời các vị thần về thờ
 4. Cúng liên tục **nửa năm**
 5. Cầu **Ngu Đầu Mã Diện** dẫn cô gái về địa phủ
