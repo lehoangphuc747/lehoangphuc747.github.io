@@ -68,7 +68,7 @@ function findImageFile(coverRaw) {
 
   // Handle @/assets/... paths
   if (coverRaw.startsWith("@/")) {
-    const relativePath = coverRaw.replace("@/", "");
+    const relativePath = coverRaw.replace("@/", "src/");
     const fullPath = path.resolve(relativePath);
     if (fs.existsSync(fullPath)) return fullPath;
   }
