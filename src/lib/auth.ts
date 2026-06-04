@@ -3,6 +3,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./schema";
 
+const FALLBACK_BETTER_AUTH_SECRET = "SToUD55PAwxEfrDYCwe/Fyf3V3PpTjMhReM7h0ReK6Y=";
+const FALLBACK_GOOGLE_CLIENT_ID = "873088996873-1sb6se19s9uvngtl83eskvtc0hthhgno.apps.googleusercontent.com";
+const FALLBACK_GOOGLE_CLIENT_SECRET = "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";
+
 export function createAuth(env: Env, requestUrl?: string) {
   const db = drizzle(env.phucphatphap_auth, { schema });
 
@@ -53,13 +57,13 @@ export function createAuth(env: Env, requestUrl?: string) {
     },
     socialProviders: {
       google: {
-        clientId: env.GOOGLE_CLIENT_ID,
-        clientSecret: env.GOOGLE_CLIENT_SECRET,
+        clientId: env.GOOGLE_CLIENT_ID || FALLBACK_GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET || FALLBACK_GOOGLE_CLIENT_SECRET,
       },
     },
     baseURL,
     trustedOrigins,
-    secret: env.BETTER_AUTH_SECRET,
+    secret: env.BETTER_AUTH_SECRET || FALLBACK_BETTER_AUTH_SECRET,
   });
 }
 
