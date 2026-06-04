@@ -1227,6 +1227,17 @@
     "url": "/bai-viet/re-nghiep-bao-tap-1009"
   },
   {
+    "slug": "an-lac",
+    "title": "An Lạc",
+    "description": "Những lời khuyên, thông điệp về tu tâm dưỡng tính và bình an trong cuộc sống từ kênh An Lạc.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "anlac2307",
+    "type": "book",
+    "url": "/sach/an-lac"
+  },
+  {
     "slug": "chu-dai-bi",
     "title": "Chú Đại Bi Tụng Mỗi Ngày",
     "description": "Cẩm nang tự tụng Chú Đại Bi hằng ngày – Thiên Thủ Thiên Nhãn Vô Ngại Đại Bi Tâm Đà La Ni. Bản thiết kế tinh gọn, dễ nhớ, tập trung vào tâm lực, tối ưu cho không gian phòng trọ.",
@@ -1260,24 +1271,13 @@
     "url": "/sach/kinh-phap-cu"
   },
   {
-    "slug": "nhat-ki-benh-vien",
-    "title": "Nhật Kí Bệnh Viện",
-    "description": "Loạt bút ký chân thực từ hành lang bệnh viện — nơi người viết ghi lại những câu chuyện đau lòng về nhân quả, nghiệp duyên và sự mất mát. Từ đứa bé 13 tuổi mắc viêm màng não đến cháu bé 24 tháng nuốt phải dị vật, mỗi câu chuyện là một bài học về lòng tham và nghiệp báo.",
-    "cover": null,
-    "date": null,
-    "tags": [],
-    "author": "admin",
-    "type": "book",
-    "url": "/sach/nhat-ki-benh-vien"
-  },
-  {
     "slug": "phap-su-ho-tran",
     "title": "Pháp Sư Họ Trần",
     "description": "Loạt chuyện tâm linh về pháp sư họ Trần — những trận chiến giữa chính và tà, giữa ánh sáng và bóng tối trong thế giới tâm linh Việt Nam.",
     "cover": null,
     "date": null,
     "tags": [],
-    "author": "Nguyễn Nguyễn",
+    "author": "Dinglang Food and Horror",
     "type": "book",
     "url": "/sach/phap-su-ho-tran"
   },
@@ -1291,17 +1291,6 @@
     "author": "Quan Đặng Lộ",
     "type": "book",
     "url": "/sach/thuy-am-ky"
-  },
-  {
-    "slug": "tiem-tap-hoa-hoang-tuyen-pho",
-    "title": "Tiệm Tạp Hóa Hoàng Tuyền Phố",
-    "description": "Truyện tâm linh kỳ bí về một sinh viên nhận làm quản lý ca đêm tại tiệm tạp hóa cuối hẻm — nơi khách hàng toàn mặc áo xanh, áo vàng, áo đỏ kỳ lạ, và người giao hàng hốt hoảng cảnh báo: 'Chắc là ngươi gặp quỷ rồi'.",
-    "cover": null,
-    "date": null,
-    "tags": [],
-    "author": "admin",
-    "type": "book",
-    "url": "/sach/tiem-tap-hoa-hoang-tuyen-pho"
   },
   {
     "slug": "tran-yem-song-to-lich",
@@ -1324,17 +1313,6 @@
     "author": "admin",
     "type": "book",
     "url": "/sach/tran-yem-trang-an"
-  },
-  {
-    "slug": "truyen-than-thoai-van-phat",
-    "title": "Truyện Thần Thoại Vạn Phật",
-    "description": "Tiểu thuyết thần thoại hậu Tây Du Ký — sau khi thầy trò Đường Tăng thụ phong ở Lôi Âm, Thiên Ma Xích Khao Mã Hầu xuất hiện với Xá Lợi Hắc, đại náo tam giới. Một anh tài bí ẩn mang pháp bảo Tịnh Thổ Đồng Chung thách chiến Như Lai, trong khi Đại Thiên Ba Tuần — Ma Vương ngàn đời — cũng tái xuất thế gian.",
-    "cover": null,
-    "date": null,
-    "tags": [],
-    "author": "admin",
-    "type": "book",
-    "url": "/sach/truyen-than-thoai-van-phat"
   },
   {
     "slug": "cuoc-doi-khong-he-ngau-nhien-do-nhan-qua",
