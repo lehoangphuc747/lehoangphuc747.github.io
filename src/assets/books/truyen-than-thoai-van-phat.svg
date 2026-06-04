@@ -1,0 +1,31 @@
+<svg width="300" height="450" viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1230"/>
+      <stop offset="45%" stop-color="#312057"/>
+      <stop offset="100%" stop-color="#090713"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="44%" r="46%">
+      <stop offset="0%" stop-color="#ffd978" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#ffd978" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffd978" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect x="16" y="16" width="268" height="418" rx="10" fill="none" stroke="#ffd978" stroke-opacity="0.45"/>
+  <circle cx="150" cy="200" r="105" fill="url(#halo)"/>
+  <g fill="none" stroke="#ffd978" stroke-opacity="0.48">
+    <circle cx="150" cy="200" r="58"/>
+    <circle cx="150" cy="200" r="82"/>
+    <path d="M150 112 V288 M62 200 H238 M88 138 L212 262 M212 138 L88 262"/>
+  </g>
+  <path d="M150 254 C122 226 116 198 150 174 C184 198 178 226 150 254 Z" fill="#fff2bd" opacity="0.22" stroke="#ffd978"/>
+  <path d="M150 174 C136 198 137 221 150 254 C163 221 164 198 150 174 Z" fill="none" stroke="#ffd978" stroke-opacity="0.7"/>
+  <path d="M82 330 C118 306 182 306 218 330 C180 356 120 356 82 330 Z" fill="#2b1b48" stroke="#ffd978" stroke-opacity="0.35"/>
+  <path d="M48 92 C80 72 112 76 130 98 M170 98 C190 76 224 72 252 92" stroke="#a996d8" stroke-opacity="0.35" fill="none"/>
+
+  <text x="150" y="72" font-family="Georgia, serif" font-size="15" fill="#ffd978" text-anchor="middle" letter-spacing="4">TRUYEN THAN THOAI</text>
+  <text x="150" y="106" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#fff2bd" text-anchor="middle">VAN PHAT</text>
+  <path d="M78 126 H222" stroke="#ffd978" stroke-opacity="0.55"/>
+  <text x="150" y="384" font-family="Arial, sans-serif" font-size="10" fill="#c6b8e7" text-anchor="middle" letter-spacing="2">HAU TAY DU KY</text>
+</svg>

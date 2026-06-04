@@ -1,7 +1,7 @@
 ---
 title: "Trấn Yểm Sông Tô Lịch"
 author: "Nguyễn Hùng Cường"
-cover: "@/assets/books/demo-cover.svg"
+cover: "@/assets/books/tran-yem-song-to-lich.svg"
 description: "Loạt bài ghi chép chấn động về những tai họa bí ẩn xảy ra khi đội thi công nạo vét sông Tô Lịch (Hà Nội) năm 2001 phá vỡ trận đồ bát quái trấn yểm ngàn năm của Cao Biền — kẻ tiết độ sứ nhà Đường từng dùng phép thuật phong thủy để bế long mạch nước Việt."
 totalChapters: 4
 ---

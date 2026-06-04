@@ -1,7 +1,7 @@
 ---
 title: "Truyện Thần Thoại Vạn Phật"
 author: "admin"
-cover: "@/assets/books/demo-cover.svg"
+cover: "@/assets/books/truyen-than-thoai-van-phat.svg"
 description: "Tiểu thuyết thần thoại hậu Tây Du Ký — sau khi thầy trò Đường Tăng thụ phong ở Lôi Âm, Thiên Ma Xích Khao Mã Hầu xuất hiện với Xá Lợi Hắc, đại náo tam giới. Một anh tài bí ẩn mang pháp bảo Tịnh Thổ Đồng Chung thách chiến Như Lai, trong khi Đại Thiên Ba Tuần — Ma Vương ngàn đời — cũng tái xuất thế gian."
 totalChapters: 3
 ---

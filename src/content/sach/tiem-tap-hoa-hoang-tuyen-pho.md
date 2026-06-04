@@ -1,7 +1,7 @@
 ---
 title: "Tiệm Tạp Hóa Hoàng Tuyền Phố"
 author: "admin"
-cover: "@/assets/books/demo-cover.svg"
+cover: "@/assets/books/tiem-tap-hoa-hoang-tuyen-pho.svg"
 description: "Truyện tâm linh kỳ bí về một sinh viên nhận làm quản lý ca đêm tại tiệm tạp hóa cuối hẻm — nơi khách hàng toàn mặc áo xanh, áo vàng, áo đỏ kỳ lạ, và người giao hàng hốt hoảng cảnh báo: 'Chắc là ngươi gặp quỷ rồi'."
 totalChapters: 2
 ---

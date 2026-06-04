@@ -1,16 +1,37 @@
 [
   {
+    "slug": "cau-chuyen-ve-dia-tang-va-me-quan-the-am",
+    "title": "Câu Chuyện Về Địa Tạng Vương Bồ Tát Và Mẹ Quán Thế Âm",
+    "description": "Chia sẻ câu chuyện có thật về việc niệm kinh Địa Tạng, cầu nguyện mẹ Quán Thế Âm — và ơn lành đã cứu mẹ con sản phụ trong cơn nguy kịch, cùng bài học về lòng từ thiện và sự che chở.",
+    "cover": null,
+    "date": "2026-06-04",
+    "tags": [
+      "địa tạng",
+      "quán thế âm",
+      "kinh địa tạng",
+      "linh ứng",
+      "mang thai",
+      "từ thiện",
+      "phật giáo"
+    ],
+    "author": "Một Phật Tử",
+    "type": "article",
+    "url": "/bai-viet/cau-chuyen-ve-dia-tang-va-me-quan-the-am"
+  },
+  {
     "slug": "khao-binh-bang-buffet",
     "title": "Khao Binh Bằng Buffet",
     "description": "Câu chuyện về ông thầy pháp nghèo ở làng quê miền Bắc, chuyên trừ tà bắt ma không lấy tiền của dân nghèo — và chuyện khao binh âm binh bằng một bàn tiệc buffet kỳ lạ.",
     "cover": null,
     "date": "2026-06-04",
     "tags": [
-      "Tâm Linh",
-      "Kể Chuyện",
-      "Tín Ngưỡng Dân Gian"
+      "tâm linh",
+      "kể chuyện",
+      "tín ngưỡng dân gian",
+      "âm binh",
+      "thầy pháp"
     ],
-    "author": "admin",
+    "author": "Lê Hoàng Phúc",
     "type": "article",
     "url": "/bai-viet/khao-binh-bang-buffet"
   },
@@ -21,12 +42,13 @@
     "cover": null,
     "date": "2026-06-04",
     "tags": [
-      "Kể Chuyện",
-      "Nhân Quả",
-      "Tín Ngưỡng Dân Gian",
-      "Triết Lý"
+      "kể chuyện",
+      "nhân quả",
+      "tín ngưỡng dân gian",
+      "triết lý",
+      "cổ tích"
     ],
-    "author": "admin",
+    "author": "Lê Hoàng Phúc",
     "type": "article",
     "url": "/bai-viet/ngam-ngai-tim-tram"
   },
@@ -37,11 +59,13 @@
     "cover": null,
     "date": "2026-06-04",
     "tags": [
-      "Tâm Linh",
-      "Kể Chuyện",
-      "Tín Ngưỡng Dân Gian"
+      "tâm linh",
+      "kể chuyện",
+      "tín ngưỡng dân gian",
+      "thầy đồ",
+      "trừ tà"
     ],
-    "author": "admin",
+    "author": "Lê Hoàng Phúc",
     "type": "article",
     "url": "/bai-viet/ong-noi-toi-la-thay-do"
   },

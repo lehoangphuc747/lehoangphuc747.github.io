@@ -1,7 +1,7 @@
 ---
 title: "Nhật Kí Bệnh Viện"
 author: "admin"
-cover: "@/assets/books/demo-cover.svg"
+cover: "@/assets/books/nhat-ki-benh-vien.svg"
 description: "Loạt bút ký chân thực từ hành lang bệnh viện — nơi người viết ghi lại những câu chuyện đau lòng về nhân quả, nghiệp duyên và sự mất mát. Từ đứa bé 13 tuổi mắc viêm màng não đến cháu bé 24 tháng nuốt phải dị vật, mỗi câu chuyện là một bài học về lòng tham và nghiệp báo."
 totalChapters: 2
 ---

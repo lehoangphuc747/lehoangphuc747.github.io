@@ -1,7 +1,7 @@
 ---
 title: "Trấn Yểm Tràng An Cổ"
 author: "admin"
-cover: "@/assets/books/demo-cover.svg"
+cover: "@/assets/books/tran-yem-trang-an.svg"
 description: "Loạt bài điều tra về trận đồ trấn yểm bí ẩn ngàn năm tại Tràng An Cổ (Ninh Bình) — nơi phát hiện hàng trăm bộ xương người, xương thú, tiền cổ và vô số câu chuyện tâm linh kỳ bí gắn liền với long mạch quốc gia thời Đinh, Lê."
 totalChapters: 6
 ---

@@ -1,0 +1,32 @@
+<svg width="300" height="450" viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#20150d"/>
+      <stop offset="50%" stop-color="#0c1713"/>
+      <stop offset="100%" stop-color="#050403"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6b064" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#d6b064" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect x="16" y="16" width="268" height="418" rx="10" fill="none" stroke="#b99052" stroke-opacity="0.5"/>
+  <circle cx="150" cy="225" r="92" fill="url(#seal)"/>
+  <circle cx="150" cy="225" r="65" fill="none" stroke="#d6b064" stroke-opacity="0.55"/>
+  <circle cx="150" cy="225" r="31" fill="none" stroke="#d6b064" stroke-opacity="0.45"/>
+  <path d="M150 160 V290 M85 225 H215 M104 179 L196 271 M196 179 L104 271" stroke="#d6b064" stroke-opacity="0.5"/>
+  <path d="M58 338 Q100 318 150 337 T242 338 V407 H58 Z" fill="#08100e" opacity="0.85"/>
+  <path d="M58 358 Q100 344 150 360 T242 358" fill="none" stroke="#315045" stroke-opacity="0.75"/>
+  <g stroke="#8b6239" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <path d="M78 320 V390"/>
+    <path d="M118 305 V390"/>
+    <path d="M187 310 V390"/>
+    <path d="M224 324 V390"/>
+  </g>
+
+  <text x="150" y="82" font-family="Georgia, serif" font-size="17" fill="#d6b064" text-anchor="middle" letter-spacing="4">TRAN YEM</text>
+  <text x="150" y="116" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#f4e4c1" text-anchor="middle">SONG TO LICH</text>
+  <path d="M78 137 H222" stroke="#d6b064" stroke-opacity="0.55"/>
+  <text x="150" y="382" font-family="Arial, sans-serif" font-size="10" fill="#c4aa80" text-anchor="middle" letter-spacing="2">TRAN DO BAT QUAI</text>
+</svg>
