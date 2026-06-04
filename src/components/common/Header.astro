@@ -244,7 +244,8 @@ const links = [
     // Logout
     document.getElementById("auth-logout-link")?.addEventListener("click", async (e) => {
         e.preventDefault();
-        await fetch("/api/auth/sign-out", { method: "POST", credentials: "include" });
+        const { signOut } = await import("../../lib/auth-client");
+        await signOut();
         window.location.href = "/";
     });
 </script>

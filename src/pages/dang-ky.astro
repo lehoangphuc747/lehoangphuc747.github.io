@@ -228,59 +228,109 @@ export const prerender = false;
   }
 </style>
 
-<script>
-  const form = document.getElementById("register-form") as HTMLFormElement;
-  const googleBtn = document.getElementById("google-login") as HTMLButtonElement;
-  const errorDiv = document.getElementById("error-message") as HTMLDivElement;
-  const successDiv = document.getElementById("success-message") as HTMLDivElement;
+  <script>
+    const form = document.getElementById("register-form") as HTMLFormElement;
+    const googleBtn = document.getElementById("google-login") as HTMLButtonElement;
+    const errorDiv = document.getElementById("error-message") as HTMLDivElement;
+    const successDiv = document.getElementById("success-message") as HTMLDivElement;
 
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    errorDiv.style.display = "none";
-    successDiv.style.display = "none";
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorDiv.style.display = "none";
+      successDiv.style.display = "none";
 
-    const name = (document.getElementById("name") as HTMLInputElement).value;
-    const email = (document.getElementById("email") as HTMLInputElement).value;
-    const password = (document.getElementById("password") as HTMLInputElement).value;
+      console.log('Registration form submitted');
 
-    try {
-      const { signUp } = await import("../lib/auth-client");
-      const result = await signUp.email({
-        email,
-        password,
-        name,
-        callbackURL: "/"
-      });
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
 
-      if (result.error) {
-        errorDiv.textContent = result.error.message || "Đăng ký thất bại";
+      if (!nameInput || !emailInput || !passwordInput) {
+        errorDiv.textContent = "Lỗi hệ thống: Không tìm thấy trường input";
         errorDiv.style.display = "block";
-      } else {
-        successDiv.textContent = "Đăng ký thành công! Đang chuyển hướng...";
-        successDiv.style.display = "block";
-        setTimeout(() => {
-          window.location.href = "/";
-        }, 1500);
+        console.error('Missing input elements');
+        return;
       }
-    } catch (err: any) {
-      errorDiv.textContent = err?.message || "Có lỗi xảy ra, vui lòng thử lại";
-      errorDiv.style.display = "block";
-    }
-  });
 
-  googleBtn?.addEventListener("click", async () => {
-    errorDiv.style.display = "none";
-    successDiv.style.display = "none";
-    try {
-      const { signIn } = await import("../lib/auth-client");
-      const result = await signIn.social({ provider: "google", callbackURL: "/" });
-      if (result?.error) {
-        errorDiv.textContent = result.error.message || "Không thể đăng ký bằng Google";
+      const name = nameInput.value;
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      console.log('Form data retrieved:', { name, email: email || '(empty)', password: password ? '[HIDDEN]' : '(empty)' });
+
+      try {
+        console.log('Calling signUp.email with email:', email || '(empty)');
+        const authModule = await import("../lib/auth-client");
+        console.log('authModule:', authModule);
+        
+        if (!authModule || !authModule.signUp) {
+          throw new Error('signUp function not found in auth module');
+        }
+        
+        const { signUp } = authModule;
+        console.log('signUp function:', signUp);
+        
+        const result = await signUp.email({
+          email,
+          password,
+          name,
+          callbackURL: "/"
+        });
+
+        console.log('signUp result received:', result);
+
+        if (!result) {
+          errorDiv.textContent = "Không nhận được phản hồi từ máy chủ";
+          errorDiv.style.display = "block";
+          console.error('No result from signUp');
+          return;
+        }
+
+        if (result.error) {
+          errorDiv.textContent = result.error.message || "Đăng ký thất bại";
+          errorDiv.style.display = "block";
+          console.error('signUp error:', result.error);
+        } else {
+          successDiv.textContent = "Đăng ký thành công! Đang chuyển hướng...";
+          successDiv.style.display = "block";
+          console.log('Registration successful, redirecting...');
+          setTimeout(() => {
+            window.location.href = "/";
+          }, 1500);
+        }
+      } catch (err: any) {
+        errorDiv.textContent = err?.message || "Có lỗi xảy ra, vui lòng thử lại";
         errorDiv.style.display = "block";
+        console.error('Registration catch error:', err);
       }
-    } catch (err: any) {
-      errorDiv.textContent = err?.message || "Không thể đăng ký bằng Google";
-      errorDiv.style.display = "block";
-    }
-  });
-</script>
+    });
+
+    googleBtn?.addEventListener("click", async () => {
+      errorDiv.style.display = "none";
+      successDiv.style.display = "none";
+      console.log('Google login button clicked');
+      try {
+        console.log('Calling signIn.social with provider: google');
+        const { signIn } = await import("../lib/auth-client");
+        const result = await signIn.social({ provider: "google", callbackURL: "/" });
+
+        console.log('Google signIn result:', result);
+
+        if (!result) {
+          errorDiv.textContent = "Không nhận được phản hồi từ máy chủ";
+          errorDiv.style.display = "block";
+          console.error('No result from Google signIn');
+          return;
+        }
+        if (result?.error) {
+          errorDiv.textContent = result.error.message || "Không thể đăng ký bằng Google";
+          errorDiv.style.display = "block";
+          console.error('Google signIn error:', result.error);
+        }
+      } catch (err: any) {
+        errorDiv.textContent = err?.message || "Không thể đăng ký bằng Google";
+        errorDiv.style.display = "block";
+        console.error('Google login catch error:', err);
+      }
+    });
+  </script>
