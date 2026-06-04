@@ -1,0 +1,14 @@
+name = "phucphatphap"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "phucphatphap_auth"
+database_name = "phucphatphap-auth"
+database_id = "91da1cd0-02eb-4ff9-b2d7-12549c5bb85b"
+
+[vars]
+BETTER_AUTH_SECRET = "SToUD55PAwxEfrDYCwe/Fyf3V3PpTjMhReM7h0ReK6Y="
+GOOGLE_CLIENT_ID = "873088996873-1sb6se19s9uvngtl83eskvtc0hthhgno.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET = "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"
