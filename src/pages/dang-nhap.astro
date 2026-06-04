@@ -241,11 +241,16 @@ export const prerender = false;
   });
 
   googleBtn?.addEventListener("click", async () => {
+    errorDiv.style.display = "none";
     try {
       const { signIn } = await import("../lib/auth-client");
-      await signIn.social({ provider: "google", callbackURL: "/" });
-    } catch (err) {
-      errorDiv.textContent = "Không thể đăng nhập bằng Google";
+      const result = await signIn.social({ provider: "google", callbackURL: "/" });
+      if (result?.error) {
+        errorDiv.textContent = result.error.message || "Không thể đăng nhập bằng Google";
+        errorDiv.style.display = "block";
+      }
+    } catch (err: any) {
+      errorDiv.textContent = err?.message || "Không thể đăng nhập bằng Google";
       errorDiv.style.display = "block";
     }
   });
