@@ -1,7 +1,8 @@
 ---
 title: "Vong Linh Trên Ngọn Tre Và Người Cha Linh Thiêng"
 description: "Hai câu chuyện tâm linh có thật về thế giới u minh: Nghi thức trục vong kỳ bí của thầy đồng miền Nam và người cha quá cố vẫn giữ nguyên nếp sinh hoạt gọi con dậy nấu cơm."
-pubDate: 2026-06-04
+date: 2026-06-04
+author: "admin"
 category: "tam-linh"
 videoUrl: "https://youtu.be/UZwQ-5sCvtw"
 cover: "../../assets/bai-viet/vong-linh-tren-ngon-tre-va-nguoi-cha-linh-thieng.jpg"

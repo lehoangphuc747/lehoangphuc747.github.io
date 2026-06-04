@@ -1,5 +1,67 @@
 [
   {
+    "slug": "khao-binh-bang-buffet",
+    "title": "Khao Binh Bằng Buffet",
+    "description": "Câu chuyện về ông thầy pháp nghèo ở làng quê miền Bắc, chuyên trừ tà bắt ma không lấy tiền của dân nghèo — và chuyện khao binh âm binh bằng một bàn tiệc buffet kỳ lạ.",
+    "cover": null,
+    "date": "2026-06-04",
+    "tags": [
+      "Tâm Linh",
+      "Kể Chuyện",
+      "Tín Ngưỡng Dân Gian"
+    ],
+    "author": "admin",
+    "type": "article",
+    "url": "/bai-viet/khao-binh-bang-buffet"
+  },
+  {
+    "slug": "ngam-ngai-tim-tram",
+    "title": "Ngậm Ngải Tìm Trầm",
+    "description": "Truyện cổ tích dân gian về lòng tham và hậu quả: hai người bạn cùng lừa nhau để đoạt ngải quý và ngọc bích, rồi cả hai cùng hóa thành đá và cây cổ thụ — để lại những dấu tích còn in trên núi Mẫu Tử, tỉnh Khánh Hòa đến ngày nay.",
+    "cover": null,
+    "date": "2026-06-04",
+    "tags": [
+      "Kể Chuyện",
+      "Nhân Quả",
+      "Tín Ngưỡng Dân Gian",
+      "Triết Lý"
+    ],
+    "author": "admin",
+    "type": "article",
+    "url": "/bai-viet/ngam-ngai-tim-tram"
+  },
+  {
+    "slug": "ong-noi-toi-la-thay-do",
+    "title": "Ông Nội Tôi Là Thầy Đồ",
+    "description": "Ký ức về người ông bí ẩn — thầy đồ viết chữ Nho mỗi trưa hè, khoác tay nải lên đường không ai biết đi đâu, và một lần ra tay trừ tà thầy cúng hại dân chợ làng.",
+    "cover": null,
+    "date": "2026-06-04",
+    "tags": [
+      "Tâm Linh",
+      "Kể Chuyện",
+      "Tín Ngưỡng Dân Gian"
+    ],
+    "author": "admin",
+    "type": "article",
+    "url": "/bai-viet/ong-noi-toi-la-thay-do"
+  },
+  {
+    "slug": "vong-linh-tre-ngon-tre-va-nguoi-cha-linh-thieng",
+    "title": "Vong Linh Trên Ngọn Tre Và Người Cha Linh Thiêng",
+    "description": "Hai câu chuyện tâm linh có thật về thế giới u minh: Nghi thức trục vong kỳ bí của thầy đồng miền Nam và người cha quá cố vẫn giữ nguyên nếp sinh hoạt gọi con dậy nấu cơm.",
+    "cover": null,
+    "date": "2026-06-04",
+    "tags": [
+      "Tâm Linh",
+      "Kể Chuyện",
+      "Nhân Quả",
+      "Nghiệp Lực"
+    ],
+    "author": "admin",
+    "type": "article",
+    "url": "/bai-viet/vong-linh-tre-ngon-tre-va-nguoi-cha-linh-thieng"
+  },
+  {
     "slug": "ho-phap-vong-chay",
     "title": "Hộ Pháp Vong Cháy — Cặp Đôi Mua Nhà Ma Và Cái Kết Đắng",
     "description": "Câu chuyện về cặp đôi kiếm tiền bằng cách mua nhà ma, trừ tà rồi bán lại. Khi gặp phải căn nhà có vong nữ tự thiêu, người chồng đã giết vợ và phải trả giá cho nghiệp quả.",
@@ -1174,6 +1236,17 @@
     "url": "/sach/kinh-phap-cu"
   },
   {
+    "slug": "nhat-ki-benh-vien",
+    "title": "Nhật Kí Bệnh Viện",
+    "description": "Loạt bút ký chân thực từ hành lang bệnh viện — nơi người viết ghi lại những câu chuyện đau lòng về nhân quả, nghiệp duyên và sự mất mát. Từ đứa bé 13 tuổi mắc viêm màng não đến cháu bé 24 tháng nuốt phải dị vật, mỗi câu chuyện là một bài học về lòng tham và nghiệp báo.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "admin",
+    "type": "book",
+    "url": "/sach/nhat-ki-benh-vien"
+  },
+  {
     "slug": "phap-su-ho-tran",
     "title": "Pháp Sư Họ Trần",
     "description": "Loạt chuyện tâm linh về pháp sư họ Trần — những trận chiến giữa chính và tà, giữa ánh sáng và bóng tối trong thế giới tâm linh Việt Nam.",
@@ -1194,6 +1267,50 @@
     "author": "Quan Đặng Lộ",
     "type": "book",
     "url": "/sach/thuy-am-ky"
+  },
+  {
+    "slug": "tiem-tap-hoa-hoang-tuyen-pho",
+    "title": "Tiệm Tạp Hóa Hoàng Tuyền Phố",
+    "description": "Truyện tâm linh kỳ bí về một sinh viên nhận làm quản lý ca đêm tại tiệm tạp hóa cuối hẻm — nơi khách hàng toàn mặc áo xanh, áo vàng, áo đỏ kỳ lạ, và người giao hàng hốt hoảng cảnh báo: 'Chắc là ngươi gặp quỷ rồi'.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "admin",
+    "type": "book",
+    "url": "/sach/tiem-tap-hoa-hoang-tuyen-pho"
+  },
+  {
+    "slug": "tran-yem-song-to-lich",
+    "title": "Trấn Yểm Sông Tô Lịch",
+    "description": "Loạt bài ghi chép chấn động về những tai họa bí ẩn xảy ra khi đội thi công nạo vét sông Tô Lịch (Hà Nội) năm 2001 phá vỡ trận đồ bát quái trấn yểm ngàn năm của Cao Biền — kẻ tiết độ sứ nhà Đường từng dùng phép thuật phong thủy để bế long mạch nước Việt.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "Nguyễn Hùng Cường",
+    "type": "book",
+    "url": "/sach/tran-yem-song-to-lich"
+  },
+  {
+    "slug": "tran-yem-trang-an",
+    "title": "Trấn Yểm Tràng An Cổ",
+    "description": "Loạt bài điều tra về trận đồ trấn yểm bí ẩn ngàn năm tại Tràng An Cổ (Ninh Bình) — nơi phát hiện hàng trăm bộ xương người, xương thú, tiền cổ và vô số câu chuyện tâm linh kỳ bí gắn liền với long mạch quốc gia thời Đinh, Lê.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "admin",
+    "type": "book",
+    "url": "/sach/tran-yem-trang-an"
+  },
+  {
+    "slug": "truyen-than-thoai-van-phat",
+    "title": "Truyện Thần Thoại Vạn Phật",
+    "description": "Tiểu thuyết thần thoại hậu Tây Du Ký — sau khi thầy trò Đường Tăng thụ phong ở Lôi Âm, Thiên Ma Xích Khao Mã Hầu xuất hiện với Xá Lợi Hắc, đại náo tam giới. Một anh tài bí ẩn mang pháp bảo Tịnh Thổ Đồng Chung thách chiến Như Lai, trong khi Đại Thiên Ba Tuần — Ma Vương ngàn đời — cũng tái xuất thế gian.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "admin",
+    "type": "book",
+    "url": "/sach/truyen-than-thoai-van-phat"
   },
   {
     "slug": "cuoc-doi-khong-he-ngau-nhien-do-nhan-qua",

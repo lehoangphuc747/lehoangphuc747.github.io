@@ -3,8 +3,37 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./schema";
 
-export function createAuth(env: Env) {
+export function createAuth(env: Env, requestUrl?: string) {
   const db = drizzle(env.phucphatphap_auth, { schema });
+
+  let baseURL = env.BETTER_AUTH_URL;
+  let origin = "";
+
+  if (requestUrl) {
+    try {
+      const parsedUrl = new URL(requestUrl);
+      origin = parsedUrl.origin;
+      if (!baseURL) {
+        baseURL = `${origin}/api/auth`;
+      }
+    } catch (e) {
+      // Ignore parse error
+    }
+  }
+
+  if (!baseURL) {
+    baseURL = "http://localhost:4321/api/auth";
+  }
+
+  const trustedOrigins = [
+    "http://localhost:4321",
+    "http://localhost:4323",
+    "https://phucphatphap.pages.dev"
+  ];
+
+  if (origin && !trustedOrigins.includes(origin)) {
+    trustedOrigins.push(origin);
+  }
 
   return betterAuth({
     database: drizzleAdapter(db, {
@@ -28,8 +57,8 @@ export function createAuth(env: Env) {
         clientSecret: env.GOOGLE_CLIENT_SECRET,
       },
     },
-    baseURL: env.BETTER_AUTH_URL || "http://localhost:4323",
-    trustedOrigins: ["http://localhost:4323"],
+    baseURL,
+    trustedOrigins,
     secret: env.BETTER_AUTH_SECRET,
   });
 }
