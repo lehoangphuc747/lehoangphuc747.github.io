@@ -191,7 +191,7 @@ const displayLabel = label || labels[type];
         if (!slug || !type) return;
 
         // Check initial state
-        fetch(`/api/bookmarks/check?slug=${encodeURIComponent(slug)}&type=${type}`, {
+        fetch(`/api/bookmarks?slug=${encodeURIComponent(slug)}&type=${type}`, {
             credentials: "include",
         })
             .then((r) => r.json())
