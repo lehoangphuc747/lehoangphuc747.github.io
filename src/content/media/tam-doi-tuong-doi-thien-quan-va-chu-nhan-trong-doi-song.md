@@ -25,7 +25,7 @@ Câu nói ấy đưa đạo Phật về đời sống rất thật. Sự việc 
 
 ## Thần Thông Không Qua Được Nghiệp
 
-Bài pháp nhắc đến ngài Mục Kiền Liên, vị đệ tử thần thông đệ nhất của Đức Phật. Nhưng cuối đời, ngài vẫn bị đánh chết. Khi các sư đệ hỏi vì sao có thần thông mà không vận thần thông tránh nạn, ngài trả lời: khi nghiệp đến rồi, một chữ “thần” còn không nhớ, huống hồ chữ “thông”.
+Bài pháp nhắc đến ngài **Mục Kiền Liên**, vị đệ tử thần thông đệ nhất của Đức Phật. Nhưng cuối đời, ngài vẫn bị ngoại đạo đánh chết. Khi các sư đệ hỏi vì sao có thần thông mà không vận thần thông tránh nạn, ngài trả lời: khi nghiệp đến rồi, một chữ “thần” còn không nhớ, huống hồ chữ “thông”.
 
 > *"Thần thông không qua nghiệp lực."*
 
@@ -33,7 +33,7 @@ Câu chuyện này giúp người nghe tỉnh ra khỏi tâm lý thích điều 
 
 ## Bồ Tát Là Người Giác Ngộ Và Giác Ngộ Cho Người
 
-Thầy giải thích chữ Bồ Tát theo nhiều nghĩa. Theo cách dịch của ngài Huyền Trang, Bồ Tát là “hữu tình giác” và “giác hữu tình”: một chúng sanh hữu tình đã giác ngộ, rồi đem sự giác ngộ ấy giúp những hữu tình khác. Theo cách dịch của ngài Cưu Ma La Thập, Bồ Tát là “đại đạo tâm thành tựu chúng sanh”: người có tâm lượng rộng lớn, phát nguyện thành tựu cho mọi loài.
+Thầy giải thích chữ Bồ Tát theo nhiều nghĩa. Theo cách dịch của ngài **Huyền Trang**, Bồ Tát là *“hữu tình giác”* và *“giác hữu tình”*: một chúng sanh hữu tình đã giác ngộ, rồi đem sự giác ngộ ấy giúp những hữu tình khác. Theo cách dịch của ngài **Cưu Ma La Thập**, Bồ Tát là *“đại đạo tâm thành tựu chúng sanh”*: người có tâm lượng rộng lớn, phát nguyện thành tựu cho mọi loài.
 
 > *"Bồ Tát là tự lợi lợi tha, tự giác giác tha."*
 

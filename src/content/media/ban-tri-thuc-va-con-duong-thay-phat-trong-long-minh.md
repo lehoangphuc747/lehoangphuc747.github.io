@@ -17,7 +17,7 @@ Hòa thượng nhắc lại lời của Hòa thượng Thiện Hoa: *“Phúc đ
 
 Từ ý niệm bạn tri thức, bài giảng mở ra câu chuyện Bồ Đề Đạt Ma rời Ấn Độ sang Trung Hoa. Ngài không đi vì thiếu nơi tu, cũng không đi vì ham danh nơi đất khách, mà vì tìm người có thể tiếp nhận mạch sống của thiền. Người ấy là Thần Quang, sau này được đổi tên thành Huệ Khả, vị Tổ thứ hai của Thiền tông Trung Hoa.
 
-Nhưng trước khi gặp Huệ Khả, Bồ Đề Đạt Ma đã gặp vua Lương Võ Đế, một vị vua rất sùng kính Phật giáo. Nhà vua xây chùa, độ tăng, cúng dường rộng lớn, rồi hỏi Tổ mình có bao nhiêu công đức. Câu trả lời của Tổ thật như một tiếng sét: *“Không có công đức gì hết.”* Trong bài giảng, Hòa thượng còn nhấn mạnh rằng cái tâm sân hận của nhà vua khi bị chạm tự ái mới chính là tướng địa ngục hiện ra.
+Nhưng trước khi gặp Huệ Khả, Bồ Đề Đạt Ma đã gặp vua **Lương Võ Đế**, một vị vua rất sùng kính Phật giáo. Nhà vua xây chùa, độ tăng, cúng dường rộng lớn, rồi hỏi Tổ mình có bao nhiêu công đức. Câu trả lời của Tổ thật như một tiếng sét: *“Không có công đức gì hết.”* Trong bài giảng, Hòa thượng còn nhấn mạnh rằng cái tâm sân hận của nhà vua khi bị chạm tự ái mới chính là tướng địa ngục hiện ra.
 
 Ở đây không phải phủ nhận việc xây chùa, tô tượng, đúc chuông. Những việc ấy vẫn lành, vẫn quý, vẫn cần. Nhưng nếu làm rồi chấp, làm rồi khoe, làm rồi mong được công nhận, thì phước ấy đã bị tâm ngã mạn làm cho nhiễm ô. Một phút sân si có thể đốt cháy công phu nhiều năm. Người xưa nói: *“Đốn củi ba năm, thiêu một giờ.”* Tu cũng vậy, dựng xây rất lâu, đánh mất rất nhanh.
 
@@ -29,7 +29,7 @@ Câu chuyện cô gái chăn bò Sujata cúng dường Đức Phật bát sữa 
 
 ## Huệ Khả Cầu An Tâm
 
-Thần Quang tìm đến Bồ Đề Đạt Ma giữa tuyết lạnh, đứng ngoài cửa cầu pháp. Tổ vẫn ngồi yên. Cuối cùng, Thần Quang chặt cánh tay dâng lên để biểu lộ quyết tâm. Khi Tổ hỏi: “Ông cầu gì?”, Thần Quang đáp: “Con cầu được an tâm.” Tổ bảo: “Đem tâm ông ra đây, ta an cho.” Thần Quang tìm lại thì không thấy tâm đâu. Tổ nói: “Ta đã an tâm cho ông rồi.”
+Thần Quang tìm đến **Bồ Đề Đạt Ma** giữa tuyết lạnh, đứng ngoài cửa cầu pháp. Tổ vẫn ngồi yên. Cuối cùng, Thần Quang chặt cánh tay dâng lên để biểu lộ quyết tâm. Khi Tổ hỏi: *“Ông cầu gì?”*, Thần Quang đáp: *“Con cầu được an tâm.”* Tổ bảo: *“Đem tâm ông ra đây, ta an cho.”* Thần Quang tìm lại thì không thấy tâm đâu. Tổ nói: *“Ta đã an tâm cho ông rồi.”*
 
 Câu chuyện ấy không chỉ là một công án cổ. Nó chỉ thẳng vào chỗ người tu thường lầm: ta tưởng tâm là một vật có thể đem ra sửa, đem ra nắm, đem ra đặt yên. Nhưng khi thật sự quay lại tìm, cái tâm vọng động ấy không có thực thể cố định. Nhìn thấu nó, nó tự lặng. Không phải Tổ dùng quyền năng làm tâm yên, mà Tổ chỉ cho Huệ Khả thấy cái tâm bất an vốn không thể nắm bắt.
 
@@ -45,7 +45,7 @@ Huệ Năng không học chữ nhiều, nhưng tu ngay trong công việc. Khi g
 
 ## Tìm Hoa Trong Cây, Tìm Nước Trong Đất
 
-Hòa thượng diễn giải các hình ảnh thiền môn: chẻ cây tìm hoa, chẻ cây tìm lửa, đào đất tìm nước. Nghe qua tưởng vô lý, nhưng đó là biểu tượng cho việc tìm trí tuệ trong chính thân tâm này. Thân vật chất này không phải chỉ là chướng ngại. Trong nó ẩn một năng lực, một trí tuệ, một công đức. Người tu không chạy tìm bên ngoài, mà đào sâu vào chính mình để tìm cái chân linh.
+Hòa thượng diễn giải các hình ảnh thiền môn: chẻ cây tìm hoa, chẻ cây tìm lửa, đào đất tìm nước. Nghe qua tưởng vô lý, nhưng đó là biểu tượng cho việc tìm trí tuệ trong chính thân tâm này. Thân vật chất này không phải chỉ là chướng ngại. Trong nó ẩn một năng lực, một trí tuệ, một công đức. Người tu không chạy tìm bên ngoài, mà đào sâu vào chính mình để tìm cái **chân linh**.
 
 Nước trong thì trăng hiện. Tâm phẳng lặng, không còn hỷ nộ ái ố chi phối, thì Phật hiện vào. Khi tâm còn đầy bùn động, dù Phật ở trước mặt cũng không thấy. Khi tâm trong, nhìn cây, nhìn núi, nhìn trời, nhìn người, đâu cũng có thể thấy Phật.
 

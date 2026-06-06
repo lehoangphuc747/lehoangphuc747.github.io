@@ -13,7 +13,7 @@ Con người cũng vậy. Nếu thời chưa đến, lực chưa đủ, đức c
 
 ## Càng Tranh, Khí Càng Tán
 
-Muốn tiến lên không sai. Muốn thoát nghèo, muốn có chỗ đứng, muốn được nhìn nhận, đó là động lực rất thật của kiếp người. Nhưng khi cái muốn ấy biến thành nóng ruột, so đo, đố kỵ, cưỡng cầu, nó bắt đầu làm loạn khí trong thân.
+Muốn tiến lên không sai. Muốn thoát nghèo, muốn có chỗ đứng, muốn được nhìn nhận, đó là động lực rất thật của kiếp người. Nhưng khi cái muốn ấy biến thành nóng ruột, so đo, đố kỵ, cưỡng cầu, nó bắt đầu làm **loạn khí** trong thân.
 
 Một khi khí đã loạn, mắt nhìn không còn sáng, tai nghe không còn sâu, miệng nói dễ gấp, tay làm dễ sai. Người ấy tưởng mình đang chạy về phía giàu sang, nhưng thật ra đang tự đốt vận khí của mình trên đường đi.
 
@@ -27,7 +27,7 @@ Khi nghèo, con người dễ nóng lòng. Thấy người khác mua nhà, mua x
 
 Dưỡng vận không phải là ngồi yên đợi trời ban lộc, cũng không phải thắp vài nén nhang rồi mong tiền tài tự đến. Vận là kết quả của một quá trình âm thầm bồi đắp: trong tâm, trong đức, trong khí, trong cách ta sống với đời.
 
-Người đời thường chỉ thấy khoảnh khắc một người đổi vận, nhưng không thấy những năm tháng họ cúi đầu chịu khó, nhẫn nhịn học hỏi, giữ chữ tín, tránh xa thị phi, sửa mình trong lặng lẽ. Cái gọi là “may mắn” nhiều khi chỉ là lúc căn cơ đã đủ, thời thế vừa đến, phúc đức vừa chín, nhân duyên vừa thành.
+Người đời thường chỉ thấy khoảnh khắc một người đổi vận, nhưng không thấy những năm tháng họ cúi đầu chịu khó, nhẫn nhịn học hỏi, giữ chữ tín, tránh xa thị phi, sửa mình trong lặng lẽ. Cái gọi là “may mắn” nhiều khi chỉ là lúc **căn cơ đã đủ, thời thế vừa đến, phúc đức vừa chín, nhân duyên vừa thành**.
 
 Dưỡng tâm là học cách lắng xuống giữa ồn ào. Không vì một lời khen mà tự cao, không vì một lần thất bại mà tự hủy, không vì người khác đi nhanh mà quên nhịp bước của mình. Người tâm vững dù hiện tại chưa sáng cũng không tự làm mình tăm tối. Họ biết giữ trong lòng một khoảng lặng để quan sát, suy xét và chờ thời.
 
@@ -45,7 +45,7 @@ Một người có tài mà không có đức, càng lên cao càng dễ rơi. C
 
 Đức là chữ tín trong làm ăn. Đức là sự tử tế trong lúc có thể lợi dụng người khác mà không làm. Đức là biết giữ nghĩa khi lợi ích trước mắt đang kéo mình đi. Đức là không vì một chút hơn thua mà phá hỏng nhân duyên lâu dài.
 
-Lão Tử nói nước mềm mà thắng cứng, ở chỗ thấp mà không tranh nhưng không gì không thấm qua được. Người biết dưỡng vận học đạo của nước: không cứng nhắc đối đầu với đời, không vội đứng lên chỗ cao để thiên hạ nhìn thấy, không tranh từng chút lợi nhỏ khiến lòng mình khô cạn. Họ biết cúi khi cần cúi, lùi khi cần lùi, im khi cần im, chảy vòng qua đá mà vẫn không mất hướng về biển.
+**Lão Tử** nói nước mềm mà thắng cứng, ở chỗ thấp mà không tranh nhưng không gì không thấm qua được. Người biết dưỡng vận học đạo của nước: không cứng nhắc đối đầu với đời, không vội đứng lên chỗ cao để thiên hạ nhìn thấy, không tranh từng chút lợi nhỏ khiến lòng mình khô cạn. Họ biết cúi khi cần cúi, lùi khi cần lùi, im khi cần im, chảy vòng qua đá mà vẫn không mất hướng về biển.
 
 Cái mềm ấy không phải yếu đuối. Đó là sức mạnh sâu hơn sự cứng cỏi bên ngoài. Cứng quá thì gãy, sắc quá thì mẻ, nóng quá thì cạn. Chỉ người biết mềm, biết nhẫn, biết thấp, biết chứa mới đi qua biến động mà không mất gốc.
 

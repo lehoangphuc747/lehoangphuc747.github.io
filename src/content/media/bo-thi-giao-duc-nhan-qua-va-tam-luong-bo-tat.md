@@ -17,11 +17,11 @@ Lão sư Lý từng đưa ra một ví dụ giản dị: cha mình thì mình th
 
 Bài giảng nối kết Phật pháp với cách nhìn của khoa học hiện đại về nhiều tầng không gian. Khoa học nói đến không gian ba chiều, bốn chiều, năm chiều, và trên lý luận có thể có vô số chiều. Con người ở trong một phạm vi rất hẹp, giống như chỉ thấy được một đoạn sóng ánh sáng thích hợp với mắt mình. Sóng dài hơn hay ngắn hơn thì mắt không thấy, nhưng thiết bị khoa học vẫn đo được.
 
-Nhà Phật từ lâu đã nói đến những cảnh giới khác nhau. Nhưng điều đặc biệt là Phật pháp không chỉ mô tả, mà còn chỉ ra nguyên nhân vì sao có sự ngăn cách ấy: vọng tưởng, phân biệt, chấp trước của chúng sanh tạo thành vô lượng tầng không gian. Muốn đột phá, không phải đi tìm một máy móc bên ngoài, mà phải quay về buông xả vọng niệm trong tâm.
+Nhà Phật từ lâu đã nói đến những cảnh giới khác nhau. Nhưng điều đặc biệt là Phật pháp không chỉ mô tả, mà còn chỉ ra nguyên nhân vì sao có sự ngăn cách ấy: **vọng tưởng, phân biệt, chấp trước** của chúng sanh tạo thành vô lượng tầng không gian. Muốn đột phá, không phải đi tìm một máy móc bên ngoài, mà phải quay về buông xả vọng niệm trong tâm.
 
 > *"Tâm càng thanh tịnh, cảnh giới mà bạn có thể tiếp xúc được sẽ càng rộng lớn. Vọng niệm càng nhiều, phiền não càng nhiều, phạm vi của bạn sẽ càng nhỏ."*
 
-Tám vạn bốn ngàn pháp môn, xét đến cùng, đều là phương tiện tu thiền định, đều nhằm tiêu trừ vọng tưởng, phân biệt, chấp trước, hồi phục chân tâm. Chân tâm vốn “bao thái hư, lượng khắp pháp giới”, không gì không biết, không gì không thể. Nhưng vì phiền não che phủ nên năng lực ấy không hiển lộ.
+**Tám vạn bốn ngàn pháp môn**, xét đến cùng, đều là phương tiện tu thiền định, đều nhằm tiêu trừ vọng tưởng, phân biệt, chấp trước, hồi phục chân tâm. Chân tâm vốn “bao thái hư, lượng khắp pháp giới”, không gì không biết, không gì không thể. Nhưng vì phiền não che phủ nên năng lực ấy không hiển lộ.
 
 ## Giáo Dục Là Gốc Của Gia Đình Và Quốc Gia
 
@@ -33,13 +33,13 @@ Giáo dục chân thật phải dạy con người buông bỏ tâm tự tư t�
 
 ## Bố Thí Là Lưu Thông, Không Phải Mất Đi
 
-Pháp sư kể rằng nhiều người hỏi vì sao pháp duyên của ngài thù thắng. Câu trả lời rất đơn giản: bố thí. Kinh sách, băng giảng, đĩa giảng không giữ bản quyền, không cấm in sao, mà hoan nghênh lưu thông. Chính vì không giữ riêng nên giáo pháp được truyền khắp thế giới, lợi ích cho số đông.
+Pháp sư kể rằng nhiều người hỏi vì sao pháp duyên của ngài thù thắng. Câu trả lời rất đơn giản: **bố thí**. Kinh sách, băng giảng, đĩa giảng không giữ bản quyền, không cấm in sao, mà hoan nghênh lưu thông. Chính vì không giữ riêng nên giáo pháp được truyền khắp thế giới, lợi ích cho số đông.
 
 > *"Thông hóa giống như nước chảy, nhất định phải lưu thông. Đi nhiều đến nhiều, đi ít đến ít, không đi thì không đến."*
 
-Tiền tài cũng vậy. Tài không nên tích chứa. Kinh Phật nói tích tài thì tán đạo, đạo sẽ không còn. Tài phải được dùng vào việc lợi ích chúng sanh, giúp người khổ nạn, in kinh, hoằng pháp, cứu tế, giáo dục. Càng lưu thông đúng pháp, phước càng tăng trưởng. Giữ chặt vì tham thì tưởng là được, nhưng thật ra đã làm nghẹt dòng phước.
+Tiền tài cũng vậy. Tài không nên tích chứa. Kinh Phật nói **tích tài thì tán đạo**, đạo sẽ không còn. Tài phải được dùng vào việc lợi ích chúng sanh, giúp người khổ nạn, in kinh, hoằng pháp, cứu tế, giáo dục. Càng lưu thông đúng pháp, phước càng tăng trưởng. Giữ chặt vì tham thì tưởng là được, nhưng thật ra đã làm nghẹt dòng phước.
 
-Bố thí không chỉ có tài thí. Người đời nay có tiền là do đời trước tu tài bố thí. Có trí tuệ là do tu pháp bố thí. Khỏe mạnh sống lâu là do tu vô úy bố thí. Tu nhân nào được quả ấy. Không tu nhân mà muốn quả hiện tiền là điều không thể.
+Bố thí không chỉ có tài thí. Người đời nay có tiền là do đời trước tu **tài bố thí**. Có trí tuệ là do tu **pháp bố thí**. Khỏe mạnh sống lâu là do tu **vô úy bố thí**. Tu nhân nào được quả ấy. Không tu nhân mà muốn quả hiện tiền là điều không thể.
 
 ## Tướng Tùy Tâm Chuyển, Cảnh Tùy Tâm Chuyển
 

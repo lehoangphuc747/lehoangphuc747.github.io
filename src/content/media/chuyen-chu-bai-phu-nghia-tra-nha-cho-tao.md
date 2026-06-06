@@ -29,7 +29,7 @@ Chú còn mơ thấy một con quỷ mặt dữ tợn nói: *“Mày qua bên đ
 
 Gia đình đưa chú đi coi thầy. Thầy nói chú bị bùa rất nặng. Nếu gỡ ra, người bỏ bùa sẽ bị quật, nhẹ thì nằm một chỗ, nặng thì mất mạng. Sau cùng, một ông thầy làm phước đã gỡ được bùa cho chú. Ông còn dặn: trong vòng sáu tháng, nếu có người đàn ông nào đang khỏe mà đổ bệnh nặng hoặc chết bất đắc kỳ tử, thì đó là người làm.
 
-Không lâu sau, cha thiếm Bãi bẻ kèo, đem xính lễ trả lại, không cho cưới nữa. Chú Bãi và thiếm Bãi bèn bỏ trốn. Hơn một tháng sau, cha thiếm bị tai biến, méo miệng, đớ lưỡi, nằm một chỗ, nói không được. Lúc đó người ta mới hiểu: chính ông đã dùng bùa để hại chú, muốn chú chết cho khỏi cưới con gái mình.
+Không lâu sau, cha thiếm Bãi bẻ kèo, đem xính lễ trả lại, không cho cưới nữa. Chú Bãi và thiếm Bãi bèn bỏ trốn. Hơn một tháng sau, cha thiếm bị tai biến, méo miệng, đớ lưỡi, nằm một chỗ, nói không được. Lúc đó người ta mới hiểu: **chính ông đã dùng bùa để hại chú**, muốn chú chết cho khỏi cưới con gái mình.
 
 > *"Người tính độc đến đâu, nếu trái nhân quả, cuối cùng cũng quay lại tự hại mình."*
 
@@ -65,13 +65,13 @@ Nhưng đến khi liệm, xác chú lại nặng như đá, không ai khiêng n�
 
 ## Dòng Chữ Đỏ Và Ngôi Nhà Không Bán Được
 
-Sau đám tang, những chuyện lạ bắt đầu. Trên tường rào nhà cô Thảo xuất hiện dòng chữ đỏ: *“Trả nhà cho tao.”* Cô Thảo thuê người chà đi, nhưng người thợ vừa đặt giấy nhám lên tường đã nghe tiếng nói: *“Mày không được chà.”* Sau đó anh thấy một bóng đen mắt trắng trợn, hung dữ, rồi bị nhập, co giật, sùi bọt mép.
+Sau đám tang, những chuyện lạ bắt đầu. Trên tường rào nhà cô Thảo xuất hiện dòng chữ đỏ: **“Trả nhà cho tao.”** Cô Thảo thuê người chà đi, nhưng người thợ vừa đặt giấy nhám lên tường đã nghe tiếng nói: *“Mày không được chà.”* Sau đó anh thấy một bóng đen mắt trắng trợn, hung dữ, rồi bị nhập, co giật, sùi bọt mép.
 
 Nhiều người trong xóm sau đó thấy vong chú Bãi: lúc đứng ở cổng, lúc ngồi sau xe cô Thảo, lúc đứng trong sân, ánh mắt đầy căm thù. Cô Thảo gầy xanh, rồi treo bảng bán nhà. Nhưng ai đến xem cũng sợ. Dòng chữ cứ chà đi lại hiện ra, đúng vị trí cũ, nét chữ y như cũ.
 
 Cuối cùng, Bình, con trai út của chú, mơ thấy cha khóc. Chú nói mình có lỗi với thiếm Bãi, mấy nay giữ nhà không cho cô Thảo bán được. Trong mơ, chú đưa Bình một tờ tiền, bảo ra chợ mua vé số, trúng rồi lấy tiền mua lại nhà trả cho thiếm.
 
-Hôm sau, Bình ra chợ, một bà già đưa đúng một tờ vé số còn lại. Con số ấy trùng với tuổi mất của chú. Bình mua, rồi trúng đặc biệt thật. Tiền đó được dùng để mua lại căn nhà. Lạ thay, cô Thảo bán rất rẻ, không kỳ kèo. Khi thiếm Bãi về lại nhà, dòng chữ *“Trả nhà cho tao”* tự biến mất.
+Hôm sau, Bình ra chợ, một bà già đưa đúng một tờ vé số còn lại. Con số ấy trùng với tuổi mất của chú. Bình mua, rồi trúng đặc biệt thật. Tiền đó được dùng để mua lại căn nhà. Lạ thay, cô Thảo bán rất rẻ, không kỳ kèo. Khi thiếm Bãi về lại nhà, dòng chữ **“Trả nhà cho tao”** tự biến mất.
 
 ## Bài Học Nhân Quả
 

@@ -9,7 +9,7 @@ description: "Bài pháp thoại nhân mùa Vu Lan về hai thế lực thân - 
 
 Mùa Vu Lan không chỉ là mùa báo hiếu theo nghĩa thông thường: nhớ cha mẹ, cúng dường, tụng kinh, hồi hướng. Trong chiều sâu tâm linh, Vu Lan còn là dịp để người tu mở rộng tầm nhìn về mối liên hệ giữa mình với cha mẹ, ông bà, tổ tiên nhiều đời, với quyến thuộc hữu hình và cả những lực vô hình đang âm thầm ảnh hưởng đến đời sống.
 
-Bài pháp thoại nhắc ta rằng mỗi người sống giữa đời đều có hai loại thế lực đi theo: một bên thương tưởng, hộ trì, nâng đỡ; một bên oan trái, chống phá, làm chướng ngại. Không phải chỉ trong đời này mới có người thân, người nghịch. Những mối quan hệ ấy có khi đã kết từ nhiều đời, mang theo ân nghĩa hoặc oán thù, rồi biểu hiện lại trong gia đình, dòng họ, bạn bè, hoàn cảnh và cả những dao động tâm linh khó giải thích.
+Bài pháp thoại nhắc ta rằng mỗi người sống giữa đời đều có hai loại thế lực đi theo: **một bên thương tưởng, hộ trì, nâng đỡ; một bên oan trái, chống phá, làm chướng ngại**. Không phải chỉ trong đời này mới có người thân, người nghịch. Những mối quan hệ ấy có khi đã kết từ nhiều đời, mang theo ân nghĩa hoặc oán thù, rồi biểu hiện lại trong gia đình, dòng họ, bạn bè, hoàn cảnh và cả những dao động tâm linh khó giải thích.
 
 > *"Tất cả những người sống trên cuộc đời này cũng có hai: một bên ủng hộ ta, một bên chống phá ta."*
 
@@ -23,7 +23,7 @@ Vì vậy, người tu không chỉ tu cho riêng mình. Tu là để giải nh�
 
 ## Báo Hiếu Là Mở Rộng Tâm Và Tầm Nhìn
 
-Trong mùa Vu Lan, nếu chỉ hiểu báo hiếu là cúng cho cha mẹ hiện đời thì chưa đủ. Phật dạy mở rộng tâm ra, thấy rằng “lục thân quyến thuộc” không chỉ là những người đang có mặt, mà còn là ông bà tổ tiên, nhiều đời nhiều kiếp, và cả những chúng sanh từng có liên hệ với mình.
+Trong mùa Vu Lan, nếu chỉ hiểu báo hiếu là cúng cho cha mẹ hiện đời thì chưa đủ. Phật dạy mở rộng tâm ra, thấy rằng **“lục thân quyến thuộc”** không chỉ là những người đang có mặt, mà còn là ông bà tổ tiên, nhiều đời nhiều kiếp, và cả những chúng sanh từng có liên hệ với mình.
 
 Khi người Phật tử đi chùa, tụng kinh, lễ Phật, làm công quả, có khi gia đình không hiểu. Họ cho rằng đó là chuyện vô ích, mất thời gian, thay vì lo làm ăn kiếm tiền. Nhưng nếu người tu bền bỉ, đi đúng chánh pháp, sống có đạo đức, thì dần dần những người hữu hình và vô hình đi theo cũng “nhiễm được mùi đạo”. Từ chỗ chống đối, họ có thể phát tâm, kính trọng Tam Bảo, rồi chính họ cũng được giải nghiệp.
 
@@ -53,8 +53,8 @@ Hòa thượng ví trí tuệ ấy như ánh sáng Phật rọi vào tâm. Khi t
 
 ## Đạo Tràng Thanh Tịnh Và Quyến Thuộc Bồ Đề
 
-Một đạo tràng chân thật không đo bằng đông người, ăn uống, ca hát, náo nhiệt. Đông mà không thanh tịnh thì không giúp người tu tiến đạo. Có người đến chùa chỉ để tìm vui, tìm ăn, tìm trò; hết ăn thì đi. Nhưng người thật tu tìm nơi yên tĩnh để tụng kinh, lễ Phật, cầu nguyện, hồi hướng, làm công quả, nhặt lá, nhổ cỏ, trang nghiêm cảnh chùa để mời ông bà tổ tiên và Hộ Pháp Long Thiên cùng về hộ trì.
+Một đạo tràng chân thật không đo bằng đông người, ăn uống, ca hát, náo nhiệt. Đông mà không thanh tịnh thì không giúp người tu tiến đạo. Có người đến chùa chỉ để tìm vui, tìm ăn, tìm trò; hết ăn thì đi. Nhưng người thật tu tìm nơi yên tĩnh để tụng kinh, lễ Phật, cầu nguyện, hồi hướng, làm công quả, nhặt lá, nhổ cỏ, trang nghiêm cảnh chùa để mời ông bà tổ tiên và **Hộ Pháp Long Thiên** cùng về hộ trì.
 
-Mục tiêu cuối cùng của người tu là về với Phật, giác ngộ thành Phật. Ai cùng phát tâm ấy thì trở thành “quyến thuộc bồ đề”, cùng tu, cùng chia sẻ, cùng đi trên con đường sáng. Vu Lan vì thế không chỉ là ngày nhớ người đã mất, mà là mùa chuyển hóa mối quan hệ giữa người sống và người khuất, giữa thân và thù, giữa oan nghiệp và bồ đề.
+Mục tiêu cuối cùng của người tu là về với Phật, giác ngộ thành Phật. Ai cùng phát tâm ấy thì trở thành **“quyến thuộc bồ đề”**, cùng tu, cùng chia sẻ, cùng đi trên con đường sáng. Vu Lan vì thế không chỉ là ngày nhớ người đã mất, mà là mùa chuyển hóa mối quan hệ giữa người sống và người khuất, giữa thân và thù, giữa oan nghiệp và bồ đề.
 
 Báo hiếu đúng chánh pháp không dừng ở cảm xúc thương nhớ. Báo hiếu là tu cho thân tâm trong sáng, chọn bạn lành, nương đạo tràng thanh tịnh, cúng dường bằng tâm thành, hồi hướng bằng lòng rộng mở, và sống sao cho tổ tiên quyến thuộc nhiều đời cũng được nương theo ánh sáng Phật pháp mà nhẹ nghiệp, tăng phước, hướng về giải thoát.

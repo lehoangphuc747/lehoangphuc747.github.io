@@ -37,11 +37,11 @@ Còn nếu không làm phước bên ngoài, không kêu gọi ai, thì vẫn kh
 
 Có người thắc mắc: làm được chút phước mà hồi hướng cho pháp giới chúng sinh, cho cửu huyền thất tổ, cho cha mẹ, cho người bệnh, cho người mất, rồi cuối cùng phần người thân của mình còn lại bao nhiêu? Nếu tính như tiền bạc thế gian, 100.000 đồng chia bốn thì mỗi phần ít lại. Nhưng phước không vận hành như phép chia vật chất.
 
-Sư cô nhấn mạnh: hồi hướng phước không phải là chia nhỏ phước ra cho hết. Hồi hướng là mở rộng tâm. Tâm càng rộng, phước càng lớn. Từ bi càng lan xa, năng lực phước càng nở ra.
+Sư cô nhấn mạnh: hồi hướng phước không phải là chia nhỏ phước ra cho hết. **Hồi hướng là mở rộng tâm.** Tâm càng rộng, phước càng lớn. Từ bi càng lan xa, năng lực phước càng nở ra.
 
 > *"Làm phước là phải hồi hướng phước. Nó rộng ra, trái tim mình cởi mở ra, tâm từ bi của mình rộng lớn ra, phước mình lớn hơn."*
 
-Đây là vấn đề tâm linh, không phải bài toán kinh tế. Khi tâm từ bi mở rộng, nó giống như mưa tưới khắp nơi. Vì vậy, đừng sợ hồi hướng hết thì mình không còn gì. Tâm càng mở, phước càng sâu.
+Đây là vấn đề tâm linh, không phải bài toán kinh tế. Khi tâm từ bi mở rộng, nó giống như mưa tưới khắp nơi. Đức Phật có lòng từ bi vô biên và trí tuệ viên mãn, nên sự ban rải của Ngài không lẫn lộn, không thiếu hụt. Vì vậy, đừng sợ hồi hướng hết thì mình không còn gì. Tâm càng mở, phước càng sâu.
 
 ## Phước Thiện Và Phước Trí
 
@@ -53,7 +53,7 @@ Có người rất mau mắn làm từ thiện nhưng nghe pháp lại buồn ng
 
 Sư cô cảnh tỉnh rất mạnh về đời sống chạy theo vật chất. Có người bán sự trong sạch của tâm, bán “linh hồn” của mình cho tham vọng để đổi lấy tài sản thế gian. Nhưng khi nhắm mắt, của thiên trả địa. Còn cái tâm đã bị nhàu nát bởi tham, ác, lừa dối, cướp đoạt thì phải mang theo trong luân hồi.
 
-Ai cũng muốn làm giàu, muốn phô bày tài năng, muốn có tiếng tăm, muốn hơn người. Nhưng tất cả những thứ ấy đều là tục sản, tài sản thế gian, phải để lại cho thế gian. Chỉ có thánh sản mới theo ta: phước trí, giới hạnh, tâm từ bi, khả năng nghe và sống theo giáo pháp.
+Ai cũng muốn làm giàu, muốn phô bày tài năng, muốn có tiếng tăm, muốn hơn người. Nhưng tất cả những thứ ấy đều là **tục sản** (tài sản thế gian), phải để lại cho thế gian. Chỉ có **thánh sản** mới theo ta: phước trí, giới hạnh, tâm từ bi, khả năng nghe và sống theo giáo pháp.
 
 Tiền có thể mất trắng khi bệnh, khi tù tội, khi biến cố. Nhưng nghiệp ác tạo ra để có tiền thì không trắng tay. Nó theo mình đi trong nhiều kiếp. Làm người khác thành nạn nhân, sau này chính mình phải nếm quả nạn nhân. Nhân quả không lừa dối, không tránh được, không trốn được.
 
