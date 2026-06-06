@@ -3,9 +3,10 @@ interface Props {
     slug: string;
     type: "bookmark" | "read-later" | "favorite";
     label?: string;
+    isFloating?: boolean;
 }
 
-const { slug, type, label } = Astro.props;
+const { slug, type, label, isFloating = false } = Astro.props;
 
 const labels: Record<string, string> = {
     bookmark: "Đánh dấu",
@@ -17,11 +18,12 @@ const displayLabel = label || labels[type];
 ---
 
 <button
-    class="bookmark-btn"
+    class:list={["bookmark-btn", { floating: isFloating }]}
     data-slug={slug}
     data-type={type}
     data-label={displayLabel}
     title={displayLabel}
+    aria-label={displayLabel}
 >
     <svg class="bookmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         {type === "favorite" ? (
@@ -72,7 +74,7 @@ const displayLabel = label || labels[type];
         flex-shrink: 0;
     }
 
-    .bookmark-btn.active .bookmark-icon {
+    .bookmark-btn.active:not([data-type="read-later"]) .bookmark-icon {
         fill: currentColor;
     }
 
@@ -90,6 +92,94 @@ const displayLabel = label || labels[type];
             background: var(--color-saffron);
             border-color: var(--color-saffron);
             color: var(--color-bg);
+        }
+    }
+
+    /* Floating styles */
+    .bookmark-btn.floating {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        box-shadow: var(--shadow-md);
+        background-color: var(--color-bg-card);
+        transition: 
+            background-color var(--transition-fast),
+            border-color var(--transition-fast),
+            color var(--transition-fast),
+            transform var(--transition-base),
+            box-shadow var(--transition-fast);
+    }
+
+    .bookmark-btn.floating .bookmark-text {
+        display: none;
+    }
+
+    .bookmark-btn.floating .bookmark-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .bookmark-btn.floating:hover:not(:active) {
+        background-color: color-mix(in srgb, var(--color-saffron) 8%, var(--color-bg-card));
+        border-color: var(--color-saffron);
+        color: var(--color-primary-dark);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-4px);
+    }
+
+    .bookmark-btn.floating:active {
+        transform: translateY(-1px) scale(0.95);
+        background-color: color-mix(in srgb, var(--color-saffron) 15%, var(--color-bg-card));
+    }
+
+    /* Active Floating button styles override */
+    .bookmark-btn.floating.active {
+        background-color: var(--color-bg-card);
+    }
+
+    .bookmark-btn.floating.active[data-type="favorite"] {
+        border-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+    .bookmark-btn.floating.active[data-type="read-later"] {
+        border-color: var(--color-saffron);
+        color: var(--color-saffron);
+    }
+
+    .bookmark-btn.floating.active[data-type="favorite"]:hover:not(:active) {
+        background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg-card));
+        border-color: var(--color-primary);
+        color: var(--color-primary-dark);
+    }
+
+    .bookmark-btn.floating.active[data-type="read-later"]:hover:not(:active) {
+        background-color: color-mix(in srgb, var(--color-saffron) 8%, var(--color-bg-card));
+        border-color: var(--color-saffron);
+        color: var(--color-saffron-dark);
+    }
+
+    .bookmark-btn.floating.active[data-type="favorite"]:active {
+        background-color: color-mix(in srgb, var(--color-primary) 15%, var(--color-bg-card));
+    }
+
+    .bookmark-btn.floating.active[data-type="read-later"]:active {
+        background-color: color-mix(in srgb, var(--color-saffron) 15%, var(--color-bg-card));
+    }
+
+    @media (max-width: 640px) {
+        .bookmark-btn.floating {
+            width: 42px;
+            height: 42px;
+        }
+        
+        .bookmark-btn.floating .bookmark-icon {
+            width: 18px;
+            height: 18px;
         }
     }
 </style>

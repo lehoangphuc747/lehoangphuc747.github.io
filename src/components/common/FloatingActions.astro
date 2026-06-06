@@ -1,0 +1,41 @@
+---
+import BookmarkButton from "./BookmarkButton.astro";
+
+interface Props {
+    slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div class="floating-actions-container">
+    <BookmarkButton slug={slug} type="favorite" isFloating={true} />
+    <BookmarkButton slug={slug} type="read-later" isFloating={true} />
+</div>
+
+<style>
+    .floating-actions-container {
+        position: fixed;
+        bottom: calc(var(--spacing-lg) + 56px);
+        right: var(--spacing-lg);
+        z-index: 99;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        pointer-events: auto;
+    }
+
+    @media (max-width: 640px) {
+        .floating-actions-container {
+            bottom: calc(var(--spacing-md) + 48px);
+            right: var(--spacing-md);
+            gap: var(--spacing-xs);
+        }
+    }
+
+    @media print {
+        .floating-actions-container {
+            display: none !important;
+        }
+    }
+</style>

@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BookmarkButton from "../../components/common/BookmarkButton.astro";
+import FloatingActions from "../../components/common/FloatingActions.astro";
 
 export const prerender = true;
 
@@ -47,10 +47,6 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
             <header class="chapter-header text-center">
                 {part && <span class="part-title">{part}</span>}
                 <h1 class="chapter-title">{title}</h1>
-                <div class="bookmark-actions">
-                    <BookmarkButton slug={slug} type="read-later" />
-                    <BookmarkButton slug={slug} type="favorite" />
-                </div>
             </header>
 
             <div class="prose" data-article-slug={slug}>
@@ -107,6 +103,7 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
         </article>
     </div>
     <div id="reading-progress"></div>
+    <FloatingActions slug={slug} />
 </BaseLayout>
 
 <style>
@@ -174,12 +171,7 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
         margin: 0;
     }
 
-    .bookmark-actions {
-        display: flex;
-        justify-content: center;
-        gap: var(--spacing-sm);
-        margin-top: var(--spacing-md);
-    }
+
 
     @media (min-width: 640px) {
         .chapter-title {

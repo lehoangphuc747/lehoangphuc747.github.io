@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BookmarkButton from "../../components/common/BookmarkButton.astro";
+import FloatingActions from "../../components/common/FloatingActions.astro";
 import { Image } from "astro:assets";
 
 export const prerender = true;
@@ -75,11 +75,6 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
                     )
                 }
 
-                <!-- Bookmark Actions -->
-                <div class="bookmark-actions">
-                    <BookmarkButton slug={slug} type="read-later" />
-                    <BookmarkButton slug={slug} type="favorite" />
-                </div>
             </div>
         </header>
 
@@ -98,6 +93,7 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
         </div>
     </article>
     <div id="reading-progress"></div>
+    <FloatingActions slug={slug} />
 </BaseLayout>
 
 <style>
@@ -170,12 +166,7 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
         gap: var(--spacing-sm);
     }
 
-    .bookmark-actions {
-        display: flex;
-        justify-content: center;
-        gap: var(--spacing-sm);
-        margin-top: var(--spacing-lg);
-    }
+
 
     .tag {
         background-color: var(--color-bg-alt);
