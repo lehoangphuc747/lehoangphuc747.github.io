@@ -1,10 +1,9 @@
 ---
 title: "Nhân quả nghiệp báo và Đạo đức Phật giáo"
+date: 2026-06-06
+author: "Phúc Phật Pháp"
+cover: ../../assets/bai-viet/nhan-qua-nghiep-bao.jpg
 description: "Pháp thoại về định luật nhân quả, cách hóa giải ác nghiệp, và thực hành đạo đức Phật giáo qua quy y Tam Bảo và giữ gìn giới luật."
-pubDate: 2026-06-06
-category: "phap-thoai"
-videoUrl: "https://youtu.be/VLbBjwuvQmM"
-cover: "../../assets/bai-viet/nhan-qua-nghiep-bao.jpg"
 tags: ["nhân quả", "nghiệp báo", "đạo đức Phật giáo", "quy y Tam Bảo", "thập thiện giới"]
 ---
 

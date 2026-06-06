@@ -1,5 +1,22 @@
 [
   {
+    "slug": "nhan-qua-nghiep-bao",
+    "title": "Nhân quả nghiệp báo và Đạo đức Phật giáo",
+    "description": "Pháp thoại về định luật nhân quả, cách hóa giải ác nghiệp, và thực hành đạo đức Phật giáo qua quy y Tam Bảo và giữ gìn giới luật.",
+    "cover": "/images/bai-viet-nhan-qua-nghiep-bao.jpg",
+    "date": "2026-06-06",
+    "tags": [
+      "nhân quả",
+      "nghiệp báo",
+      "đạo đức Phật giáo",
+      "quy y Tam Bảo",
+      "thập thiện giới"
+    ],
+    "author": "Phúc Phật Pháp",
+    "type": "article",
+    "url": "/bai-viet/nhan-qua-nghiep-bao"
+  },
+  {
     "slug": "ganh-gach-oan-nghiep",
     "title": "Gánh Gạch Oan Nghiệp Và Bài Học Nhân Quả Sâu Sắc",
     "description": "Câu chuyện tâm linh có thật về gánh gạch đổ nát đền chùa đình làng của người bà và sự chuyển hóa nghiệp quả mầu nhiệm nhờ Phật Pháp.",
@@ -1242,23 +1259,6 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/re-nghiep-bao-tap-1009"
-  },
-  {
-    "slug": "nhan-qua-nghiep-bao",
-    "title": "Nhân quả nghiệp báo và Đạo đức Phật giáo",
-    "description": "Pháp thoại về định luật nhân quả, cách hóa giải ác nghiệp, và thực hành đạo đức Phật giáo qua quy y Tam Bảo và giữ gìn giới luật.",
-    "cover": "/images/bai-viet-nhan-qua-nghiep-bao.jpg",
-    "date": null,
-    "tags": [
-      "nhân quả",
-      "nghiệp báo",
-      "đạo đức Phật giáo",
-      "quy y Tam Bảo",
-      "thập thiện giới"
-    ],
-    "author": "",
-    "type": "article",
-    "url": "/bai-viet/nhan-qua-nghiep-bao"
   },
   {
     "slug": "an-lac",
