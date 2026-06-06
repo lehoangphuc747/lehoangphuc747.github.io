@@ -1,20 +1,19 @@
 [
   {
-    "slug": "luc-dao-luan-hoi-va-nhan-qua",
-    "title": "Lục Đạo Luân Hồi Và Những Câu Chuyện Nhân Quả Cảnh Tỉnh Thế Nhân",
-    "description": "Pháp thoại của Hòa thượng Tuyên Hóa về lục đạo luân hồi, những vết tích nghiệp báo nhân quả hiện tiền và con đường tu hành vượt qua ma chướng nghịch cảnh.",
+    "slug": "duc-nang-thang-so-tarot-tien-kiep-than-ho-menh",
+    "title": "Đức Năng Thắng Số: Tarot, Tiền Kiếp và Thần Hộ Mệnh",
+    "description": "Câu chuyện tâm linh về trực giác, những dấu mốc sinh tử, quy hồi tiền kiếp, thần hộ mệnh, Tarot và bài học đức năng thắng số trong hành trình tự chữa lành.",
     "cover": null,
     "date": "2026-06-06",
     "tags": [
-      "Phật Pháp",
-      "Luân Hồi",
+      "Tâm Linh",
+      "Tarot",
       "Nhân Quả",
-      "Hòa Thượng Tuyên Hóa",
-      "Pháp Thoại"
+      "Nguyễn Nguyễn"
     ],
-    "author": "Hòa thượng Tuyên Hóa",
+    "author": "Nguyễn Nguyễn",
     "type": "article",
-    "url": "/bai-viet/luc-dao-luan-hoi-va-nhan-qua"
+    "url": "/bai-viet/duc-nang-thang-so-tarot-tien-kiep-than-ho-menh"
   },
   {
     "slug": "ganh-gach-oan-nghiep",
@@ -1415,17 +1414,6 @@
     "url": "/media/dau-hieu-nguoi-co-phuc-day-tu-to-tien"
   },
   {
-    "slug": "duc-nang-thang-so-tarot-tien-kiep-than-ho-menh",
-    "title": "Đức Năng Thắng Số: Tarot, Tiền Kiếp và Thần Hộ Mệnh",
-    "description": "Câu chuyện tâm linh về trực giác, những dấu mốc sinh tử, quy hồi tiền kiếp, thần hộ mệnh, Tarot và bài học đức năng thắng số trong hành trình tự chữa lành.",
-    "cover": "https://img.youtube.com/vi/iTsqY8tT7sQ/maxresdefault.jpg",
-    "date": null,
-    "tags": [],
-    "author": "Nguyễn Kể Chuyện Đêm Khuya",
-    "type": "media",
-    "url": "/media/duc-nang-thang-so-tarot-tien-kiep-than-ho-menh"
-  },
-  {
     "slug": "hue-mang-thay-ai-cung-la-phat",
     "title": "Huệ Mạng: Thấy Ai Cũng Là Phật và Con Đường Truyền Tâm Thiền Tông",
     "description": "Pháp thoại về huệ mạng, Thường Tịch Quang Tịnh Độ, trí tuệ chuyển vật, thấy cái tốt nơi chúng sinh và tinh thần truyền tâm của Thiền tông.",
@@ -1457,6 +1445,17 @@
     "author": "Phúc Phật Pháp",
     "type": "media",
     "url": "/media/lao-tu-dao-duong-van-cang-lang-cang-sau"
+  },
+  {
+    "slug": "luc-dao-luan-hoi-va-nhan-qua",
+    "title": "Lục Đạo Luân Hồi Và Những Câu Chuyện Nhân Quả Cảnh Tỉnh Thế Nhân",
+    "description": "Pháp thoại của Hòa thượng Tuyên Hóa về lục đạo luân hồi, những vết tích nghiệp báo nhân quả hiện tiền và con đường tu hành vượt qua ma chướng nghịch cảnh.",
+    "cover": "https://img.youtube.com/vi/X9trW4Ey0V0/maxresdefault.jpg",
+    "date": null,
+    "tags": [],
+    "author": "Hòa thượng Tuyên Hóa",
+    "type": "media",
+    "url": "/media/luc-dao-luan-hoi-va-nhan-qua"
   },
   {
     "slug": "nhan-nhin-tri-tue-quy-y-tam-bao-va-ba-tang-nhan",

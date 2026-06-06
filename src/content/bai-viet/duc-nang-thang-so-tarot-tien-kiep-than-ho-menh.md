@@ -1,10 +1,11 @@
 ---
 title: "Đức Năng Thắng Số: Tarot, Tiền Kiếp và Thần Hộ Mệnh"
-type: "youtube"
-url: "https://youtu.be/iTsqY8tT7sQ"
-author: "Nguyễn Kể Chuyện Đêm Khuya"
-cover: ../../assets/media/duc-nang-thang-so-tarot-tien-kiep-than-ho-menh.webp
+date: 2026-06-06
+author: "Nguyễn Nguyễn"
+source: "https://youtu.be/iTsqY8tT7sQ"
+cover: ../../assets/bai-viet/duc-nang-thang-so-tarot-tien-kiep-than-ho-menh.webp
 description: "Câu chuyện tâm linh về trực giác, những dấu mốc sinh tử, quy hồi tiền kiếp, thần hộ mệnh, Tarot và bài học đức năng thắng số trong hành trình tự chữa lành."
+tags: ["Tâm Linh", "Tarot", "Nhân Quả", "Nguyễn Nguyễn"]
 ---
 
 Có những đời người đi qua thế gian không bằng phẳng như một con đường thẳng, mà giống như một dòng sông quanh co, mỗi khúc rẽ lại mở ra một lớp ký ức, một lớp nghiệp duyên, một lớp bí ẩn nằm sâu trong tâm thức. Câu chuyện của Ân là một hành trình như vậy: sinh ra trong một gia đình nhiều biến cố tâm linh, lớn lên giữa những rạn nứt của tình thân, rồi từ những dấu hiệu lạ lùng của trực giác, em dần bước vào hành trình tự hiểu mình, tự chữa lành, và tự đối diện với cái gọi là số phận.

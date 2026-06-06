@@ -1,11 +1,10 @@
 ---
 title: "Lục Đạo Luân Hồi Và Những Câu Chuyện Nhân Quả Cảnh Tỉnh Thế Nhân"
-date: 2026-06-06
+type: "youtube"
+url: "https://youtu.be/X9trW4Ey0V0"
 author: "Hòa thượng Tuyên Hóa"
-source: "https://youtu.be/X9trW4Ey0V0"
-cover: ../../assets/bai-viet/luc-dao-luan-hoi-va-nhan-qua.jpg
+cover: ../../assets/media/luc-dao-luan-hoi-va-nhan-qua.jpg
 description: "Pháp thoại của Hòa thượng Tuyên Hóa về lục đạo luân hồi, những vết tích nghiệp báo nhân quả hiện tiền và con đường tu hành vượt qua ma chướng nghịch cảnh."
-tags: ["Phật Pháp", "Luân Hồi", "Nhân Quả", "Hòa Thượng Tuyên Hóa", "Pháp Thoại"]
 ---
 
 Trong cõi Ta Bà bao la, chúng sanh chìm nổi trong biển sinh tử luân hồi, tử rồi lại sinh, sinh rồi lại chết, cứ thế luân chuyển mãi không có ngày dừng lại. Lục đạo luân hồi không phải là một giả thuyết mơ hồ để răn đe người đời, mà là một hiện thực hiện hữu rõ ràng trước mắt những bậc chứng đắc nhãn thông. Nghiệp báo như bóng theo hình, gieo nhân nào thì gặt quả nấy, dẫu trải qua muôn ngàn kiếp vẫn không hề sai chạy. 
