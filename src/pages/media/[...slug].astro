@@ -233,6 +233,7 @@ const slug = entry.slug;
         let lastSaved = 0;
         let lastPercent = 0;
         let saving = false;
+        let hasRestored = false;
 
         async function saveProgress(percent: number) {
             if (saving) return;
@@ -254,6 +255,37 @@ const slug = entry.slug;
             if (docHeight <= 0) return 100;
             return Math.min(100, Math.round((scrollTop / docHeight) * 100));
         }
+
+        function restoreScroll(percent: number) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 0) {
+                const targetScroll = (percent / 100) * docHeight;
+                window.scrollTo({ top: targetScroll, behavior: "instant" });
+            }
+        }
+
+        // Load saved progress on mount and restore scroll position
+        (async function loadProgress() {
+            try {
+                const res = await fetch(`/api/progress?slug=${encodeURIComponent(slug)}`, { credentials: "include" });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data.percent === "number" && data.percent > 0) {
+                    lastPercent = data.percent;
+                    if (bar) bar.style.width = `${data.percent}%`;
+                    
+                    if (window.scrollY === 0) {
+                        restoreScroll(data.percent);
+                        hasRestored = true;
+                        
+                        // Retry at intervals to handle image/iframe lazy rendering changing document height
+                        setTimeout(() => restoreScroll(data.percent), 100);
+                        setTimeout(() => restoreScroll(data.percent), 500);
+                        setTimeout(() => restoreScroll(data.percent), 1000);
+                    }
+                }
+            } catch {}
+        })();
 
         let scrollTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -292,7 +324,5 @@ const slug = entry.slug;
                 ));
             }
         });
-
-        saveProgress(0);
     })();
 </script>

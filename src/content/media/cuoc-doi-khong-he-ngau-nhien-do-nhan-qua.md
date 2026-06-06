@@ -9,316 +9,318 @@ description: "Bài giảng về phương pháp Hiện Quán Lạc Trú - quán s
 
 ## Trí tuệ là sự nghiệp của đời ta
 
-Đức Phật dạy chúng ta tu hành phải **trở về thực tế**. Thực tế là cái hiện tại này — bỏ ảo vọng tương lai đi, không cần.
+Đức Phật dạy chúng sanh tu hành phải **trở về thực tại**. Thực tại chính là giây phút hiện tiền này — lìa bỏ những ảo vọng của tương lai, giữ tâm không vọng động.
 
-Trên con đường tu, có hai điều quý nhất:
+Trên con đường tu dưỡng đạo nghiệp, có hai tài sản quý báu nhất:
 
-1. **Trí tuệ** — quý nhất
+1. **Trí tuệ** — tối thượng
 2. **Phước báo**
 
-Khẩu hiệu của người tu: *"Trí tuệ là sự nghiệp của đời ta."*
+Khẩu hiệu của người hành giả luôn là: *"Trí tuệ là sự nghiệp của đời ta."*
 
-Đức Phật cũng dạy vậy. Nếu không có trí tuệ thì đi vào kiếp luân hồi sanh tử bao nhiêu lần — khổ cực không kể xiết. Khi chứng được Vô Thượng Bồ Đề (thành Phật) thì trí tuệ sáng — biết được:
+Đức Phật cũng hằng chỉ dạy như vậy. Nếu thiếu vắng trí tuệ dẫn đường, chúng sanh sẽ mãi chìm đắm trong luân hồi sanh tử vô số kiếp, chịu khổ cực không kể xiết. Khi chứng đắc Vô Thượng Bồ Đề, ánh sáng trí tuệ bừng tỏ, hành giả sẽ thấu suốt:
 
-- Việc gì đáng làm, việc gì không nên làm
-- Người nào đáng gặp, người nào nên tránh
+- Việc gì đáng làm, việc gì nên tránh
+- Người nào đáng kết duyên, người nào nên lánh xa
 
 ## Nghiệp gắn liền với cuộc sống
 
-Có nhiều người nói: *"Cái điều con sợ cứ tới, còn cái điều con mong thì không tới."*
+Trong đời thường, nhiều người thường than thở: *"Những điều ta lo sợ cứ tìm đến, còn điều ta mong mỏi lại biệt tăm."*
 
-Đó là **nghiệp** rồi. Quan gia gặp lại đấy.
+Đó chính là biểu hiện của **nghiệp lực**. Oan gia ngõ hẹp gặp lại nhau vậy.
 
-> *Nghiệp của mình luôn luôn gắn liền với cuộc sống mình. Cái nghiệp đó dẫn mình tới gặp những thứ tránh không được.*
+> *Nghiệp lực luôn luôn gắn liền với đời sống của mỗi người. Dưới sự dẫn dắt của nghiệp quả, những gì phải đến tất sẽ tự đến, muốn tránh cũng không thể tránh.*
 
-Tất cả mọi việc trên đời — thiện nghiệp hay ác nghiệp — đều **tự tới**. Khi có thiện nghiệp rồi, không cầu may mắn nhưng may mắn tự tìm tới. Không sợ rủi ro nhưng rủi ro luôn tránh mình.
+Tất cả mọi việc trên đời — dẫu là thiện nghiệp hay ác nghiệp — đều tự vận hành tìm đến. Khi thiện nghiệp đã sâu dày, dẫu không cầu may mắn thì phước lành vẫn tự tìm về. Dẫu không lo sợ tai ương thì rủi ro vẫn tự động lánh xa.
 
-Người ta nói "may mắn" tức là gặp **quý nhân giúp đỡ**. Nhưng quý nhân từ đâu ra? Từ một kiếp xa xưa nào đó, mình với người này có quan hệ tốt. Nhân duyên từ quá khứ gặp lại hiện tại.
+Người thế gian gọi sự may mắn là gặp được **quý nhân giúp đỡ**. Nhưng quý nhân từ đâu mà có? Đó là quả lành từ nhân duyên tốt đẹp trong quá khứ mà ta đã gieo trồng với họ. Nhân xưa gặp quả nay, duyên cũ hội ngộ ở hiện tại.
 
 ## Quá khứ dẫn đến hiện tại
 
-Tất cả những gì mình **có trong hiện tại** đều là **quá khứ của mình**. Nhìn rộng ra:
+Tất cả những gì hành giả sở hữu trong hiện tại đều là kết quả của quá trình tích lũy từ quá khứ. Nhìn rộng ra:
 
-> Các bạn đang ngồi trong đạo tràng nghe pháp — nghĩa là từ kiếp xa xưa nào đó, các bạn đã từng phát tâm, đã từng tu trong đạo Phật. Nhân duyên xưa dẫn các bạn tới đây.
+> *Những hành giả đang ngồi trong đạo tràng nghe pháp hôm nay, nghĩa là từ kiếp xa xưa nào đó đã từng phát tâm lành, gieo trồng căn lành nơi cửa Phật. Nhân duyên sâu dày ấy dẫn dắt họ hội ngộ tại đây.*
 
-Khi nhân duyên tốt đó dẫn tới — bạn nghe pháp thấy thân quen, rất thích. Đó là dấu hiệu nhân duyên xưa.
+Khi nhân duyên lành chín muồi, người nghe pháp sẽ cảm thấy vô cùng gần gũi, thân thuộc và sinh tâm hoan hỷ. Đó chính là dấu hiệu của hạt giống lành từ thuở xưa gieo xuống nay nảy mầm.
 
-Hòa thượng kể: trước khi đi tu, nghe người ta tụng kinh Di Đà thì tự thuộc kinh Di Đà. Nghe Chú Đại Bi thì thuộc Chú Đại Bi. Vào chùa nhìn cái gì cũng thấy thân quen — như đã từng sống trong này rồi.
+Hòa thượng chia sẻ rằng: trước khi xuất gia, Ngài vừa nghe tụng Kinh A Di Đà liền tự thuộc lòng, nghe Chú Đại Bi cũng tự khắc ghi vào tâm. Khi bước chân vào chốn thiền môn, Ngài nhìn mọi cảnh vật đều thấy quen thuộc như thể đã từng sinh sống ở nơi này từ lâu lắm rồi.
 
 ## Hai loại oan gia trong hiện tại
 
-Khi gặp ai mà tự nhiên ghét — đừng vội tạo nghiệp mới bằng việc bực tức. Đó là **oan gia từ quá khứ tới đòi**. Đức Phật khuyên:
+Khi đối mặt với một người mà tự nhiên sinh tâm ghét bỏ, chớ vội tạo thêm nghiệp mới bằng sự bực tức, oán hận. Đó chính là **oan gia trái chủ từ quá khứ tìm đến đòi nợ cũ**. Đức Phật hằng khuyên răn:
 
-> *Hãy hóa giải để trả, đừng tạo thêm nữa.*
+> *Hãy dùng lòng từ bi để hóa giải và đền trả nợ xưa, quyết không gieo thêm nghiệp mới.*
 
-Còn nếu cứ nói "tại sao vô cớ chửi tôi, vô cớ nói xấu tôi" — bực tức rồi mắng lại — đó là tạo **nghiệp mới** từ nghiệp cũ.
+Nếu cứ oán trách rằng "tại sao vô cớ nhục mạ tôi, vô cớ phỉ báng tôi" rồi nổi giận mắng lại, ấy là tự mình cột chặt thêm sợi dây nghiệp chướng trói buộc đời mình.
 
-### Câu chuyện bà vợ cũ thầy
+### Chuyện nợ duyên vợ chồng
 
-Một bà Phật tử (giờ đã mất) đến than:
+Một nữ Phật tử sinh tiền từng đến than thở với Hòa thượng:
 
-> *"Con tức lắm thầy. Cái ông chồng của con — hồi ổng còn đi học, ổng nghèo ổng khó, con không dám ăn, có tiền dành để lo cho ổng ăn học. Ổng thành tài rồi giờ hất hủi con."*
+> *"Con uất ức lắm thưa Thầy. Thuở chồng con còn đi học, gia cảnh nghèo khó, con chẳng dám ăn tiêu, chắt chiu từng đồng lo cho ông ấy ăn học thành tài. Giờ đây công thành danh toại, ông ấy lại hắt hủi, bạc bẽo với con."*
 
-Thầy giải:
+Hòa thượng ôn tồn giải thích:
 
-> *"Tại bà mắc nợ ổng kiếp quá khứ. Cho nên giờ thấy ổng, bà phải lo cung phụng để trả. Cái thứ hai, bà thương ổng phát xuất từ **lòng tham** — muốn ổng học xong cưới mình. Tình thương phát xuất từ tham không bao giờ tốt."*
+> *“Đó là bởi bà mắc nợ ông ấy từ kiếp quá khứ. Cho nên kiếp này vừa gặp lại, bà phải lo cung phụng để đền trả nợ xưa. Thứ hai, tình cảm ấy vốn bắt nguồn từ lòng tham vọng muốn chiếm hữu làm của riêng. Tình thương phát xuất từ tâm ích kỷ và ái dục thì không bao giờ mang lại kết quả tốt đẹp.”*
 
 ## Quy luật ngũ suy tướng
 
-Cái phước của mình mới là quan trọng nhất. **Người có tướng phước, ai cũng quý trọng.** Nhưng tướng phước mất thì sao? Đức Phật nói: **Ngũ suy tướng hiện** — khi suy thì các tướng phước biến mất, tướng nghiệp hiện ra. Lúc đó coi như hết.
+Phước đức của một người là điều quan trọng nhất. **Người mang tướng phước đức luôn được mọi người tôn kính, quý trọng.** Nhưng phước báu ấy có tồn tại mãi mãi nếu không lo vun bồi? Đức Phật dạy về quy luật **Ngũ suy tướng hiện** — khi phước trời đã cạn, năm tướng suy hao sẽ xuất hiện, tướng nghiệp xấu ác hiện hình, báo hiệu phước lành đã hết.
 
-Trên bước đường tu, **có phước thì nên tạo thêm phước**. Như câu chuyện thầy có mấy quả xoài, không dám ăn — chia cho mấy thầy bạn đồng tu. Họ thấy mình tốt bụng, không láo ăn, ai cũng quý.
+Trên bước đường tu tập, **khi có phước thì càng phải tích lũy thêm phước**. Hòa thượng kể câu chuyện thời trẻ, khi Ngài có được mấy quả xoài ngon, Ngài không giữ riêng cho mình mà đem chia sẻ cho các vị đồng tu. Nhờ đức tính rộng lượng, biết sớt chia, hành giả luôn được đại chúng quý mến.
 
-## Người giấu mới ăn — không ai thương
+## Kẻ bỏn xẻn ăn lén — không ai thương kính
 
-Có người trái lại — có gì giấu trong túi, đợi tối không có ai mới móc ra ăn. Người ta thấy được, chắc chắn không thích.
+Trái lại, có những người ích kỷ — có món ngon vật lạ liền giấu kín trong túi, đợi đến đêm tối không có ai mới mang ra ăn lén ăn lút. 
 
-> *Mình giấu sợ ta ăn của mình — sao ta thèm? Ta thấy rồi, chờ mình ăn lén — ai mà thương được?*
+> *Người giấu giếm vì sợ người khác ăn mất phần mình, nhưng thực ra làm sao che mắt được thế gian? Khi người khác trông thấy cảnh ăn lén ăn lút ấy, làm sao khởi lòng tôn kính cho được?*
 
-## Lo, buồn, sợ — con đường đi xuống
+## Lo, buồn, sợ — con đường dẫn xuống ác đạo
 
-Đức Phật dạy:
-- **Không lo** — vì có lo cũng không khỏi
-- **Không buồn** — buồn lại mau chết hơn, có thể bị đọa
-- **Không sợ** — sợ cũng không khỏi
+Đức Phật răn dạy hàng giả:
+- **Không lo** — vì việc đã đến, lo nghĩ cũng vô ích
+- **Không buồn** — buồn phiền chỉ làm hao mòn thân tâm, dễ đọa lạc vào u tối
+- **Không sợ** — sợ hãi không giúp tránh được nghiệp quả
 
-Đây là con đường an lạc.
+Đây chính là con đường dẫn đến an lạc.
 
-Bị người hành hung mà mình không giận — coi như là quả từ quá khứ, giờ trả xong. **Trả được quả cũ thì nhất định không tạo quả mới.**
+Khi bị người khác hành hung, xúc phạm mà tâm ta vẫn bình thản, không khởi lòng oán giận, coi như nợ cũ từ quá khứ nay đã đền trả xong. **Trả xong quả cũ thì quyết không gieo nhân mới.**
 
-Đây gọi là **Lạc Trú** — an vui ngay trong cái phút giây hiện tại.
+Đây gọi là pháp môn **Lạc Trú** — an vui tự tại ngay trong giây phút hiện tại.
 
 ## Câu chuyện ngày 30/4/1975
 
-Hồi 30/4, có một thầy thương Hòa thượng lắm. Thấy thầy cứ ngồi tỉnh bơ ôm bộ kinh Pháp Hoa tụng. Ông nói câu rất tội nghiệp:
+Vào ngày 30/4/1975, có một vị tăng rất lo lắng cho sự an nguy của Hòa thượng. Thấy Hòa thượng vẫn thản nhiên tụng niệm kinh Pháp Hoa, vị ấy bèn bảo:
 
-> *"Chết tới nơi rồi không lo!"*
+> *"Họa lớn cận kề rồi mà Ngài vẫn không lo nghĩ gì sao!"*
 
-Nhưng cái ông lo quá đó — sau vượt biên rồi mất tích luôn.
+Nhưng chính người hay lo lắng, sợ hãi ấy về sau vượt biên rồi mất tích.
 
-> *Hồi 30/4, những người giàu có ở chế độ cũ thì lo, thì khổ. Có người lo quá đứt mạch máu chết. Trong khi những người nghèo khác lại sướng — họ đâu có lo gì.*
+> *Trong những biến động của cuộc đời, kẻ giàu sang ở chế độ cũ vì tiếc nuối tài sản mà lo âu, sầu khổ đến đứt mạch máu não mà chết. Trái lại, người nghèo khó chẳng có gì để mất lại sống thản nhiên, không lo nghĩ.*
 
 ## Diệt Tận Định và Thủ Lăng Nghiêm Tam Muội
 
 ### Diệt Tận Định (Tiểu Thừa)
 
-Có người tu bế quan — mắt có mà không thấy, tai có mà không nghe, tâm cũng không suy nghĩ. Tâm đứng yên, chung quanh xảy ra gì cũng không biết. Cái này gọi là **Diệt Tận Định**.
+Có những hành giả tu tập theo pháp bế quan — mắt không thấy, tai không nghe, ý niệm đứng yên, tâm không dao động trước mọi biến đổi xung quanh. Trạng thái này gọi là **Diệt Tận Định**.
 
-Trước Đức Phật ra đời, đạo này có rồi (gọi là Kỳ Na Giáo). Thánh Gandhi ngày xưa trong tù tu cái này — đạt kết quả nói: *"Người Anh chỉ hành hạ được con chó của ta, chứ không bao giờ hành hạ được ta."* Tâm vượt khỏi sự chi phối của thân.
+Trước khi Đức Phật đản sanh, pháp định này đã hiện hữu trong Kỳ Na Giáo. Thánh Gandhi thời kỳ bị giam cầm trong ngục tù đã thực hành pháp định này và nói: *"Người Anh chỉ có thể hành hạ được thân xác của ta, chứ không bao giờ chi phối được tinh thần của ta."* Đó là lúc tâm thức vượt thoát khỏi sự ràng buộc của thân xác.
 
 ### Thủ Lăng Nghiêm Tam Muội (Đại Thừa)
 
-Đức Phật thí nghiệm hết các định đương thời, nói chưa được. Cuối cùng ngài chứng được định mới — **Thủ Lăng Nghiêm Tam Muội**:
+Đức Phật sau khi trải nghiệm tất cả các tầng thiền định đương thời, nhận thấy vẫn chưa đạt đến cứu cánh. Cuối cùng, Ngài chứng đắc một định lực tối cao — **Thủ Lăng Nghiêm Tam Muội**:
 
-- Nhập định → **Hóa Phật hiện ra**
-- Mặt sáng rực, trí vượt lên, thấy hết tất cả
+- Nhập định → **Hóa Phật hiện tiền**
+- Sắc diện sáng rực, trí tuệ vô biên, thấu suốt vạn pháp
 
-Đức Phật thường vào định để lấy cái Huệ này. Người tu Phật phải đi vào được những định của Phật.
+Đức Phật thường vào định này để khai mở huệ nhãn. Người tu học Phật pháp cần hướng tới những định lực chân chánh của Phật.
 
-> *Cảnh báo:* Có người tu sai lầm gọi là **xuất hồn** — xác ngồi đó, hồn ra khỏi xác. Tới lúc nào đó hồn không vào lại được — người trở thành điên khùng, vô ích. Người **xuất hồn** thì mặt tái mét. Người **nhập định** thì mặt hồng hào, sáng rực — đây là khác biệt.
+> *Cảnh báo:* Có những người thực hành sai lầm pháp môn gọi là **xuất hồn** — thân xác ngồi yên nhưng thần thức xuất ra ngoài. Nếu thần thức không thể trở về xác, người đó sẽ rơi vào trạng thái điên cuồng vô ích. Người xuất hồn sắc mặt thường tái mét, trong khi bậc nhập định chân chánh diện mạo luôn hồng hào, sáng rực rỡ.
 
-## Túc Mạng Minh — biết kiếp quá khứ
+## Túc Mạng Minh — thấu suốt kiếp quá khứ
 
-Khi nhập định được, mới thấy mình với người khác ở kiếp nào — tại sao thấy thương, tại sao thấy ghét. Cái này gọi là **Túc Mạng Minh**.
+Khi tâm thức đi vào định cảnh thanh tịnh, hành giả mới thấu suốt mối duyên nợ giữa mình và người khác qua nhiều đời nhiều kiếp; hiểu được vì sao vừa gặp liền sinh lòng yêu thương hay oán ghét. Trí tuệ này gọi là **Túc Mạng Minh**.
 
-Biết được để làm gì? **Để sống cho có ý nghĩa**, giải quyết đúng nhất:
+Biết rõ quá khứ để làm gì? **Để sống một đời tỉnh thức và giải quyết oán kết một cách đúng đắn nhất:**
 
-- *"Đây là quan gia trong quá khứ — vậy mình phải hóa giải."*
-- *"Họ xử tệ với mình — vì kiếp trước mình mắc nợ họ. Vậy mình lại càng tốt với họ để xóa nghiệp."*
+- *"Đây là quan gia từ kiếp trước — ta phải phát tâm hóa giải."*
+- *"Họ đối xử tệ bạc với ta — vì kiếp trước ta mắc nợ họ. Nay ta càng phải đối đãi tốt để tiêu trừ nghiệp cũ."*
 
-## Bố thí cũng cần trí tuệ
+## Bố thí cần có trí tuệ dẫn đường
 
-Bố thí mà thiếu trí tuệ — đôi khi hại người.
+Việc bố thí nếu thiếu đi trí tuệ soi sáng đôi khi lại phản tác dụng, gây hại cho người nhận.
 
-Một anh học trò khó khăn về vật chất nhưng siêng năng, thông minh — mình giúp đỡ thì anh học, anh đỗ, anh làm được việc.
+Giúp đỡ một học trò nghèo khó nhưng có chí tiến thủ, hiếu học là gieo nhân lành, giúp người ấy thành tài, giúp ích cho xã hội.
 
-Nhưng có người mình giúp quá nhiều, đầy đủ quá — thành ra **hư người**. Lúc đó mình tức, từ đó về sau ai mình cũng không giúp nữa.
+Tuy nhiên, nếu trợ giúp quá nhiều, nuông chiều vô điều kiện sẽ dễ khiến người nhận nảy sinh tâm ỷ lại, hư hỏng. Khi đó, người bố thí sinh lòng tức giận, thất vọng, rồi đóng cửa lòng không muốn giúp đỡ ai nữa.
 
 ### Câu chuyện cụ Mai Thọ Truyền
 
-Khi Hòa thượng sắp sang Nhật học — đến chào cụ Mai Thọ Truyền (Hội trưởng Hội Phật Học Nam Việt). Cụ nói:
+Thuở Hòa thượng chuẩn bị sang Nhật Bản du học, Ngài đến chào cụ Mai Thọ Truyền (Hội trưởng Hội Phật Học Nam Việt). Cụ thẳng thắn chia sẻ:
 
-> *"Nếu thầy ở nhà tu, thầy cần gì tôi sẵn lòng giúp. Nhưng đi qua Nhật thì một đồng tôi cũng không cho."*
+> *"Nếu Thầy ở lại tu hành, cần bất cứ thứ gì tôi cũng sẵn lòng cúng dường. Nhưng nếu Thầy đi Nhật Bản du học, một đồng tôi cũng không giúp."*
 
-Hòa thượng cười: *"Tôi đâu phải tới đây xin tiền cụ."*
+Hòa thượng mỉm cười đáp: *"Tôi đến đây để chào cụ chứ không có ý xin tiền."*
 
-Hỏi tại sao cụ vậy? Vì trước đó cụ đã đầu tư cho một thầy sang Nhật học. Thầy kia tốt nghiệp xong **lập gia đình bên Nhật, đi làm công chức, ở luôn**. Từ đó cụ ác cảm với người tu đi du học.
+Hỏi ra mới biết, trước đó cụ từng cúng dường cho một vị Tăng đi du học Nhật Bản. Nhưng vị ấy sau khi tốt nghiệp đã hoàn tục, lập gia đình và ở lại làm công chức bên đó. Từ sự việc ấy, cụ sinh lòng ác cảm với chư Tăng đi du học.
 
-Hòa thượng biết tâm cụ vậy — nhưng tự nhủ với lòng: **nhất định phải về**. Và đã về thật.
+Hòa thượng thấu hiểu nỗi lòng của cụ, nhưng Ngài tự hứa với lòng: **nhất định phải trở về phụng sự quê hương**. Và Ngài đã thực hiện đúng lời nguyện ấy.
 
 ## Hiện tại quyết định tương lai
 
-Anh học trò siêng năng, thông minh, đạo đức — chắc chắn tương lai sáng.
+Một người siêng năng, thông minh, đức độ ở hiện tại thì tương lai chắc chắn sẽ tươi sáng.
 
-Người không đạo đức, đần độn, đau yếu — chắc chắn tương lai khó.
+Kẻ lười biếng, thiếu đạo đức, u tối ở hiện tại thì tương lai khó tránh khỏi cảnh khốn cùng.
 
-> *Nhìn hiện tại, biết được tương lai. Mũi tên này bắn ra nhất định tới đích đó.*
+> *Nhìn vào hiện tại có thể đoán biết được tương lai. Mũi tên đã bắn đi, nhất định sẽ hướng về đích.*
 
-Đến mức cao nhất, Đức Phật chứng được **Túc Mạng Minh, Lậu Tận Minh, Thiên Nhãn Minh**. Chúng ta chưa bằng Phật, nhưng cũng có một phần — đừng để mắc sai lầm, đừng cứ hỏi "tại sao thế này, tại sao thế kia" mà không nhìn ra câu trả lời ngay trước mắt.
+Đến bậc quả vị tối cao, Đức Phật chứng đắc tam minh: **Túc Mạng Minh, Lậu Tận Minh, Thiên Nhãn Minh**. Người tu tuy chưa bằng Phật nhưng cũng có thể quán sát nhân quả hiện tiền để không phạm sai lầm, không oán trời trách đất mà nhìn thẳng vào sự thật trước mắt.
 
 ## Pháp Hoa Tam Muội
 
-Cao hơn nữa, ngài Phổ Hiền Bồ Tát nói: *"Trong một niệm, ta thấy đủ ba đời."*
+Bậc cao hơn, Bồ Tát Phổ Hiền dạy: *"Trong một niệm, ta thấy rõ cả ba đời."*
 
-Ba đời nhân quả gom lại trong một niệm tâm — thấy đủ hết, không sai lầm. Đây là **Pháp Hoa Tam Muội**.
+Quá khứ, hiện tại và tương lai hội tụ trong một niệm tâm thanh tịnh, thấy rõ vạn pháp không hề sai chạy. Đó chính là cảnh giới **Pháp Hoa Tam Muội**.
 
-Bắt đầu từ **Hiện Quán Lạc Trú** → thấy mọi việc xảy ra → đi tới Pháp Hoa Tam Muội.
+Khởi đầu từ việc thực hành **Hiện Quán Lạc Trú** quán sát vạn vật, dần dần đi đến chứng đắc Pháp Hoa Tam Muội.
 
-## Triền Đà La Ni
+## Tuyền Đà La Ni
 
-Trước khi chứng Pháp Hoa Tam Muội, người tu sẽ có **Triền Đà La Ni** — trí tuệ phát sanh:
+Trước khi chứng đắc Pháp Hoa Tam Muội, người tu hành sẽ đạt được **Tuyền Đà La Ni** — năng lực xoay chuyển dòng tâm thức hướng về thiện lành:
 
-- Muốn nghĩ cái gì → cái đó hiện ra ngay
-- Cần biết cái gì → nó hiện ra trong đầu
-- Người thường thì những cái không cần lại cứ hiện ra, muốn quên không được
+- Muốn tư duy điều gì → điều đó lập tức hiển hiện rõ ràng
+- Cần thấu suốt việc gì → trí tuệ tự khắc khai mở
+- Trái lại, người phàm phu thì những niệm ác, niệm tạp không cần thiết cứ liên tục hiện hành, muốn dứt bỏ mà không thể được.
 
-Người tu đạt Triền Đà La Ni — cái xấu, không cần — quên hết. Cái tốt, cần — luôn hiện ra. Thấy rõ, không sai lầm.
+Bậc chứng đắc Tuyền Đà La Ni sẽ gạn lọc tâm thức, quên sạch những điều xấu ác vô ích, chỉ lưu giữ những chủng tử thiện lành, sáng suốt.
 
 ## Niệm Phật Tam Muội
 
-Có người lần chuỗi mà tâm không có — niệm Phật mà tâm không vào được. Cái này sai chính.
+Có những người miệng niệm Phật, tay lần chuỗi nhưng tâm trí lại dong ruổi đầu ghềnh cuối bãi. Đó là việc tu hành sai lệch.
 
-Niệm Phật đúng phải đạt **Tam Mật Gia Trì**:
-- **Thân** (tay) — lần chuỗi
-- **Khẩu** (miệng) — niệm Phật
-- **Ý** (tâm) — chuyên chú
+Niệm Phật chân chánh phải đạt đến trạng thái **Tam Mật Tương Ưng**:
+- **Thân** (tay) — lần chuỗi trang nghiêm
+- **Khẩu** (miệng) — niệm danh hiệu Phật rành rẽ
+- **Ý** (tâm) — chuyên chú không tạp niệm
 
-Ba cái hợp nhất → **định** → **Niệm Phật Tam Muội** → thấy được Đức Phật A Di Đà hiện ra.
+Ba nghiệp thân, khẩu, ý hợp nhất sẽ đưa tâm vào định, chứng đắc **Niệm Phật Tam Muội**, hiển hiện cảnh giới Cực Lạc trước mắt.
 
-Hòa thượng Trí Tịnh sinh thời từng nói với thầy: khi ngài niệm Phật A Di Đà, ngài thấy Đức Phật đứng trước mặt. Có người không tin nhưng đó là sự thật — Hòa thượng có sức tập trung cao nên thấy Phật, thấy Bồ Tát Quan Âm, thấy thế giới Cực Lạc. Người tu được vậy chắc chắn vãng sanh.
+Hòa thượng Trí Tịnh sinh tiền từng chia sẻ với Hòa thượng Thích Trí Quảng rằng: khi Ngài chuyên tâm niệm Phật, Ngài thấy Đức Phật A Di Đà hiện tiền đứng trước mặt. Người có sức tập trung cao độ sẽ thấy Phật, thấy Bồ Tát Quán Thế Âm và thế giới Cực Lạc. Người tu đạt cảnh giới này chắc chắn sẽ được vãng sanh.
 
-## Tham vọng mù mắt — sai lầm lớn nhất
+## Tham vọng mù mắt — sai lầm lớn nhất của chúng sanh
 
-Đa số chúng ta khổ vì:
-- **Khát vọng tương lai quá lớn** mà không dựa vào thực tế
-- **Tiếc nuối quá khứ** — chuyện đã qua không bao giờ tới với mình nữa
+Đa số chúng sanh chìm trong sầu khổ là bởi hai lẽ:
+- **Khát vọng tương lai quá lớn** mà không dựa trên thực lực hiện tại
+- **Tiếc nuối quá khứ đã qua** — chuyện cũ đã lùi xa không bao giờ trở lại
 
-Hiện tại là quan trọng nhất — là **con người thực** của chúng ta.
+Giây phút hiện tại mới là quan trọng nhất — là **con người chân thật** của chúng ta.
 
-> *Quá khứ tốt thì hiện tại phải tốt hơn quá khứ. Hiện tại không tốt mà nghĩ tương lai tốt — chuyện này không có.*
+> *Quá khứ gieo nhân lành thì hiện tại ắt gặt quả ngọt. Nếu hiện tại không nỗ lực tu dưỡng mà mong cầu tương lai tốt đẹp — đó là điều không tưởng.*
 
-Hòa thượng kể có những người bạn đồng học đồng tu, vì có khát vọng tương lai quá lớn — *"tôi sẽ làm cái này, sẽ làm cái kia"*. Mấy chục năm gặp lại, không ai làm được gì. Họ thừa nhận: *"Ước mơ đó trở thành mây khói hết rồi."*
+Hòa thượng kể về những người bạn đồng tu thuở xưa mang tham vọng quá lớn, hoài bão vĩ đại. Nhưng mấy chục năm sau gặp lại, cuộc đời họ trôi qua vô ích, mọi ước mơ đều tan thành mây khói. Họ ngậm ngùi thừa nhận sự thất bại của mình.
 
 ## Câu trả lời từ Phật pháp
 
-> *"Anh nghĩ một tương lai mà không dựa vào thực tế. Thực tế là gì? Là **con người thực của mình**. Đạo đức mình tới đâu? Hiểu biết mình tới đâu? Năng lực mình tới đâu?"*
+Phật pháp luôn thực tế:
 
-- **Đạo đức lớn** → mọi người quý trọng → mình sẽ làm việc lớn
-- **Hiểu biết rộng** → chắc chắn được việc
-- **Năng lực có** → người ta sẽ đề bạt mình
+> *"Người vẽ ra tương lai tươi đẹp mà không dựa trên thực tại của bản thân là ảo vọng. Thực tại là gì? Đạo đức của ta đến đâu? Trí tuệ của ta đến đâu? Năng lực phụng sự của ta thế nào?"*
 
-Còn người rơi vào tham vọng mù mắt — *"tôi biết, tôi làm được, tại người ta không cho làm thôi"* — là sai. **Nếu làm được thật, người ta sẽ mời mình làm, sẽ thỉnh mình làm.** Nhưng đạo đức kém, năng lực yếu — nói thì hay mà làm không có kết quả. Một lần, hai lần, ba lần — coi như đời mình bỏ đi rồi.
+- **Đạo đức lớn** → đại chúng tôn kính → làm nên việc lớn
+- **Trí tuệ rộng** → giải quyết mọi việc tròn trịa
+- **Năng lực có** → ắt được mọi người thỉnh cầu gánh vác việc chung
 
-## Đừng làm con người vô dụng
+Trái lại, kẻ mang tham vọng mù quáng thường tự phụ: *"Tôi có tài, có đức, chỉ vì thời thế không trọng dụng mà thôi."* Đó là cái nhìn sai lầm. **Nếu thực sự có đức độ và tài năng, xã hội tự khắc sẽ thỉnh cầu, cung nghênh.** Kẻ đạo đức kém cỏi, năng lực yếu kém mà chỉ giỏi biện thuyết, sớm muộn cuộc đời cũng đi vào ngõ cụt.
 
-Có ba hạng người:
+## Đừng làm kẻ vô dụng hại đời
 
-1. **Hữu dụng** — làm việc lớn được, hoặc ít nhất làm việc nhỏ
-2. **Vô dụng** — không ai xài
-3. **Phá hoại** — tệ nhất
+Đời người chia làm ba hạng:
 
-> *Sanh trên đời này, không làm cho cuộc đời đẹp thêm — thì cũng đừng làm xấu hơn. Đó mới là người. Người làm xấu thêm — luôn luôn đi xuống.*
+1. **Hữu dụng** — làm việc lớn giúp đời, hoặc ít nhất cũng tự nuôi sống bản thân và giúp đỡ xung quanh
+2. **Vô dụng** — sống hoài phí, không giúp ích được gì cho ai
+3. **Phá hoại** — gieo rắc tai ương, tệ hại nhất
 
-## Bốn cái nghiệp căn bản dẫn tới đi xuống
+> *Sinh ra nơi đời, dẫu không thể đóng góp làm đẹp cho cuộc sống thì ít nhất cũng đừng gieo thêm uế trược, tội lỗi. Người gieo điều xấu ác tất sẽ tự chuốc lấy sự đọa lạc.*
 
-Đức Phật chỉ rõ tâm con người sa đọa vì:
-- **Tham lam quá**
-- **Hung dữ**
-- **Ngu si**
-- **Ngoan cố**
+## Bốn nghiệp căn bản dẫn tới sa đọa
 
-Vừa ngu vừa ngoan cố đòi hỏi — không ai dùng. Đi đến đâu cũng không ai dùng.
+Đức Phật chỉ rõ tâm tánh con người bị đọa lạc vào ba đường ác là do:
+- **Tham lam vô độ**
+- **Sân hận, hung dữ**
+- **Ngu si tăm tối**
+- **Ngoan cố, cố chấp**
 
-## Hiện Quán: quán sát con người thực
+Kẻ vừa ngu si lại vừa ngoan cố, đi đến đâu cũng bị người ghét bỏ, xa lánh.
 
-Câu chuyện thầy ở Sài Gòn:
+## Hiện Quán: Quán sát con người thực tại
 
-> *"Tôi thích sống ở thành phố Hồ Chí Minh — quanh năm khí hậu ôn hòa, không quá nóng cũng không quá lạnh. Miền Bắc thì lạnh quá lạnh, nóng quá nóng. Gặp nồm, trong nhà nước ẩm, bàn ghế ướt hết, máy móc hư, sàn nhà mới lau xong là nước ngập."*
+Hòa thượng kể câu chuyện của chính Ngài:
 
-Được sống trong thành phố này — đã là **hạnh phúc**.
+> *"Tôi thích sống ở thành phố Hồ Chí Minh, nơi có khí hậu ôn hòa quanh năm. Khí hậu miền Bắc có những mùa lạnh giá hoặc nồm ẩm khiến đồ đạc, máy móc dễ hư hỏng."*
 
-Phương pháp **Hiện Quán** là gì? Là quán sát thực tại:
-- Mình đang đứng chỗ nào?
-- Mình nên làm gì?
+Được sống trong môi trường thuận lợi, khí hậu ôn hòa — đó đã là một niềm **hạnh phúc lớn**.
 
-Hòa thượng nói: nhờ hai chữ **Hiện Quán** này mà từ khi còn nhỏ, còn nghèo, còn khó khăn — từng bước tiến lên được. Khi nghèo, khi nhỏ — không bằng ai về vật chất, nhưng còn có **sức khỏe tốt**. Vậy là dùng sức khỏe đó để làm tốt cho cuộc đời, cho xã hội.
+Phương pháp **Hiện Quán** là gì? Là quán sát thực tại xung quanh và chính bản thân mình:
+- Ta đang đứng ở vị thế nào?
+- Ta cần phải làm gì ngay lúc này?
 
-## Một quả xoài và bài học công đức
+Nhờ ứng dụng phương pháp **Hiện Quán** từ thuở thiếu thời, vượt qua bao cảnh nghèo khó và gian nan, Hòa thượng mới từng bước tiến tu trên đường đạo. Thuở nhỏ tuy thiếu thốn về vật chất nhưng Ngài may mắn có sức khỏe tốt. Ngài đã dùng chính sức lực ấy để phụng sự đạo pháp và nhân sinh.
 
-Trên con đường chung, gặp một người già gánh nặng — mình xách giùm bớt. Họ thương mình liền.
+## Mấy quả xoài và bài học công đức
 
-Hòa thượng kể kinh nghiệm: sống chung với mấy thầy Tỳ Kheo già mệt mỏi — *"Thôi để con làm cho. Việc này cũng để con làm cho."* Có nhiều việc làm không hết — nhưng được an ủi vì các thầy thương.
+Trên đường đi, thấy người già gánh nặng, ta chủ động xách giùm một tay. Đó là lúc gieo thiện duyên.
 
-Một mùa an cư, thầy giúp một thầy Tỳ Kheo già. Sau đó thầy này về quê. Lâu lâu nhớ, từ quê lên thành phố mang cho thầy **mấy quả xoài**. Quà nhỏ, nhưng nhìn được tình người — đây là **thành quả** của việc làm trong quá khứ.
+Hòa thượng kể kinh nghiệm thời trẻ sống chung với các vị Tăng già đau yếu: Ngài luôn phát tâm gánh vác công việc: *"Thưa Thầy, để con làm việc này giúp Thầy."* Công việc tuy nặng nhọc nhưng Ngài luôn cảm thấy an lạc khi được chư Tôn đức thương mến.
 
-> *Nếu không ra sức giúp thầy Tỳ Kheo già, chắc chắn giờ không có mấy quả xoài này.*
+Một mùa an cư kết thúc, vị Tỳ kheo già được Ngài giúp đỡ năm xưa trở về quê. Một thời gian sau, vị ấy lặn lội lên thành phố tặng cho Ngài **mấy quả xoài** làm quà quê. Món quà tuy nhỏ bé nhưng chứa đựng tình đạo nghĩa thiết tha — đó chính là hoa trái thiện nghiệp gieo trồng từ quá khứ.
 
-Có mấy quả xoài rồi, mới nghĩ: *"Mình có chút phước rồi. Có thể tạo phước."* — Đức Phật dạy bố thí. Bỏ tâm bỏn xẻn keo kiệt đi.
+> *Nếu thuở ấy không phát tâm giúp đỡ vị Tăng già, chắc chắn kiếp này không thể gặt hái quả ngọt của tình nghĩa.*
 
-## Cái mình không xài, người khác cần — hãy cho
+Từ mấy quả xoài ấy, hành giả nhận ra đạo lý: *"Ta đã có chút phước lành rồi, nay cần đem phước lành ấy chia sẻ để gieo trồng thêm phước đức."* Bố thí là phương pháp dứt trừ tâm bỏn xẻn, keo kiệt.
 
-Có Phật tử (giờ đã mất) nói với thầy: *"Con có mấy chục chiếc áo dài, con không bao giờ mặc."* Thầy bảo: *"Cho người khác bớt đi."* Bà không cho.
+## Bố thí vật ngoài thân
 
-Lý do? Bà ngồi ngoài chợ buôn bán cả ngày, có thì giờ đâu mặc áo dài. Thấy đẹp thì mua mua mua, đem về để đó.
+Có một nữ Phật tử sinh tiền nói với Hòa thượng: *"Con có mấy chục bộ áo dài đẹp cất trong tủ mà không bao giờ mặc đến."* Hòa thượng khuyên: *"Bà hãy đem tặng cho những người nghèo cần dùng."* Nhưng bà Phật tử ấy lại sinh lòng bỏn xẻn, không chịu bố thí.
+
+Hằng ngày bà ngồi ngoài chợ buôn bán vất vả, làm gì có thời gian mặc áo dài. Thấy đẹp thì mua về tích trữ rồi để mặc cho hư hỏng.
 
 Đức Phật dạy:
-- **Cái mình không cần, người khác cần** — cho. Mình có chút phước.
-- **Cái mình cũng cần, nhưng người khác cần hơn** — cho. **Họ quý mình nhiều hơn.**
+- **Cái ta không dùng đến nhưng người khác đang cần** — hãy đem cho. Ta sẽ có phước báu.
+- **Cái ta đang cần dùng nhưng người khác cần hơn** — hãy đem nhường. **Người nhận sẽ vô cùng kính quý ta.**
 
-> *Một miếng ăn khi đói bằng một gói khi no.*
+> *Một miếng khi đói bằng một gói khi no.*
 
-Mấy quả xoài thầy có — ngày xưa lúc còn học tăng, chẳng bao giờ được ăn. Giờ đột nhiên có mấy quả. Mấy thầy bạn nhìn thấy là muốn ăn. **Tặng cho họ — họ quý nhiều hơn.**
+Mấy quả xoài Hòa thượng nhận được, đối với một học tăng nghèo khó thời ấy là vật phẩm vô cùng quý giá. Nhưng nhìn thấy các vị đồng tu mong muốn được ăn, Ngài liền đem biếu tặng. Nhờ đó, tình đạo hữu càng thêm thắt chặt.
 
-## Trí tuệ phát sanh từ siêng đọc, siêng suy nghĩ
+## Trí tuệ phát sanh từ sự chuyên cần
 
-> *Trí tuệ phát sanh là do mình đọc, mình học, mình siêng năng suy nghĩ.*
+> *Trí tuệ vốn phát sanh từ sự học hỏi, đọc tụng kinh điển và siêng năng tư duy quán chiếu.*
 
-Có người bạn học dở, nhưng khi tụm lại nói chuyện thì giỏi. Tương lai ra sao? **Khép lại rồi.**
+Có những người bạn đồng tu thuở trẻ ham chơi, chỉ giỏi bàn luận việc thế sự ngoài lề. Tương lai của họ sau này đều khép lại trong u tối.
 
-> *Tương lai của mình là do mình tạo nên uy tín bây giờ — do mình học, do mình làm thật.*
+> *Tương lai của mỗi người được quyết định bởi uy tín và sự nỗ lực chân thật ở hiện tại.*
 
-Người học giỏi thật, có phát minh mới — xã hội cần và quý trọng.
+Người thực học thực tu, có đóng góp giá trị cho đạo pháp và xã hội luôn được mọi người tôn kính, trọng dụng.
 
-## Vé số và tham vọng
+## Vé số và tham vọng viển vông
 
-> *Có những người quanh năm suốt tháng có bao nhiêu tiền cũng đi mua vé số mong trúng. Mua hết mà không bao giờ trúng.*
+> *Nhiều người cả đời dành dụm tiền bạc đem mua vé số với mong muốn đổi đời. Nhưng mua hoài mua hủy mà chẳng bao giờ trúng.*
 
-Tham vọng mà không có chút tham vọng nhỏ thì cũng nghĩ ra rồi:
-- 1 triệu tờ trật, chỉ một tờ trúng
-- Tới phiên mình bao giờ?
-- Sáu số mới trúng, anh trúng năm số là sắp trúng — mua nữa, mua hết đời cũng không trúng
+Nếu có chút trí tuệ quán sát sẽ nhận ra:
+- Hàng triệu tờ vé số mới có một tờ trúng giải độc đắc.
+- Cơ hội ấy bao giờ mới đến lượt mình?
+- Kẻ mua vé số trúng hụt vài con số lại nảy sinh tâm lý tiếc nuối, tiếp tục dốc hết tiền của mua tiếp, cả đời chìm trong tham vọng viển vông.
 
-Đây là **thực** trong cuộc sống.
+Đó là thực tế cuộc đời.
 
-## Hai sai lầm dẫn tới khổ
+## Hai sai lầm dẫn tới khổ đau của chúng sanh
 
-1. **Hướng tới tương lai không thực tế** → ước mơ thành mây khói
-2. **Tiếc nuối quá khứ đã qua** → mất hiện tại
+1. **Hướng tới tương lai viển vông, không thực tế** → ước mơ tan thành mây khói
+2. **Tiếc nuối quá khứ đã qua** → đánh mất hạnh phúc ở hiện tại
 
-> *Hạnh phúc là ngay tại đây — mà mình không biết giữ và phát triển nó lên.*
+> *Hạnh phúc chân thật nằm ngay ở giây phút hiện tại này, nhưng chúng sanh lại hoài phí bỏ qua.*
 
-Cả đời bận rộn, có một phút giây rảnh rang nhất — chính cái phút giây này là hạnh phúc.
+Giữa dòng đời bận rộn, chỉ cần một phút giây tâm trí lắng dịu, thanh tịnh — đó chính là hạnh phúc tối thượng.
 
-## Hạnh phúc trong công việc
+## Hạnh phúc trong công việc phụng sự
 
-Hồi còn nhỏ theo hầu **Hòa thượng Thiện Hoa** — giai đoạn khó khăn nhất. Hòa thượng làm việc rất cật lực, giờ nào việc đó. Nhưng ngài tìm thấy hạnh phúc trong công việc.
+Thuở thiếu thời theo hầu cận **Hòa thượng Thiện Hoa** trong giai đoạn khó khăn nhất, Hòa thượng chứng kiến bậc tiền bối làm việc không quản mệt mỏi, luôn giữ đúng giờ giấc và tìm thấy niềm an lạc sâu xa trong công việc phụng sự chánh pháp.
 
-> *Sung sướng của con người là gì? Được làm việc mình thích làm.*
+> *Niềm sung sướng của con người chính là được cống hiến, được làm công việc mà mình yêu thích.*
 
-Trong đời thầy: **được học hành là tốt, được làm việc là tốt**. Có người sinh ra không được học — khổ lắm, không biết gì hết. Học xong mà không cho làm việc — cũng phí cuộc đời.
+Đời người hành giả: được học tập là hạnh phúc, được làm việc phụng sự là hạnh phúc. Kẻ sinh ra không được học hành giáo pháp là một nỗi bất hạnh lớn. Học xong mà không có cơ hội làm việc phụng sự cũng là sự hoang phí một đời người.
 
-## Kết luận: bắt đầu từ con người thực của mình
+## Kết luận: Bắt đầu từ con người thực tại
 
-**Hiện Quán Lạc Trú** — bốn chữ:
-- **Hiện**: hiện tại
-- **Quán**: quán sát
-- **Lạc Trú**: an vui ở chỗ này
+**Hiện Quán Lạc Trú** — bốn chữ thiêng liêng:
+- **Hiện**: Hiện tại
+- **Quán**: Quán sát
+- **Lạc Trú**: An vui trú xứ nơi này
 
-Quán sát ngay trong hiện tại để có sự an vui ở hiện tại. Cái giờ phút hiện tại này là **giờ phút quan trọng nhất**.
+Quán sát ngay trong hiện tại để có sự an vui tự tại ở hiện tại. Giây phút hiện tiền này chính là **giây phút quan trọng nhất của đời người**.
 
-- Coi mình đang đứng chỗ nào
-- Đứng ở đó thì mình nên làm gì
-- Làm được cái gì thì hướng vô đó mà làm
-- **Có làm đúng thì công đức mới sanh ra**
+- Nhận biết rõ mình đang đứng ở vị trí nào.
+- Đứng ở vị trí ấy thì bản thân nên làm gì để lợi đạo ích đời.
+- Làm được việc lành gì thì chuyên tâm hướng vào đó mà làm.
+- **Có làm đúng chánh pháp thì công đức mới sinh ra, nghiệp chướng mới tiêu trừ.**
 
-Cuộc đời bạn không hề ngẫu nhiên — tất cả là nhân quả. Hiện tại là quả của quá khứ, và là nhân của tương lai.
+Cuộc đời bạn không hề ngẫu nhiên — tất cả đều là nhân quả. Hiện tại là quả của quá khứ, và là nhân của tương lai.
