@@ -6,70 +6,81 @@ export const prerender = false;
 
 <BaseLayout title="Hồ Sơ">
   <section class="profile-section">
-    <div class="profile-container">
-      <div class="profile-header">
-        <div class="avatar">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="32" cy="32" r="28"></circle>
-            <circle cx="32" cy="32" r="8"></circle>
-            <path d="M32 4v20M32 40v20M4 32h20M40 32h20"></path>
-          </svg>
-        </div>
-        <h1 class="profile-title">Hồ Sơ</h1>
-      </div>
-
-      <div id="profile-content" class="profile-content" style="display: none;">
-        <div class="info-group">
-          <label>Tên</label>
-          <span id="user-name"></span>
-        </div>
-        <div class="info-group">
-          <label>Email</label>
-          <span id="user-email"></span>
-        </div>
-        <div class="info-group">
-          <label>Ngày tạo</label>
-          <span id="user-created"></span>
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- Quick Links -->
-        <div class="quick-links">
-          <a href="/doc-sau" class="quick-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
+    <div class="profile-layout container">
+      <!-- Profile settings card -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="32" cy="32" r="28"></circle>
+              <circle cx="32" cy="32" r="8"></circle>
+              <path d="M32 4v20M32 40v20M4 32h20M40 32h20"></path>
             </svg>
-            <span>Đọc Sau</span>
-          </a>
-          <a href="/yeu-thich" class="quick-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-            <span>Yêu Thích</span>
-          </a>
-        </div>
-
-        <div class="divider"></div>
-
-        <form id="update-form" class="auth-form">
-          <div class="form-group">
-            <label for="new-name">Cập nhật tên</label>
-            <input type="text" id="new-name" name="name" />
           </div>
-          <div id="update-message" class="update-message" style="display: none;"></div>
-          <button type="submit" class="btn btn-primary btn-full">Lưu</button>
-        </form>
+          <h1 class="profile-title">Hồ Sơ</h1>
+        </div>
 
-        <div class="divider"></div>
+        <div id="profile-content" class="profile-content" style="display: none;">
+          <div class="info-group">
+            <label>Tên</label>
+            <span id="user-name"></span>
+          </div>
+          <div class="info-group">
+            <label>Email</label>
+            <span id="user-email"></span>
+          </div>
+          <div class="info-group">
+            <label>Ngày tạo</label>
+            <span id="user-created"></span>
+          </div>
 
-        <button id="logout-btn" class="btn btn-logout btn-full">Đăng xuất</button>
+          <div class="divider"></div>
+
+          <!-- Quick Links -->
+          <div class="quick-links">
+            <a href="/doc-sau" class="quick-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Đọc Sau</span>
+            </a>
+            <a href="/yeu-thich" class="quick-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>Yêu Thích</span>
+            </a>
+          </div>
+
+          <div class="divider"></div>
+
+          <form id="update-form" class="auth-form">
+            <div class="form-group">
+              <label for="new-name">Cập nhật tên</label>
+              <input type="text" id="new-name" name="name" />
+            </div>
+            <div id="update-message" class="update-message" style="display: none;"></div>
+            <button type="submit" class="btn btn-primary btn-full">Lưu</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <button id="logout-btn" class="btn btn-logout btn-full">Đăng xuất</button>
+        </div>
+
+        <div id="not-logged-in" class="not-logged-in" style="display: none;">
+          <p>Bạn chưa đăng nhập.</p>
+          <a href="/dang-nhap" class="btn btn-primary btn-full">Đăng nhập</a>
+        </div>
       </div>
 
-      <div id="not-logged-in" class="not-logged-in" style="display: none;">
-        <p>Bạn chưa đăng nhập.</p>
-        <a href="/dang-nhap" class="btn btn-primary btn-full">Đăng nhập</a>
+      <!-- Right column: Reading history card -->
+      <div id="reading-history-section" class="reading-history-card" style="display: none;">
+        <h2 class="history-title">Lịch sử đọc</h2>
+        <div id="history-list" class="history-list">
+          <div class="loading-history">Đang tải lịch sử đọc...</div>
+        </div>
       </div>
     </div>
   </section>
@@ -84,13 +95,166 @@ export const prerender = false;
     padding: var(--spacing-3xl) var(--spacing-md);
   }
 
-  .profile-container {
+  .profile-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
     width: 100%;
-    max-width: 480px;
-    background: var(--color-bg);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .profile-layout {
+      grid-template-columns: 380px 1fr;
+    }
+  }
+
+  .profile-card {
+    width: 100%;
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--spacing-2xl);
+    height: fit-content;
+  }
+
+  .reading-history-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .history-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-xs);
+    position: relative;
+    padding-bottom: var(--spacing-xs);
+  }
+
+  .history-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-saffron);
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .history-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .history-item:hover {
+    border-color: var(--color-saffron);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .history-item-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    margin: 0;
+    color: var(--color-text);
+    line-height: var(--leading-tight);
+    transition: color var(--transition-fast);
+  }
+
+  .history-item:hover .history-item-title {
+    color: var(--color-primary);
+  }
+
+  .history-item-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .history-item-type {
+    background-color: var(--color-saffron);
+    color: var(--color-text);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-medium);
+  }
+
+  .progress-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xs);
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--color-saffron);
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+  }
+
+  .progress-bar-fill.completed {
+    background: var(--color-primary);
+  }
+
+  .progress-percent {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    min-width: 50px;
+    text-align: right;
+    color: var(--color-text-light);
+  }
+
+  .progress-percent.completed {
+    color: var(--color-primary);
+    font-weight: var(--font-bold);
+  }
+
+  .loading-history, .empty-history {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
   }
 
   .profile-header {
@@ -277,6 +441,9 @@ export const prerender = false;
   const updateForm = document.getElementById("update-form") as HTMLFormElement;
   const updateMsg = document.getElementById("update-message")!;
   const logoutBtn = document.getElementById("logout-btn")!;
+ 
+  const historySection = document.getElementById("reading-history-section")!;
+  const historyList = document.getElementById("history-list")!;
 
   async function loadProfile() {
     try {
@@ -299,8 +466,95 @@ export const prerender = false;
       newNameInput.value = user.name;
 
       contentEl.style.display = "";
+
+      // Load reading history
+      historySection.style.display = "";
+      loadReadingHistory();
     } catch {
       notLoggedInEl.style.display = "";
+    }
+  }
+
+  async function loadReadingHistory() {
+    try {
+      const res = await fetch("/api/progress?all=true", { credentials: "include" });
+      if (!res.ok) {
+        historyList.innerHTML = `<div class="empty-history">Không thể tải lịch sử đọc.</div>`;
+        return;
+      }
+
+      const rows: Array<{ slug: string; percent: number; updatedAt: string }> = await res.json();
+      if (!rows.length) {
+        historyList.innerHTML = `<div class="empty-history">Bạn chưa đọc nội dung nào. Hãy chọn một nội dung để xem nhé!</div>`;
+        return;
+      }
+
+      const indexRes = await fetch("/content-data.json");
+      const searchIndex: Array<{
+        slug: string; title: string; description: string;
+        cover: string | null; date: string | null;
+        tags: string[]; author: string; type: string; url: string;
+      }> = await indexRes.json();
+
+      const indexMap = new Map(searchIndex.map((item) => [item.slug, item]));
+      const enriched = rows
+        .map((r) => {
+          const item = indexMap.get(r.slug);
+          if (!item) return null;
+          return { ...item, percent: r.percent, updatedAt: new Date(r.updatedAt) };
+        })
+        .filter(Boolean) as Array<{
+          slug: string; title: string; description: string;
+          type: string; url: string; percent: number; updatedAt: Date;
+        }>;
+
+      // Sort by updatedAt descending
+      enriched.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+
+      if (!enriched.length) {
+        historyList.innerHTML = `<div class="empty-history">Bạn chưa đọc nội dung nào. Hãy chọn một nội dung để xem nhé!</div>`;
+        return;
+      }
+
+      const typeLabels: Record<string, string> = {
+        "bai-viet": "Bài viết",
+        media: "Pháp thoại",
+        sach: "Sách",
+        chuong: "Chương sách",
+      };
+
+      historyList.innerHTML = enriched.map((item) => {
+        const isCompleted = item.percent === 100;
+        const formattedDate = item.updatedAt.toLocaleDateString("vi-VN", {
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        return `
+          <a href="${item.url}" class="history-item">
+            <div class="history-item-header">
+              <h3 class="history-item-title">${item.title}</h3>
+              <span class="history-item-type">${typeLabels[item.type] || item.type}</span>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill ${isCompleted ? 'completed' : ''}" style="width: ${item.percent}%"></div>
+              </div>
+              <span class="progress-percent ${isCompleted ? 'completed' : ''}">
+                ${isCompleted ? 'Đã xong' : `${item.percent}%`}
+              </span>
+            </div>
+            <div class="history-item-meta">
+              <span>Đọc gần nhất: ${formattedDate}</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    } catch {
+      historyList.innerHTML = `<div class="empty-history">Không thể tải lịch sử đọc.</div>`;
     }
   }
 
