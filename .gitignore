@@ -26,3 +26,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Transcripts and media templates
+transcript-*.txt
+transcript-*.srt
+transcript-*.vtt
+public/images/sach-*.svg
+public/images/sach-*.png
+public/images/bai-viet-*.jpg
