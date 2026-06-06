@@ -7,7 +7,7 @@ import { eq, and } from "drizzle-orm";
 export const prerender = false;
 
 async function getUserId(ctx: Parameters<APIRoute>[0]): Promise<string | null> {
-  const auth = createAuth(ctx.locals.runtime.env);
+  const auth = createAuth(ctx.locals.runtime.env, ctx.request.url);
   const session = await auth.api.getSession({
     headers: ctx.request.headers,
   });
