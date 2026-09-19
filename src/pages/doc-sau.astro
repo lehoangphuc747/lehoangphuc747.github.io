@@ -34,17 +34,6 @@ export const prerender = false;
           <a href="/media" class="btn btn-secondary">Pháp Thoại</a>
         </div>
       </div>
-      <div id="not-logged-in" class="empty-state" style="display: none;">
-        <div class="empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </div>
-        <h2>Bạn chưa đăng nhập</h2>
-        <p>Đăng nhập để lưu nội dung vào danh sách đọc sau.</p>
-        <a href="/dang-nhap" class="btn btn-primary">Đăng nhập</a>
-      </div>
     </div>
   </section>
 </BaseLayout>
@@ -320,92 +309,82 @@ export const prerender = false;
 </style>
 
 <script>
+  import { getBookmarks, removeBookmark } from "../lib/storage";
+
   const gridEl = document.getElementById("card-grid")!;
   const emptyEl = document.getElementById("empty-state")!;
-  const notLoggedInEl = document.getElementById("not-logged-in")!;
 
   async function loadBookmarks() {
-    try {
-      const res = await fetch("/api/bookmarks?type=read-later", { credentials: "include" });
-      if (res.status === 401) { notLoggedInEl.style.display = ""; return; }
-      if (!res.ok) return;
+    const slugs = getBookmarks("read-later");
+    if (!slugs.length) { emptyEl.style.display = ""; return; }
 
-      const rows: { slug: string }[] = await res.json();
-      if (!rows.length) { emptyEl.style.display = ""; return; }
+    const indexRes = await fetch("/content-data.json");
+    const searchIndex: Array<{
+      slug: string; title: string; description: string;
+      cover: string | null; date: string | null;
+      tags: string[]; author: string; type: string; url: string;
+    }> = await indexRes.json();
 
-      const indexRes = await fetch("/content-data.json");
-      const searchIndex: Array<{
-        slug: string; title: string; description: string;
-        cover: string | null; date: string | null;
-        tags: string[]; author: string; type: string; url: string;
-      }> = await indexRes.json();
+    const slugSet = new Set(slugs);
+    const enriched = searchIndex.filter((item) => slugSet.has(item.slug));
 
-      const indexMap = new Map(searchIndex.map((item) => [item.slug, item]));
-      const enriched = rows.map((r) => indexMap.get(r.slug)).filter(Boolean);
+    if (!enriched.length) { emptyEl.style.display = ""; return; }
 
-      if (!enriched.length) { emptyEl.style.display = ""; return; }
-
-      gridEl.innerHTML = enriched.map((item) => `
-        <a href="${item.url}" class="article-card" data-slug="${item.slug}">
-          <div class="card-image-wrapper">
-            ${item.cover
-              ? `<img src="${item.cover}" alt="${item.title}" class="card-image" loading="lazy" />`
-              : `<div class="placeholder-image">
-                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M12 6.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 12a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 17.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1z" />
-                    <circle cx="12" cy="12" r="10" />
-                  </svg>
-                </div>`
-            }
-            <button class="card-remove" data-slug="${item.slug}" title="Xóa khỏi danh sách">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              ${item.date ? `<time class="date" datetime="${item.date}">${new Date(item.date).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
-              ${item.tags?.length > 0 ? `<span class="tag">${item.tags[0]}</span>` : ""}
-            </div>
-            <h3 class="card-title">${item.title}</h3>
-            ${item.description ? `<p class="card-desc">${item.description}</p>` : ""}
-          </div>
-        </a>
-      `).join("");
-
-      gridEl.style.display = "";
-
-      // Remove handlers
-      gridEl.querySelectorAll<HTMLButtonElement>(".card-remove").forEach((btn) => {
-        btn.addEventListener("click", async (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const slug = btn.dataset.slug;
-          if (!slug) return;
-
-          const card = btn.closest(".article-card");
-          if (card) {
-            card.style.opacity = "0";
-            card.style.transform = "scale(0.95)";
-            card.style.transition = "all 0.2s ease";
+    gridEl.innerHTML = enriched.map((item) => `
+      <a href="${item.url}" class="article-card" data-slug="${item.slug}">
+        <div class="card-image-wrapper">
+          ${item.cover
+            ? `<img src="${item.cover}" alt="${item.title}" class="card-image" loading="lazy" />`
+            : `<div class="placeholder-image">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                  <path d="M12 6.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 12a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM12 17.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1z" />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              </div>`
           }
+          <button class="card-remove" data-slug="${item.slug}" title="Xóa khỏi danh sách">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            ${item.date ? `<time class="date" datetime="${item.date}">${new Date(item.date).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
+            ${item.tags?.length > 0 ? `<span class="tag">${item.tags[0]}</span>` : ""}
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          ${item.description ? `<p class="card-desc">${item.description}</p>` : ""}
+        </div>
+      </a>
+    `).join("");
 
-          await fetch("/api/bookmarks", {
-            method: "DELETE",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ slug, type: "read-later" }),
-          });
+    gridEl.style.display = "";
 
-          setTimeout(() => {
-            card?.remove();
-            if (!gridEl.children.length) emptyEl.style.display = "";
-          }, 200);
-        });
+    // Remove handlers
+    gridEl.querySelectorAll<HTMLButtonElement>(".card-remove").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const slug = btn.dataset.slug;
+        if (!slug) return;
+
+        const card = btn.closest(".article-card");
+        if (card) {
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.95)";
+          card.style.transition = "all 0.2s ease";
+        }
+
+        removeBookmark(slug, "read-later");
+
+        setTimeout(() => {
+          card?.remove();
+          if (!gridEl.children.length) emptyEl.style.display = "";
+        }, 200);
       });
-    } catch {}
+    });
   }
 
   loadBookmarks();

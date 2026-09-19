@@ -412,6 +412,8 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
 </style>
 
 <script>
+    import { getProgress, setProgress } from "../../lib/storage";
+
     (function () {
         const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");
         if (!slug) return;
@@ -420,24 +422,13 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
 
         let lastSaved = 0;
         let lastPercent = 0;
-        let saving = false;
         let hasRestored = false;
 
-        async function saveProgress(percent: number) {
-            if (saving) return;
-            saving = true;
-            try {
-                await fetch("/api/progress", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include",
-                    body: JSON.stringify({ slug, percent }),
-                });
-            } catch {}
-            saving = false;
-        }
+        function saveProgress(percent: number) {
+                    setProgress(slug, percent);
+                }
 
-        function calcPercent(): number {
+                function calcPercent(): number {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             if (docHeight <= 0) return 100;
@@ -453,27 +444,23 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
         }
 
         // Load saved progress on mount and restore scroll position
-        (async function loadProgress() {
-            try {
-                const res = await fetch(`/api/progress?slug=${encodeURIComponent(slug)}`, { credentials: "include" });
-                if (!res.ok) return;
-                const data = await res.json();
-                if (data && typeof data.percent === "number" && data.percent > 0) {
-                    lastPercent = data.percent;
-                    if (bar) bar.style.width = `${data.percent}%`;
-                    
-                    if (window.scrollY === 0) {
-                        restoreScroll(data.percent);
-                        hasRestored = true;
-                        
-                        // Retry at intervals to handle image/font loading changing document height
-                        setTimeout(() => restoreScroll(data.percent), 100);
-                        setTimeout(() => restoreScroll(data.percent), 500);
-                        setTimeout(() => restoreScroll(data.percent), 1000);
+                (function loadProgress() {
+                    const savedPercent = getProgress(slug);
+                    if (savedPercent > 0) {
+                        lastPercent = savedPercent;
+                        if (bar) bar.style.width = `${savedPercent}%`;
+
+                        if (window.scrollY === 0) {
+                            restoreScroll(savedPercent);
+                            hasRestored = true;
+
+                            // Retry at intervals to handle image/font loading changing document height
+                            setTimeout(() => restoreScroll(savedPercent), 100);
+                            setTimeout(() => restoreScroll(savedPercent), 500);
+                            setTimeout(() => restoreScroll(savedPercent), 1000);
+                        }
                     }
-                }
-            } catch {}
-        })();
+                })();
 
         let scrollTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -504,45 +491,40 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
         window.addEventListener("scroll", onScroll, { passive: true });
 
         window.addEventListener("beforeunload", () => {
-            const percent = calcPercent();
-            if (percent > lastPercent) {
-                navigator.sendBeacon("/api/progress", new Blob(
-                    [JSON.stringify({ slug, percent })],
-                    { type: "application/json" }
-                ));
-            }
-        });
-    })();
-</script>
+                    const percent = calcPercent();
+                    if (percent > lastPercent) {
+                        setProgress(slug, percent);
+                    }
+                });
+            })();
+        </script>
 
 <script>
+    import { getAllProgress } from "../../lib/storage";
+
     // Load chapter progress badges
-    (async function () {
+    (function () {
         const items = document.querySelectorAll<HTMLElement>("[data-chapter-slug]");
         if (!items.length) return;
 
-        try {
-            const res = await fetch("/api/progress?all=true", { credentials: "include" });
-            if (!res.ok) return;
-            const rows: { slug: string; percent: number }[] = await res.json();
-            if (!rows.length) return;
+        const rows = getAllProgress();
+        if (!rows.length) return;
 
-            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+        const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
 
-            items.forEach((li) => {
-                const chSlug = li.dataset.chapterSlug;
-                if (!chSlug) return;
-                const percent = progressMap.get(chSlug);
-                if (!percent || percent <= 0) return;
+        items.forEach((li) => {
+            const chSlug = li.dataset.chapterSlug;
+            if (!chSlug) return;
+            const percent = progressMap.get(chSlug);
+            if (!percent || percent <= 0) return;
 
-                const progressEl = li.querySelector(".chapter-progress");
-                if (!progressEl) return;
+            const progressEl = li.querySelector(".chapter-progress");
+            if (!progressEl) return;
 
-                progressEl.textContent = percent === 100 ? "✓ Hoàn thành" : `${percent}%`;
-                if (percent === 100) {
-                    progressEl.classList.add("completed");
-                }
-            });
-        } catch {}
+            progressEl.textContent = percent === 100 ? "✓ Hoàn thành" : `${percent}%`;
+            if (percent === 100) {
+                progressEl.classList.add("completed");
+            }
+        });
     })();
 </script>

@@ -8,12 +8,12 @@ const links = [
 ];
 ---
 
-<header class="site-header">
-    <div class="container header-inner">
+<header class="nav-island-wrap">
+    <nav class="nav-island" aria-label="Điều hướng chính">
         <!-- Logo with Dharma Wheel -->
-        <a href="/" class="logo">
+        <a href="/" class="logo" aria-label="Trang chủ Phúc Phật Pháp">
             <DharmaWheel
-                size={32}
+                size={28}
                 color="var(--color-saffron)"
                 class="logo-icon"
             />
@@ -21,7 +21,7 @@ const links = [
         </a>
 
         <!-- Mobile Menu Toggle -->
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+        <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false">
             <svg
                 class="menu-icon"
                 viewBox="0 0 24 24"
@@ -33,62 +33,90 @@ const links = [
             </svg>
         </button>
 
-        <!-- Navigation -->
-        <nav class="main-nav">
-            <ul>
-                {
-                    links.map((link) => (
-                        <li>
-                            <a
-                                href={link.href}
-                                class={
-                                    Astro.url.pathname.startsWith(link.href)
-                                        ? "active"
-                                        : ""
-                                }
-                            >
-                                {link.label}
-                            </a>
-                        </li>
-                    ))
-                }
-                <li id="auth-guest">
-                    <a href="/dang-nhap" id="auth-login-link">Đăng nhập</a>
-                </li>
-                <li id="auth-user" style="display: none;">
-                    <a href="/ho-so" id="auth-profile-link">Hồ sơ</a>
-                </li>
-                <li id="auth-user-logout" style="display: none;">
-                    <a href="#" id="auth-logout-link">Đăng xuất</a>
-                </li>
-            </ul>
-        </nav>
-    </div>
+        <!-- Desktop / mobile menu links -->
+        <ul class="nav-links">
+            {
+                links.map((link) => (
+                    <li>
+                        <a
+                            href={link.href}
+                            class={
+                                Astro.url.pathname.startsWith(link.href)
+                                    ? "active"
+                                    : ""
+                            }
+                        >
+                            {link.label}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </nav>
 </header>
 
 <style>
-    .site-header {
-        background-color: rgba(250, 248, 243, 0.95);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--color-border-light);
-        padding: var(--spacing-md) 0;
-        position: sticky;
-        top: 0;
+    /* ============================================
+       Dynamic-Island floating navbar (glass)
+       ============================================ */
+    .nav-island-wrap {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
         z-index: 100;
-        transition: background-color var(--transition-base);
+        display: flex;
+        justify-content: center;
+        pointer-events: none; /* let clicks pass through the wrapper gaps */
+    }
+
+    .nav-island {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-lg);
+        max-width: var(--container-width);
+        padding: 10px var(--spacing-xl);
+        border-radius: var(--radius-full);
+        margin: 0 var(--spacing-md);
+
+        /* Glassmorphism */
+        background: rgba(250, 248, 243, 0.72);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+        transition:
+            box-shadow var(--transition-base),
+            background-color var(--transition-base);
+
+        /* Allow wrapping on very narrow screens */
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-island:hover {
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
     @media (prefers-color-scheme: dark) {
-        .site-header {
-            background-color: rgba(26, 24, 22, 0.95);
+        .nav-island {
+            background: rgba(34, 32, 30, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-    }
-
-    .header-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        .nav-island:hover {
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
     }
 
     /* Logo */
@@ -97,11 +125,12 @@ const links = [
         align-items: center;
         gap: var(--spacing-sm);
         text-decoration: none;
+        margin-right: auto;
     }
 
     .logo-icon {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         color: var(--color-saffron);
         transition: transform var(--transition-slow);
     }
@@ -112,10 +141,11 @@ const links = [
 
     .logo-text {
         font-family: var(--font-heading);
-        font-size: var(--text-xl);
+        font-size: var(--text-lg);
         font-weight: var(--font-semibold);
         color: var(--color-text);
         letter-spacing: 0.02em;
+        white-space: nowrap;
     }
 
     /* Mobile Menu Toggle */
@@ -125,22 +155,25 @@ const links = [
         border: none;
         padding: var(--spacing-sm);
         cursor: pointer;
+        color: var(--color-text);
     }
 
     .menu-icon {
         width: 24px;
         height: 24px;
-        color: var(--color-text);
     }
 
-    /* Navigation */
-    .main-nav ul {
+    /* Navigation links */
+    .nav-links {
         display: flex;
+        align-items: center;
         list-style: none;
-        gap: var(--spacing-xl);
+        gap: var(--spacing-lg);
+        margin: 0;
+        padding: 0;
     }
 
-    .main-nav a {
+    .nav-links a {
         font-family: var(--font-body);
         font-size: var(--text-base);
         font-weight: var(--font-medium);
@@ -150,15 +183,15 @@ const links = [
         transition: color var(--transition-fast);
     }
 
-    .main-nav a:hover {
+    .nav-links a:hover {
         color: var(--color-text);
     }
 
-    .main-nav a.active {
+    .nav-links a.active {
         color: var(--color-primary);
     }
 
-    .main-nav a.active::after {
+    .nav-links a.active::after {
         content: "";
         position: absolute;
         bottom: 0;
@@ -170,82 +203,83 @@ const links = [
     }
 
     /* Mobile Responsive */
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
+        .nav-island-wrap {
+            top: 12px;
+        }
+
+        .nav-island {
+            width: auto;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+        }
+
         .menu-toggle {
             display: block;
         }
 
-        .main-nav {
+        .nav-links {
             display: none;
             position: absolute;
-            top: 100%;
+            top: calc(100% + 8px);
             left: 0;
             right: 0;
-            background-color: var(--color-bg);
-            border-bottom: 1px solid var(--color-border);
-            padding: var(--spacing-md);
-        }
-
-        .main-nav.open {
-            display: block;
-        }
-
-        .main-nav ul {
             flex-direction: column;
             gap: 0;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-sm);
+            margin: 0;
+
+            /* same glass as island */
+            background: rgba(250, 248, 243, 0.9);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
         }
 
-        .main-nav a {
+        @media (prefers-color-scheme: dark) {
+            .nav-links {
+                background: rgba(34, 32, 30, 0.88);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+            }
+        }
+
+        .nav-links.open {
+            display: flex;
+        }
+
+        .nav-links a {
             display: block;
             padding: var(--spacing-md);
-            border-bottom: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
         }
 
-        .main-nav li:last-child a {
-            border-bottom: none;
+        .nav-links li {
+            width: 100%;
+        }
+
+        .nav-links li + li a {
+            border-top: 1px solid var(--color-border-light);
         }
     }
 </style>
 
 <script>
-    // Mobile menu toggle
+    // Mobile menu toggle (scoped to the island)
     const toggle = document.querySelector(".menu-toggle");
-    const nav = document.querySelector(".main-nav");
+    const nav = document.querySelector(".nav-links");
 
     toggle?.addEventListener("click", () => {
         const isOpen = nav?.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Auth state check
-    async function checkAuth() {
-        try {
-            const res = await fetch("/api/auth/get-session", {
-                credentials: "include",
-            });
-            const data = await res.json();
-
-            if (data.session) {
-                document.getElementById("auth-guest")!.style.display = "none";
-                document.getElementById("auth-user")!.style.display = "";
-                document.getElementById("auth-user-logout")!.style.display = "";
-            } else {
-                document.getElementById("auth-guest")!.style.display = "";
-                document.getElementById("auth-user")!.style.display = "none";
-                document.getElementById("auth-user-logout")!.style.display = "none";
-            }
-        } catch {
-            // silently ignore
-        }
-    }
-
-    checkAuth();
-
-    // Logout
-    document.getElementById("auth-logout-link")?.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const { signOut } = await import("../../lib/auth-client");
-        await signOut();
-        window.location.href = "/";
+    // Close menu after clicking a link (mobile)
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+            nav?.classList.remove("open");
+            toggle?.setAttribute("aria-expanded", "false");
+        });
     });
 </script>

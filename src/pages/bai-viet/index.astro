@@ -111,6 +111,8 @@ const authors = [
 </BaseLayout>
 
 <script>
+    import { getAllProgress } from "../../lib/storage";
+
     const pills = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
     const wrappers = document.querySelectorAll<HTMLElement>(".article-wrapper");
     const countEl = document.getElementById("results-count");
@@ -164,35 +166,31 @@ const authors = [
     });
 
     // Fetch reading progress and add badges
-    async function loadProgress() {
-        try {
-            const res = await fetch("/api/progress?all=true", { credentials: "include" });
-            if (!res.ok) return;
-            const rows: { slug: string; percent: number }[] = await res.json();
-            if (!rows.length) return;
+    function loadProgress() {
+        const rows = getAllProgress();
+        if (!rows.length) return;
 
-            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+        const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
 
-            wrappers.forEach((wrapper) => {
-                const slug = wrapper.dataset.slug;
-                if (!slug) return;
-                const percent = progressMap.get(slug);
-                if (!percent || percent <= 0) return;
+        wrappers.forEach((wrapper) => {
+            const slug = wrapper.dataset.slug;
+            if (!slug) return;
+            const percent = progressMap.get(slug);
+            if (!percent || percent <= 0) return;
 
-                const card = wrapper.querySelector(".article-card");
-                const imageWrapper = card?.querySelector(".card-image-wrapper");
-                if (!imageWrapper) return;
+            const card = wrapper.querySelector(".article-card");
+            const imageWrapper = card?.querySelector(".card-image-wrapper");
+            if (!imageWrapper) return;
 
-                // Don't add duplicate badge
-                if (imageWrapper.querySelector(".progress-badge")) return;
+            // Don't add duplicate badge
+            if (imageWrapper.querySelector(".progress-badge")) return;
 
-                const badge = document.createElement("span");
-                badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
-                badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
-                (imageWrapper as HTMLElement).style.position = "relative";
-                imageWrapper.appendChild(badge);
-            });
-        } catch {}
+            const badge = document.createElement("span");
+            badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
+            badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
+            (imageWrapper as HTMLElement).style.position = "relative";
+            imageWrapper.appendChild(badge);
+        });
     }
 
     loadProgress();

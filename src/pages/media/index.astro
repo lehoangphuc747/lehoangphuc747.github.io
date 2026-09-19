@@ -145,35 +145,33 @@ const allMedia = await getCollection("media");
 </style>
 
 <script>
+    import { getAllProgress } from "../../lib/storage";
+
     const wrappers = document.querySelectorAll<HTMLElement>(".media-wrapper");
 
-    async function loadProgress() {
-        try {
-            const res = await fetch("/api/progress?all=true", { credentials: "include" });
-            if (!res.ok) return;
-            const rows: { slug: string; percent: number }[] = await res.json();
-            if (!rows.length) return;
+    function loadProgress() {
+        const rows = getAllProgress();
+        if (!rows.length) return;
 
-            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+        const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
 
-            wrappers.forEach((wrapper) => {
-                const slug = wrapper.dataset.slug;
-                if (!slug) return;
-                const percent = progressMap.get(slug);
-                if (!percent || percent <= 0) return;
+        wrappers.forEach((wrapper) => {
+            const slug = wrapper.dataset.slug;
+            if (!slug) return;
+            const percent = progressMap.get(slug);
+            if (!percent || percent <= 0) return;
 
-                const card = wrapper.querySelector(".media-card");
-                const thumbWrapper = card?.querySelector(".thumbnail-wrapper");
-                if (!thumbWrapper) return;
-                if (thumbWrapper.querySelector(".progress-badge")) return;
+            const card = wrapper.querySelector(".media-card");
+            const thumbWrapper = card?.querySelector(".thumbnail-wrapper");
+            if (!thumbWrapper) return;
+            if (thumbWrapper.querySelector(".progress-badge")) return;
 
-                const badge = document.createElement("span");
-                badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
-                badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
-                (thumbWrapper as HTMLElement).style.position = "relative";
-                thumbWrapper.appendChild(badge);
-            });
-        } catch {}
+            const badge = document.createElement("span");
+            badge.className = `progress-badge${percent === 100 ? " completed" : ""}`;
+            badge.textContent = percent === 100 ? "✓ Hoàn thành" : `Đã đọc ${percent}%`;
+            (thumbWrapper as HTMLElement).style.position = "relative";
+            thumbWrapper.appendChild(badge);
+        });
     }
 
     loadProgress();

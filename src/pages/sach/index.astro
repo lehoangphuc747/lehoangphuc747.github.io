@@ -161,16 +161,15 @@ for (const ch of allChapters) {
 </style>
 
 <script>
+    import { getAllProgress } from "../../lib/storage";
+
     const wrappers = document.querySelectorAll<HTMLElement>(".book-wrapper");
 
-    async function loadProgress() {
-        try {
-            const res = await fetch("/api/progress?all=true", { credentials: "include" });
-            if (!res.ok) return;
-            const rows: { slug: string; percent: number }[] = await res.json();
-            if (!rows.length) return;
+    function loadProgress() {
+        const rows = getAllProgress();
+        if (!rows.length) return;
 
-            const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
+        const progressMap = new Map(rows.map((r) => [r.slug, r.percent]));
 
             wrappers.forEach((wrapper) => {
                 const bookSlug = wrapper.dataset.slug;
@@ -216,9 +215,8 @@ for (const ch of allChapters) {
                 badge.textContent = avgPercent === 100 ? "✓ Hoàn thành" : `Đã đọc ${avgPercent}%`;
                 (coverWrapper as HTMLElement).style.position = "relative";
                 coverWrapper.appendChild(badge);
-            });
-        } catch {}
-    }
+                            });
+                    }
 
-    loadProgress();
-</script>
+                    loadProgress();
+                </script>

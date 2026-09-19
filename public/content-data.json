@@ -1,5 +1,39 @@
 [
   {
+    "slug": "bon-ngoi-mo-gia-phu-thuy-miu",
+    "title": "Bốn Ngôi Mộ Giả Và Thuật Hồn Đổi Xác Của Phù Thủy Miu",
+    "description": "Chàng trai nghèo miền Trung lớn lên bên bốn ngôi mộ tưởng của cha mẹ, lên Sài Gòn lập nghiệp, cưới vợ là tiểu thư nhà giàu. Khi dẫn vợ về quê thắp hương, cô bỗng mê sảng viết chữ lạ. Lời giải nằm ở thuật hồn đổi xác cổ xưa của người Nhật.",
+    "cover": "/images/bai-viet-bon-ngoi-mo-gia-phu-thuy-miu.jpg",
+    "date": "2026-09-19",
+    "tags": [
+      "tâm linh",
+      "thầy pháp",
+      "hồn đổi xác",
+      "mồ mả",
+      "Đinh Lăng"
+    ],
+    "author": "Đinh Lăng Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/bon-ngoi-mo-gia-phu-thuy-miu"
+  },
+  {
+    "slug": "nguyet-ma-vuong-va-con-duong-thay-phap",
+    "title": "Nguyệt Mã Vương Và Con Đường Của Người Thầy Pháp",
+    "description": "Câu chuyện về người cha đi học đạo để tìm con gái, từ vườn trà phân định âm dương đến bóng tối của Nguyệt Mã Vương.",
+    "cover": null,
+    "date": "2026-06-11",
+    "tags": [
+      "tâm linh",
+      "thầy pháp",
+      "Nguyệt Mã Vương",
+      "âm dương",
+      "Dinglang"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/nguyet-ma-vuong-va-con-duong-thay-phap"
+  },
+  {
     "slug": "duc-nang-thang-so-tarot-tien-kiep-than-ho-menh",
     "title": "Đức Năng Thắng Số: Tarot, Tiền Kiếp và Thần Hộ Mệnh",
     "description": "Câu chuyện tâm linh về trực giác, những dấu mốc sinh tử, quy hồi tiền kiếp, thần hộ mệnh, Tarot và bài học đức năng thắng số trong hành trình tự chữa lành.",

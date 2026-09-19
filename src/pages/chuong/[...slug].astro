@@ -576,6 +576,8 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
 </style>
 
 <script>
+    import { getProgress, setProgress } from "../../lib/storage";
+
     (function () {
         const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");
         if (!slug) return;
@@ -584,21 +586,10 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
 
         let lastSaved = 0;
         let lastPercent = 0;
-        let saving = false;
         let hasRestored = false;
 
-        async function saveProgress(percent: number) {
-            if (saving) return;
-            saving = true;
-            try {
-                await fetch("/api/progress", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include",
-                    body: JSON.stringify({ slug, percent }),
-                });
-            } catch {}
-            saving = false;
+        function saveProgress(percent: number) {
+            setProgress(slug, percent);
         }
 
         function calcPercent(): number {
@@ -621,27 +612,23 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
         }
 
         // Load saved progress on mount and restore scroll position
-        (async function loadProgress() {
-            try {
-                const res = await fetch(`/api/progress?slug=${encodeURIComponent(slug)}`, { credentials: "include" });
-                if (!res.ok) return;
-                const data = await res.json();
-                if (data && typeof data.percent === "number" && data.percent > 0) {
-                    lastPercent = data.percent;
-                    updateBar(data.percent);
-                    
-                    if (window.scrollY === 0) {
-                        restoreScroll(data.percent);
-                        hasRestored = true;
-                        
-                        // Retry at intervals to handle image/font loading changing document height
-                        setTimeout(() => restoreScroll(data.percent), 100);
-                        setTimeout(() => restoreScroll(data.percent), 500);
-                        setTimeout(() => restoreScroll(data.percent), 1000);
+                (function loadProgress() {
+                    const savedPercent = getProgress(slug);
+                    if (savedPercent > 0) {
+                        lastPercent = savedPercent;
+                        updateBar(savedPercent);
+
+                        if (window.scrollY === 0) {
+                            restoreScroll(savedPercent);
+                            hasRestored = true;
+
+                            // Retry at intervals to handle image/font loading changing document height
+                            setTimeout(() => restoreScroll(savedPercent), 100);
+                            setTimeout(() => restoreScroll(savedPercent), 500);
+                            setTimeout(() => restoreScroll(savedPercent), 1000);
+                        }
                     }
-                }
-            } catch {}
-        })();
+                })();
 
         let scrollTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -667,13 +654,10 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
         window.addEventListener("scroll", onScroll, { passive: true });
 
         window.addEventListener("beforeunload", () => {
-            const percent = calcPercent();
-            if (percent > lastPercent) {
-                navigator.sendBeacon("/api/progress", new Blob(
-                    [JSON.stringify({ slug, percent })],
-                    { type: "application/json" }
-                ));
-            }
-        });
-    })();
-</script>
+                    const percent = calcPercent();
+                    if (percent > lastPercent) {
+                        setProgress(slug, percent);
+                    }
+                });
+            })();
+        </script>

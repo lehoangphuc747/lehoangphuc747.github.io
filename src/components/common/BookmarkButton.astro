@@ -185,44 +185,20 @@ const displayLabel = label || labels[type];
 </style>
 
 <script>
+    import { isBookmarked, toggleBookmark } from "../../lib/storage";
+
     document.querySelectorAll<HTMLButtonElement>(".bookmark-btn").forEach((btn) => {
         const slug = btn.dataset.slug;
         const type = btn.dataset.type;
         if (!slug || !type) return;
 
         // Check initial state
-        fetch(`/api/bookmarks?slug=${encodeURIComponent(slug)}&type=${type}`, {
-            credentials: "include",
-        })
-            .then((r) => r.json())
-            .then((data) => {
-                if (data.bookmarked) btn.classList.add("active");
-            })
-            .catch(() => {});
+        if (isBookmarked(slug, type)) btn.classList.add("active");
 
         // Toggle on click
-        btn.addEventListener("click", async () => {
-            const isActive = btn.classList.contains("active");
-
-            try {
-                if (isActive) {
-                    await fetch("/api/bookmarks", {
-                        method: "DELETE",
-                        headers: { "Content-Type": "application/json" },
-                        credentials: "include",
-                        body: JSON.stringify({ slug, type }),
-                    });
-                    btn.classList.remove("active");
-                } else {
-                    await fetch("/api/bookmarks", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        credentials: "include",
-                        body: JSON.stringify({ slug, type }),
-                    });
-                    btn.classList.add("active");
-                }
-            } catch {}
+        btn.addEventListener("click", () => {
+            const active = toggleBookmark(slug, type);
+            btn.classList.toggle("active", active);
         });
     });
 </script>
