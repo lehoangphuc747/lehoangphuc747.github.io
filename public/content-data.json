@@ -17,10 +17,28 @@
     "url": "/bai-viet/bon-ngoi-mo-gia-phu-thuy-miu"
   },
   {
+    "slug": "duyen-thi-phap-chu-han-cua-co-lai",
+    "title": "Duyên Thị Pháp - Chữ Hận Của Cô Lài Và Đình Bình Khánh",
+    "description": "Series Duyên Thị Pháp của Đinh Lăng kể kỷ niệm của bác thầy pháp với Sài Gòn xưa. Một ông chủ lớn tuổi nhờ bác diệt con quỷ đã sát hại anh trai ông — con quỷ đó đồng thời là vợ hờ của ông, cô Lài. Khi lập đàn thỉnh vong, sự thật về tội ác giết cha giết mẹ mới dần hiện ra.",
+    "cover": "/images/bai-viet-duyen-thi-phap-chu-han-cua-co-lai.jpg",
+    "date": "2026-09-19",
+    "tags": [
+      "tâm linh",
+      "thầy pháp",
+      "nghiệp quả",
+      "Sài Gòn",
+      "Đinh Lăng",
+      "Duyên Thị Pháp"
+    ],
+    "author": "Đinh Lăng Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/duyen-thi-phap-chu-han-cua-co-lai"
+  },
+  {
     "slug": "nguyet-ma-vuong-va-con-duong-thay-phap",
     "title": "Nguyệt Mã Vương Và Con Đường Của Người Thầy Pháp",
     "description": "Câu chuyện về người cha đi học đạo để tìm con gái, từ vườn trà phân định âm dương đến bóng tối của Nguyệt Mã Vương.",
-    "cover": null,
+    "cover": "/images/bai-viet-nguyet-ma-vuong-va-con-duong-thay-phap.jpg",
     "date": "2026-06-11",
     "tags": [
       "tâm linh",

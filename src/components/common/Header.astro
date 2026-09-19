@@ -81,43 +81,33 @@ const links = [
         margin: 0 var(--spacing-md);
 
         /* Glassmorphism */
-        background: rgba(250, 248, 243, 0.72);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
-        backdrop-filter: blur(18px) saturate(160%);
-        border: 1px solid rgba(255, 255, 255, 0.55);
-        box-shadow:
-            0 8px 32px rgba(0, 0, 0, 0.10),
-            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+                background: rgba(250, 248, 243, 0.72);
+                -webkit-backdrop-filter: blur(18px) saturate(160%);
+                backdrop-filter: blur(18px) saturate(160%);
+                border: 1px solid rgba(255, 255, 255, 0.55);
 
-        transition:
-            box-shadow var(--transition-base),
-            background-color var(--transition-base);
+                transition:
+                    background-color var(--transition-base);
 
-        /* Allow wrapping on very narrow screens */
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+                /* Allow wrapping on very narrow screens */
+                flex-wrap: wrap;
+                justify-content: center;
+            }
 
-    .nav-island:hover {
-        box-shadow:
-            0 12px 40px rgba(0, 0, 0, 0.14),
-            inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .nav-island {
-            background: rgba(34, 32, 30, 0.62);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow:
-                0 8px 32px rgba(0, 0, 0, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
+    /* Navigation hover: slight raise, no shadow */
         .nav-island:hover {
-            box-shadow:
-                0 12px 40px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: rgba(250, 248, 243, 0.8);
         }
-    }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-island {
+                background: rgba(34, 32, 30, 0.62);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+            }
+            .nav-island:hover {
+                background: rgba(34, 32, 30, 0.75);
+            }
+        }
 
     /* Logo */
     .logo {
@@ -231,12 +221,11 @@ const links = [
             margin: 0;
 
             /* same glass as island */
-            background: rgba(250, 248, 243, 0.9);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
-            backdrop-filter: blur(18px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-        }
+                        background: rgba(250, 248, 243, 0.9);
+                        -webkit-backdrop-filter: blur(18px) saturate(160%);
+                        backdrop-filter: blur(18px) saturate(160%);
+                        border: 1px solid rgba(255, 255, 255, 0.55);
+                    }
 
         @media (prefers-color-scheme: dark) {
             .nav-links {

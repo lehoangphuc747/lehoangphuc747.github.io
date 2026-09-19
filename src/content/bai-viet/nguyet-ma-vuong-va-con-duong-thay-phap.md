@@ -3,6 +3,7 @@ title: "Nguyệt Mã Vương Và Con Đường Của Người Thầy Pháp"
 date: 2026-06-11
 author: "Dinglang Food and Horror"
 source: "https://www.youtube.com/watch?v=HlNMoW_2MN0"
+cover: ../../assets/bai-viet/nguyet-ma-vuong-va-con-duong-thay-phap.jpg
 description: "Câu chuyện về người cha đi học đạo để tìm con gái, từ vườn trà phân định âm dương đến bóng tối của Nguyệt Mã Vương."
 tags: ["tâm linh", "thầy pháp", "Nguyệt Mã Vương", "âm dương", "Dinglang"]
 ---
