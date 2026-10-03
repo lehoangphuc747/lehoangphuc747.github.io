@@ -11,6 +11,9 @@ skills:
 
 # Skill: viet-bai
 
+> **Nguồn chân lý về frontmatter là `src/content/config.ts`** — các ví dụ dưới đây đã đối chiếu schema đó (03/10/2026). Schema đổi thì sửa file này theo config.ts.
+> Sau khi thêm bài/chương, chạy lại `node scripts/build-content-data.mjs && node scripts/build-search-index.mjs`, không thì card ở trang danh sách không có bài mới (`public/content-data.json` là file sinh tự động, không sửa tay).
+
 ## 1. Mục đích
 
 Skill này hướng dẫn Agent tự động:
@@ -63,7 +66,9 @@ urllib.request.urlretrieve(url, out)
 ```
 
 - Nếu `maxresdefault` trả về < 1000 bytes → thử lại với `hqdefault` hoặc `sddefault`.
-- Ảnh sẽ được dùng làm `cover` trong frontmatter: `cover: ../../assets/bai-viet/{slug}.jpg`
+- Ảnh phải nằm trong `src/assets/...` rồi khai đường dẫn tương đối trong frontmatter: `cover: ../../assets/bai-viet/{slug}.jpg` (pháp thoại thì `src/assets/media/{slug}.webp`).
+  `public/images/bai-viet-*` là bản sinh tự động, bị `.gitignore` — không phải chỗ đặt ảnh gốc.
+- Không có cover thì card dùng placeholder và trông trống, nên bài viết nên luôn có cover.
 
 ### Bước 3: Làm sạch transcript
 
@@ -91,47 +96,48 @@ python .agent/skills/viet-bai/scripts/viet_bai_helper.py clean transcript.vi.srt
 - **Mở bài**: Bắt đầu bằng một đoạn văn mở đầy hình ảnh hoặc triết lý, không mở bằng "Trong bài viết này...".
 
 ### Thể loại: Sách (Chương truyện)
-- Cấu trúc file: `src/content/chuong/{book-slug}/{chapter-number}.md`
-- Frontmatter bắt buộc:
+- Cấu trúc file: `src/content/chuong/{book-slug}/<ten-file>.md` — sách thường đặt `1.md`, `2.md`...; sách `an-lac` đặt theo ngày `YYYY-MM-DD.mdx` (trùng ngày thì thêm `-2`, `-3`).
+- Frontmatter bắt buộc (schema `chuong`):
   ```yaml
   ---
-  title: "Chương N: Tên chương"
-  bookId: "{book-slug}"
-  chapterNumber: N
-  description: "Mô tả ngắn"
-  pubDate: YYYY-MM-DD
-  videoUrl: "https://youtu.be/..."
+  title: "Tên chương"
+  bookId: "{book-slug}"     # phải khớp tên file trong src/content/sach
+  order: N                  # số thứ tự chương, bắt đầu từ 1
+  # part: "Phần I"          # tuỳ chọn (kinh-kim-cang đang dùng)
   ---
   ```
+- KHÔNG dùng `chapterNumber`, `pubDate`, `videoUrl`: schema không có các field đó nên sẽ bị bỏ. Nguồn video ghi bằng câu dẫn đầu bài, đúng như các chương hiện có:
+  `> Bài viết được biên tập từ video [tên video](https://youtu.be/...) trên kênh **Dinglang Food And Horror**.`
 - Văn phong: Tường thuật thứ ba, chia cảnh rõ ràng bằng `##`, lời thoại dùng `> *"..."*`.
 - Sau khi tạo chương mới, **cập nhật** `src/content/sach/{book-slug}.md` → tăng `totalChapters`.
 
 ### Thể loại: Pháp thoại
-- Cấu trúc file: `src/content/bai-viet/{slug}.md`
-- Frontmatter bắt buộc:
+- Cấu trúc file: `src/content/media/{slug}.md` — pháp thoại thuộc collection `media`, **KHÔNG** phải `bai-viet`.
+- Frontmatter (schema `media`):
   ```yaml
   ---
   title: "Tên bài pháp thoại"
-  description: "Mô tả ngắn (120-160 ký tự)"
-  pubDate: YYYY-MM-DD
-  category: "phap-thoai"
-  videoUrl: "https://youtu.be/..."
-  tags: ["..."]
+  type: "youtube"                        # hoặc "custom-video"
+  url: "https://youtu.be/..."
+  author: "Hòa Thượng ..."
+  cover: ../../assets/media/{slug}.webp  # tuỳ chọn
+  description: "Mô tả ngắn"              # tuỳ chọn
   ---
   ```
 - Văn phong: Kính trọng, dùng "Thầy", "Ngài" thay vì tên; trích dẫn lời dạy bằng `> *"..."*`; tường thuật cảm nhận của người nghe (ngôi thứ ba: "hành giả", "người nghe").
 
 ### Thể loại: Bài viết (Blog)
 - Cấu trúc file: `src/content/bai-viet/{slug}.md`
-- Frontmatter bắt buộc:
+- Frontmatter (schema `bai-viet`):
   ```yaml
   ---
   title: "Tiêu đề bài viết (có từ khoá SEO)"
+  date: YYYY-MM-DD
+  author: "Dinglang Food and Horror"
+  source: "https://youtu.be/..."           # tuỳ chọn
+  cover: ../../assets/bai-viet/{slug}.jpg  # tuỳ chọn nhưng nên có
   description: "Mô tả ngắn (120-160 ký tự, có từ khoá)"
-  pubDate: YYYY-MM-DD
-  category: "..."
-  videoUrl: "https://youtu.be/..."
-  tags: ["..."]
+  tags: ["Tâm Linh", "..."]
   ---
   ```
 - Văn phong: Nghiêm túc, đủ chiều sâu. SEO tự nhiên: từ khoá trong tiêu đề, đoạn mở và tiêu đề `##`. Không viết kiểu listicle nhạt.
@@ -140,12 +146,13 @@ python .agent/skills/viet-bai/scripts/viet_bai_helper.py clean transcript.vi.srt
 
 ## 5. Checklist sau khi viết bài
 
-- [ ] Frontmatter đầy đủ và đúng schema collection.
+- [ ] Frontmatter đầy đủ và khớp `src/content/config.ts` (không bê nguyên `pubDate` / `category` / `videoUrl` / `chapterNumber` — schema không có).
 - [ ] Không có lời khẩu ngữ ("mình", "bạn", "tôi") trong thân bài.
-- [ ] Đối thoại/lời dạy dùng `> *"..."*`.
+- [ ] Đối thoại/lời dạy dùng `> *"..."*`, đối đáp ngắn dùng `*"..."*`, tên riêng/phép/nghi lễ in đậm.
 - [ ] Nếu là Sách → đã cập nhật `totalChapters` trong file `sach/{book-slug}.md`.
 - [ ] Tiêu đề `##` rõ ràng, logic.
 - [ ] Bài viết ít nhất 600 chữ (đủ chiều sâu).
+- [ ] Đã chạy lại `build-content-data.mjs` + `build-search-index.mjs`; `curl` trang bài trả 200 và grep thấy tiêu đề.
 
 ---
 
