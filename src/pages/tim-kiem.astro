@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout title="Tìm Kiếm">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Tìm Kiếm</h1>
+      <p class="page-intro">Tìm trong toàn bộ bài viết, sách và pháp thoại</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+      <div id="search"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+    background-color: var(--color-bg-alt);
+  }
+
+  .page-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .page-intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .section {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+
+  /* Pagefind UI theo màu web */
+  #search {
+    --pagefind-ui-primary: var(--color-saffron);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-bg-card);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: var(--radius-md);
+    --pagefind-ui-font: inherit;
+  }
+</style>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  new PagefindUI({ element: "#search", showSubResults: true });
+</script>

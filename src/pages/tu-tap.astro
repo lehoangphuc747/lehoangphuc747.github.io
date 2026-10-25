@@ -1,0 +1,448 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout title="Trì Chú Đại Bi">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Trì Chú Đại Bi</h1>
+      <p class="page-intro">Xong một biến thì bấm nút, cuối buổi bấm ghi nhận</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="tap-card">
+        <span id="tap-count" class="tap-count">0</span>
+        <span class="tap-label">biến buổi này</span>
+        <button id="tap-btn" class="tap-btn" aria-label="Đếm thêm một biến">+1</button>
+        <div class="tap-actions">
+          <button id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
+          <button id="tap-reset" class="btn btn-ghost">Bỏ</button>
+        </div>
+      </div>
+
+      <details class="manual">
+        <summary>Nhập tay số biến (khi quên bấm)</summary>
+        <form id="chant-form" class="chant-form">
+          <input
+            id="chant-input"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            placeholder="Số biến…"
+            aria-label="Số biến đã tụng"
+          />
+          <button type="submit" class="btn btn-primary">Ghi nhận</button>
+        </form>
+      </details>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num" id="stat-today">0</span>
+          <span class="stat-label">biến hôm nay</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">biến tổng cộng</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-days">0</span>
+          <span class="stat-label">ngày đã tụng</span>
+        </div>
+      </div>
+
+      <div class="backup-row">
+        <button id="btn-export" class="btn btn-ghost btn-sm">Tải backup JSON</button>
+        <label class="btn btn-ghost btn-sm file-label">Nhập backup
+          <input id="file-import" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+
+      <div id="log-list" class="log-list"></div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>Chưa ghi lượt nào. Nhập số biến ở trên rồi bấm Ghi nhận.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+    background-color: var(--color-bg-alt);
+  }
+
+  .page-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .page-intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .section {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .narrow {
+    max-width: 560px;
+  }
+
+  .chant-form {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .chant-form input {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-xl);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-xl) 0;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .stat-num {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-saffron);
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .log-day {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .log-day-title {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .log-day-title .day-total {
+    color: var(--color-saffron);
+  }
+
+  .log-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .log-n {
+    font-weight: var(--font-semibold);
+  }
+
+  .log-time {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .log-del {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+
+  .log-del:hover {
+    color: #dc2626;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--color-saffron);
+    color: var(--color-bg);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .btn-sm {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--text-sm);
+  }
+
+  .backup-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .file-label {
+    cursor: pointer;
+  }
+
+  /* Nút bấm từng biến */
+  .tap-card {
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .tap-count {
+    display: block;
+    font-size: 4rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-saffron);
+    line-height: 1;
+  }
+
+  .tap-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .tap-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 128px;
+    margin: var(--spacing-md) auto;
+    border-radius: var(--radius-full);
+    border: none;
+    background: var(--color-saffron);
+    color: var(--color-bg);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .tap-btn:active {
+    transform: scale(0.94);
+  }
+
+  .tap-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+  }
+
+  .manual {
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-text-muted);
+  }
+
+  .manual summary {
+    cursor: pointer;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .manual .chant-form {
+    margin-top: var(--spacing-sm);
+  }
+</style>
+
+<script>
+  import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs } from "../lib/storage";
+
+  const form = document.getElementById("chant-form") as HTMLFormElement;
+  const input = document.getElementById("chant-input") as HTMLInputElement;
+  const tapBtn = document.getElementById("tap-btn")!;
+  const tapCount = document.getElementById("tap-count")!;
+  const tapSave = document.getElementById("tap-save") as HTMLButtonElement;
+  const tapReset = document.getElementById("tap-reset") as HTMLButtonElement;
+  const listEl = document.getElementById("log-list")!;
+  const emptyEl = document.getElementById("empty-state")!;
+  const statToday = document.getElementById("stat-today")!;
+  const statTotal = document.getElementById("stat-total")!;
+  const statDays = document.getElementById("stat-days")!;
+
+  // Ngày local dạng yyyy-mm-dd (tránh lệch múi giờ của toISOString).
+  function dayKey(d: Date): string {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function fmtDay(key: string): string {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("vi-VN", {
+      weekday: "long", day: "numeric", month: "numeric", year: "numeric",
+    });
+  }
+
+  function render() {
+    const logs = getChantLogs().sort((a, b) => b.t.localeCompare(a.t));
+    const groups = new Map<string, { t: string; n: number }[]>();
+    for (const e of logs) {
+      const k = dayKey(new Date(e.t));
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k)!.push(e);
+    }
+
+    let total = 0;
+    for (const e of logs) total += e.n;
+    const today = dayKey(new Date());
+    const todayTotal = (groups.get(today) || []).reduce((s, e) => s + e.n, 0);
+    statToday.textContent = String(todayTotal);
+    statTotal.textContent = String(total);
+    statDays.textContent = String(groups.size);
+
+    if (!logs.length) {
+      listEl.innerHTML = "";
+      emptyEl.style.display = "";
+      return;
+    }
+    emptyEl.style.display = "none";
+
+    listEl.innerHTML = [...groups.entries()].map(([k, items]) => `
+      <div class="log-day">
+        <h2 class="log-day-title">${k === today ? "Hôm nay" : fmtDay(k)} — <span class="day-total">${items.reduce((s, e) => s + e.n, 0)} biến</span></h2>
+        ${items.map((e) => `
+          <div class="log-row">
+            <span class="log-n">+${e.n} biến</span>
+            <span class="log-time">${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+            <button class="log-del" data-t="${e.t}" title="Xoá lượt này">×</button>
+          </div>`).join("")}
+      </div>`).join("");
+
+    listEl.querySelectorAll<HTMLButtonElement>(".log-del").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Xoá lượt ghi này?")) return;
+        removeChantLog(btn.dataset.t!);
+        render();
+      });
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = Math.floor(Number(input.value));
+    if (!Number.isFinite(n) || n < 1) {
+      input.focus();
+      return;
+    }
+    addChantLog(n);
+    input.value = "";
+    input.focus();
+    render();
+  });
+
+  // Bấm từng biến trong buổi tụng
+  let session = getChantDraft();
+
+  function drawSession() {
+    tapCount.textContent = String(session);
+    tapSave.textContent = session > 0 ? `Ghi nhận ${session} biến` : "Ghi nhận buổi này";
+  }
+
+  tapBtn.addEventListener("click", () => {
+    session += 1;
+    setChantDraft(session);
+    drawSession();
+    if (navigator.vibrate) navigator.vibrate(10);
+  });
+
+  tapSave.addEventListener("click", () => {
+    if (session < 1) return;
+    addChantLog(session);
+    session = 0;
+    setChantDraft(0);
+    drawSession();
+    render();
+  });
+
+  tapReset.addEventListener("click", () => {
+    if (session < 1 || !confirm(`Bỏ ${session} biến đang bấm dở?`)) return;
+    session = 0;
+    setChantDraft(0);
+    drawSession();
+  });
+
+  drawSession();
+  render();
+
+  // Backup JSON thủ công
+  const btnExport = document.getElementById("btn-export") as HTMLButtonElement;
+  const fileImport = document.getElementById("file-import") as HTMLInputElement;
+
+  btnExport.addEventListener("click", () => {
+    const blob = new Blob([exportChantLogs()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `so-tung-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  fileImport.addEventListener("change", async () => {
+    const f = fileImport.files?.[0];
+    if (!f) return;
+    const added = importChantLogs(await f.text());
+    fileImport.value = "";
+    alert(added > 0 ? `Đã nhập ${added} lượt.` : "File không có lượt mới nào.");
+    render();
+  });
+</script>

@@ -79,3 +79,73 @@ export function getAllProgress(): { slug: string; percent: number }[] {
     .filter(([k, v]) => typeof k === "string" && Number(v) > 0)
     .map(([slug, percent]) => ({ slug, percent: Number(percent) }));
 }
+
+// --- Sổ tu tập: log số biến tụng ---
+
+const CHANT_KEY = "phucphatphap:chant-log";
+
+export interface ChantEntry { t: string; n: number; m: string; }
+
+/** Tất cả lượt ghi (cũ → mới). */
+export function getChantLogs(): ChantEntry[] {
+  const list = safeGet(CHANT_KEY);
+  if (!Array.isArray(list)) return [];
+  return list.filter(
+    (e) => e && typeof e.t === "string" && Number.isFinite(Number(e.n)) && Number(e.n) > 0
+  ).map((e) => ({ t: e.t, n: Number(e.n), m: typeof e.m === "string" ? e.m : "dai-bi" }));
+}
+
+/** Ghi một lượt tụng (ngày giờ tự lấy lúc bấm). Trả về entry mới. */
+export function addChantLog(n: number, mantra = "dai-bi"): ChantEntry {
+  const entry = { t: new Date().toISOString(), n: Math.floor(n), m: mantra };
+  const list = getChantLogs();
+  list.push(entry);
+  safeSet(CHANT_KEY, list);
+  return entry;
+}
+
+/** Xoá một lượt ghi (khi nhập nhầm). */
+export function removeChantLog(t: string) {
+  safeSet(CHANT_KEY, getChantLogs().filter((e) => e.t !== t));
+}
+
+/** Xuất toàn bộ sổ tụng ra file JSON (backup thủ công). */
+export function exportChantLogs(): string {
+  return JSON.stringify({ app: "phucphatphap-chants", v: 1, logs: getChantLogs() }, null, 2);
+}
+
+/** Nhập sổ từ file JSON đã xuất (gộp, bỏ record hỏng/trùng giờ). Trả về số record nhập được. */
+export function importChantLogs(json: string): number {
+  let data: any;
+  try { data = JSON.parse(json); } catch { return 0; }
+  const incoming = Array.isArray(data) ? data : data.logs;
+  if (!Array.isArray(incoming)) return 0;
+  const seen = new Set(getChantLogs().map((e) => e.t));
+  let added = 0;
+  const list = getChantLogs();
+  for (const e of incoming) {
+    if (!e || typeof e.t !== "string" || seen.has(e.t)) continue;
+    const n = Math.floor(Number(e.n));
+    if (!Number.isFinite(n) || n < 1) continue;
+    list.push({ t: e.t, n, m: typeof e.m === "string" ? e.m : "dai-bi" });
+    seen.add(e.t);
+    added += 1;
+  }
+  if (added) safeSet(CHANT_KEY, list);
+  return added;
+}
+
+// --- Bản nháp buổi tụng đang bấm dở (đóng trang mở lại vẫn còn) ---
+
+const DRAFT_KEY = "phucphatphap:chant-draft";
+
+/** Số biến đang bấm dở của buổi hiện tại. */
+export function getChantDraft(): number {
+  const n = Number(safeGet(DRAFT_KEY));
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+
+/** Lưu số biến đang bấm dở. */
+export function setChantDraft(n: number) {
+  safeSet(DRAFT_KEY, Math.max(0, Math.floor(n)));
+}
