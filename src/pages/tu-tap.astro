@@ -18,6 +18,10 @@ export const prerender = false;
         <span id="tap-count" class="tap-count">0</span>
         <span class="tap-label">biến buổi này</span>
         <button id="tap-btn" class="tap-btn" aria-label="Đếm thêm một biến">+1</button>
+        <div class="mantra-row">
+          <select id="mantra" class="mantra-select" aria-label="Bài đang tụng"></select>
+          <input id="mantra-other" class="mantra-other" type="text" maxlength="40" placeholder="Tên bài khác…" hidden aria-label="Tên bài tụng khác" />
+        </div>
         <div class="tap-actions">
           <button id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
           <button id="tap-reset" class="btn btn-ghost">Bỏ</button>
@@ -170,6 +174,12 @@ export const prerender = false;
     font-weight: var(--font-semibold);
   }
 
+  .log-mantra {
+    font-weight: var(--font-regular, 400);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
   .log-time {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
@@ -291,6 +301,24 @@ export const prerender = false;
     justify-content: center;
   }
 
+  .mantra-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .mantra-select,
+  .mantra-other {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    max-width: 260px;
+  }
+
   .manual {
     margin-bottom: var(--spacing-xl);
     color: var(--color-text-muted);
@@ -307,7 +335,7 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs } from "../lib/storage";
+  import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs, MANTRAS, mantraLabel } from "../lib/storage";
 
   const form = document.getElementById("chant-form") as HTMLFormElement;
   const input = document.getElementById("chant-input") as HTMLInputElement;
@@ -320,10 +348,30 @@ export const prerender = false;
   const statToday = document.getElementById("stat-today")!;
   const statTotal = document.getElementById("stat-total")!;
   const statDays = document.getElementById("stat-days")!;
+  const mantraSel = document.getElementById("mantra") as HTMLSelectElement;
+  const mantraOther = document.getElementById("mantra-other") as HTMLInputElement;
+
+  // Chọn bài đang tụng: danh mục lấy từ storage.ts (một nguồn duy nhất)
+  mantraSel.innerHTML = MANTRAS.map((m) => `<option value="${m.key}">${m.label}</option>`).join("");
+  mantraSel.addEventListener("change", () => {
+    mantraOther.hidden = mantraSel.value !== "khac";
+    if (!mantraOther.hidden) mantraOther.focus();
+  });
+
+  /** Key bài tụng để lưu: key chuẩn, hoặc tên tự nhập khi chọn "Bài khác". */
+  function chosenMantra(): string {
+    if (mantraSel.value !== "khac") return mantraSel.value;
+    return mantraOther.value.trim() || "khac";
+  }
 
   // Ngày local dạng yyyy-mm-dd (tránh lệch múi giờ của toISOString).
   function dayKey(d: Date): string {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  /** Escape chữ người dùng tự nhập trước khi chèn vào innerHTML. */
+  function esc(s: string): string {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
   }
 
   function fmtDay(key: string): string {
@@ -362,7 +410,7 @@ export const prerender = false;
         <h2 class="log-day-title">${k === today ? "Hôm nay" : fmtDay(k)} — <span class="day-total">${items.reduce((s, e) => s + e.n, 0)} biến</span></h2>
         ${items.map((e) => `
           <div class="log-row">
-            <span class="log-n">+${e.n} biến</span>
+            <span class="log-n">+${e.n} biến <span class="log-mantra">${esc(mantraLabel(e.m))}</span></span>
             <span class="log-time">${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
             <button class="log-del" data-t="${e.t}" title="Xoá lượt này">×</button>
           </div>`).join("")}
@@ -384,7 +432,7 @@ export const prerender = false;
       input.focus();
       return;
     }
-    addChantLog(n);
+    addChantLog(n, chosenMantra());
     input.value = "";
     input.focus();
     render();
@@ -407,7 +455,7 @@ export const prerender = false;
 
   tapSave.addEventListener("click", () => {
     if (session < 1) return;
-    addChantLog(session);
+    addChantLog(session, chosenMantra());
     session = 0;
     setChantDraft(0);
     drawSession();

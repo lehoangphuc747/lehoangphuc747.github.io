@@ -149,3 +149,104 @@ export function getChantDraft(): number {
 export function setChantDraft(n: number) {
   safeSet(DRAFT_KEY, Math.max(0, Math.floor(n)));
 }
+
+// --- Danh mục bài tụng (một chỗ duy nhất, dùng cho select + hiển thị log) ---
+
+export const MANTRAS = [
+  { key: "dai-bi", label: "Chú Đại Bi" },
+  { key: "chuan-de", label: "Chú Chuẩn Đề" },
+  { key: "lang-nghiem", label: "Thần chú Lăng Nghiêm" },
+  { key: "mani", label: "Om Mani Padme Hum" },
+  { key: "a-di-da", label: "Niệm Phật A Di Đà" },
+  { key: "khac", label: "Bài khác" },
+];
+
+/** Nhãn hiển thị của một bài tụng; key lạ thì trả về chính nó. */
+export function mantraLabel(key: string): string {
+  return MANTRAS.find((m) => m.key === key)?.label ?? key;
+}
+
+// --- Sổ đọc: lịch sử đọc bài (mỗi lần mở trang = một phiên) ---
+
+const READ_KEY = "phucphatphap:read-log";
+// shortcut: localStorage giới hạn ~5MB, cắt còn 500 phiên gần nhất; chuyển IndexedDB nếu cần lịch sử dài hơn.
+const READ_CAP = 500;
+
+export interface ReadEntry {
+  p: string;   // path, ví dụ /bai-viet/ao-nau
+  ty: string;  // loại: bai-viet | sach | chuong | media
+  ti: string;  // tiêu đề trang lúc đọc
+  st: string;  // ISO lúc bắt đầu đọc
+  sec: number; // số giây thực sự nhìn trang
+  a: number;   // % vị trí đọc thấp nhất
+  b: number;   // % vị trí đọc cao nhất
+}
+
+/** Toàn bộ phiên đọc (cũ → mới). */
+export function getReadLogs(): ReadEntry[] {
+  const list = safeGet(READ_KEY);
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((e) => e && typeof e.p === "string" && typeof e.st === "string")
+    .map((e) => ({
+      p: e.p,
+      ty: typeof e.ty === "string" ? e.ty : "bai-viet",
+      ti: typeof e.ti === "string" ? e.ti : e.p,
+      st: e.st,
+      sec: Math.max(0, Math.floor(Number(e.sec) || 0)),
+      a: Math.min(100, Math.max(0, Math.round(Number(e.a) || 0))),
+      b: Math.min(100, Math.max(0, Math.round(Number(e.b) || 0))),
+    }));
+}
+
+/** Ghi một phiên đọc. Trả về entry đã lưu (null nếu không đủ điều kiện). */
+export function addReadEntry(e: Omit<ReadEntry, "st"> & { st?: string }): ReadEntry | null {
+  if (!e.p || (e.sec ?? 0) < 3) return null;
+  const entry: ReadEntry = {
+    p: e.p,
+    ty: e.ty || "bai-viet",
+    ti: (e.ti || e.p).slice(0, 160),
+    st: e.st || new Date().toISOString(),
+    sec: Math.floor(e.sec),
+    a: Math.min(100, Math.max(0, Math.round(e.a))),
+    b: Math.min(100, Math.max(0, Math.round(e.b))),
+  };
+  const list = getReadLogs();
+  list.push(entry);
+  safeSet(READ_KEY, list.slice(-READ_CAP));
+  return entry;
+}
+
+export interface ReadStat {
+  p: string; ty: string; ti: string;
+  count: number;   // đọc mấy lần
+  seconds: number; // tổng thời gian
+  last: string;    // lần đọc cuối
+  first: string;   // lần đọc đầu
+  a: number; b: number; // khoảng đã đọc trải rộng nhất
+}
+
+/** Tổng hợp lịch sử đọc theo từng trang, mới đọc nhất lên đầu. */
+export function getReadStats(): ReadStat[] {
+  const map = new Map<string, ReadStat>();
+  for (const e of getReadLogs()) {
+    const cur = map.get(e.p);
+    if (!cur) {
+      map.set(e.p, { p: e.p, ty: e.ty, ti: e.ti, count: 1, seconds: e.sec, last: e.st, first: e.st, a: e.a, b: e.b });
+      continue;
+    }
+    cur.count += 1;
+    cur.seconds += e.sec;
+    cur.ti = e.ti;
+    if (e.st > cur.last) cur.last = e.st;
+    if (e.st < cur.first) cur.first = e.st;
+    cur.a = Math.min(cur.a, e.a);
+    cur.b = Math.max(cur.b, e.b);
+  }
+  return [...map.values()].sort((x, y) => y.last.localeCompare(x.last));
+}
+
+/** Xoá toàn bộ lịch sử đọc. */
+export function clearReadLogs() {
+  safeSet(READ_KEY, []);
+}

@@ -1,0 +1,242 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout title="Đã Đọc" description="Lịch sử đọc bài trên Phúc Phật Pháp: đọc khi nào, bao lâu, từ đâu đến đâu, mấy lần.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Đã Đọc</h1>
+      <p class="page-intro">Lưu trong máy bạn (localStorage) — không gửi đi đâu cả</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="stat-items">0</span><span class="stat-label">bài đã đọc</span></div>
+        <div class="stat"><span class="stat-num" id="stat-sessions">0</span><span class="stat-label">lượt đọc</span></div>
+        <div class="stat"><span class="stat-num" id="stat-time">0p</span><span class="stat-label">tổng thời gian</span></div>
+      </div>
+
+      <div id="read-list" class="read-list"></div>
+
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>Chưa đọc bài nào. Mở một bài viết, sách hoặc pháp thoại là lịch sử tự ghi.</p>
+      </div>
+
+      <div class="foot-row">
+        <button id="btn-clear" class="btn btn-ghost btn-sm">Xoá lịch sử đọc</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+    background-color: var(--color-bg-alt);
+  }
+
+  .page-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .page-intro {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .section {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .stat-num {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-saffron);
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .read-row {
+    padding: var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .read-title {
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    text-decoration: none;
+    display: block;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .read-title:hover {
+    color: var(--color-crimson);
+  }
+
+  .read-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .read-ty {
+    text-transform: uppercase;
+    font-size: var(--text-xs, 0.75rem);
+    letter-spacing: 0.05em;
+    color: var(--color-saffron);
+  }
+
+  .bar {
+    margin-top: var(--spacing-sm);
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-border-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--color-saffron);
+    opacity: 0.55;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .foot-row {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .btn-sm {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--text-sm);
+  }
+</style>
+
+<script>
+  import { getReadStats, clearReadLogs, getReadLogs } from "../lib/storage";
+
+  const listEl = document.getElementById("read-list")!;
+  const emptyEl = document.getElementById("empty-state")!;
+  const statItems = document.getElementById("stat-items")!;
+  const statSessions = document.getElementById("stat-sessions")!;
+  const statTime = document.getElementById("stat-time")!;
+
+  const TYPE_LABEL: Record<string, string> = {
+    "bai-viet": "Bài viết",
+    sach: "Sách",
+    chuong: "Chương",
+    media: "Pháp thoại",
+  };
+
+  function esc(s: string): string {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+  }
+
+  function fmtDuration(sec: number): string {
+    if (sec < 60) return `${sec}s`;
+    const m = Math.round(sec / 60);
+    if (m < 60) return `${m}p`;
+    return `${Math.floor(m / 60)}g${String(m % 60).padStart(2, "0")}p`;
+  }
+
+  function fmtDate(iso: string): string {
+    return new Date(iso).toLocaleString("vi-VN", {
+      day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+    });
+  }
+
+  function render() {
+    const stats = getReadStats();
+    const totalSec = stats.reduce((s, x) => s + x.seconds, 0);
+    const totalCount = getReadLogs().length;
+
+    statItems.textContent = String(stats.length);
+    statSessions.textContent = String(totalCount);
+    statTime.textContent = fmtDuration(totalSec);
+
+    if (!stats.length) {
+      listEl.innerHTML = "";
+      emptyEl.style.display = "";
+      return;
+    }
+    emptyEl.style.display = "none";
+
+    listEl.innerHTML = stats.map((x) => `
+      <div class="read-row">
+        <a class="read-title" href="${esc(x.p)}">${esc(x.ti)}</a>
+        <div class="read-meta">
+          <span class="read-ty">${esc(TYPE_LABEL[x.ty] || x.ty)}</span>
+          <span>${x.count} lần</span>
+          <span>${fmtDuration(x.seconds)}</span>
+          <span>lần cuối ${fmtDate(x.last)}</span>
+          <span>đọc ${x.a}–${x.b}%</span>
+        </div>
+        <div class="bar"><span style="left:${x.a}%;width:${Math.max(1, x.b - x.a)}%"></span></div>
+      </div>`).join("");
+  }
+
+  document.getElementById("btn-clear")!.addEventListener("click", () => {
+    if (!confirm("Xoá toàn bộ lịch sử đọc?")) return;
+    clearReadLogs();
+    render();
+  });
+
+  render();
+</script>
