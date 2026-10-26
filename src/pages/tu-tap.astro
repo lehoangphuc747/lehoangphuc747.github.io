@@ -15,14 +15,21 @@ export const prerender = false;
   <section class="section">
     <div class="container narrow">
       <div class="tap-card">
+        <div class="mantra-row">
+          <label class="field">
+            <span class="field-label">Bài đang tụng</span>
+            <select id="mantra" class="mantra-select" aria-label="Bài đang tụng"></select>
+            <input id="mantra-other" class="mantra-other" type="text" maxlength="40" placeholder="Tên bài khác…" hidden aria-label="Tên bài tụng khác" />
+          </label>
+          <label class="field">
+            <span class="field-label">Ngày tụng</span>
+            <input id="chant-date" class="mantra-other" type="date" aria-label="Ngày tụng (ghi bù được)" />
+          </label>
+        </div>
         <span id="tap-count" class="tap-count">0</span>
         <span class="tap-label">biến buổi này</span>
         <button id="tap-btn" class="tap-btn" aria-label="Đếm thêm một biến">+1</button>
-        <div class="mantra-row">
-          <select id="mantra" class="mantra-select" aria-label="Bài đang tụng"></select>
-          <input id="mantra-other" class="mantra-other" type="text" maxlength="40" placeholder="Tên bài khác…" hidden aria-label="Tên bài tụng khác" />
-          <input id="chant-date" class="mantra-other" type="date" aria-label="Ngày tụng (ghi bù được)" />
-        </div>
+        <p class="tap-hint">Bấm nút hoặc phím Cách sau mỗi biến</p>
         <div class="tap-actions">
           <button id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
           <button id="tap-reset" class="btn btn-ghost">Bỏ</button>
@@ -60,16 +67,19 @@ export const prerender = false;
         </div>
       </div>
 
+      <div class="log-tools">
+        <input id="log-filter" class="log-filter" type="search" placeholder="Lọc lịch sử: gõ tên bài hoặc ngày…" aria-label="Lọc lịch sử tụng" />
+      </div>
+      <div id="log-list" class="log-list"></div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>Chưa ghi lượt nào. Bấm +1 mỗi biến rồi bấm Ghi nhận.</p>
+      </div>
+
       <div class="backup-row">
         <button id="btn-export" class="btn btn-ghost btn-sm">Tải backup JSON</button>
         <label class="btn btn-ghost btn-sm file-label">Nhập backup
           <input id="file-import" type="file" accept="application/json,.json" hidden />
         </label>
-      </div>
-
-      <div id="log-list" class="log-list"></div>
-      <div id="empty-state" class="empty-state" style="display: none;">
-        <p>Chưa ghi lượt nào. Nhập số biến ở trên rồi bấm Ghi nhận.</p>
       </div>
     </div>
   </section>
@@ -149,13 +159,6 @@ export const prerender = false;
     margin-bottom: var(--spacing-lg);
   }
 
-  .log-day-title {
-    font-size: var(--text-base);
-    font-weight: var(--font-semibold);
-    color: var(--color-text);
-    margin: 0 0 var(--spacing-sm);
-  }
-
   .log-day-title .day-total {
     color: var(--color-saffron);
   }
@@ -194,6 +197,8 @@ export const prerender = false;
     cursor: pointer;
     font-size: var(--text-lg);
     line-height: 1;
+    min-width: 32px;
+    min-height: 32px;
   }
 
   .log-del:hover {
@@ -277,9 +282,9 @@ export const prerender = false;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 128px;
-    height: 128px;
-    margin: var(--spacing-md) auto;
+    width: 160px;
+    height: 160px;
+    margin: var(--spacing-md) auto var(--spacing-sm);
     border-radius: var(--radius-full);
     border: none;
     background: var(--color-saffron);
@@ -307,7 +312,22 @@ export const prerender = false;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
     justify-content: center;
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .field-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
   }
 
   .mantra-select,
@@ -318,7 +338,34 @@ export const prerender = false;
     border-radius: var(--radius-md);
     background: var(--color-bg-card);
     color: var(--color-text);
-    max-width: 260px;
+    width: 100%;
+  }
+
+  .tap-hint {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-md);
+  }
+
+  .log-tools {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .log-filter {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+  }
+
+  .log-day-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-sm);
   }
 
   .manual {
@@ -393,7 +440,10 @@ export const prerender = false;
   }
 
   function render() {
-    const logs = getChantLogs().sort((a, b) => b.t.localeCompare(a.t));
+    const q = logFilter.value.trim().toLowerCase();
+    const logs = getChantLogs()
+      .sort((a, b) => b.t.localeCompare(a.t))
+      .filter((e) => !q || mantraLabel(e.m).toLowerCase().includes(q) || fmtDay(dayKey(new Date(e.t))).toLowerCase().includes(q));
     const groups = new Map<string, { t: string; n: number }[]>();
     for (const e of logs) {
       const k = dayKey(new Date(e.t));
@@ -463,6 +513,18 @@ export const prerender = false;
     drawSession();
     if (navigator.vibrate) navigator.vibrate(10);
   });
+
+  // Phím Cách = +1 khi không đang gõ trong ô nhập/select.
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space") return;
+    const t = e.target as HTMLElement;
+    if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    e.preventDefault();
+    tapBtn.click();
+  });
+
+  const logFilter = document.getElementById("log-filter") as HTMLInputElement;
+  logFilter.addEventListener("input", render);
 
   tapSave.addEventListener("click", () => {
     if (session < 1) return;
