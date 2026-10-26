@@ -95,9 +95,14 @@ export function getChantLogs(): ChantEntry[] {
   ).map((e) => ({ t: e.t, n: Number(e.n), m: typeof e.m === "string" ? e.m : "dai-bi" }));
 }
 
-/** Ghi một lượt tụng (ngày giờ tự lấy lúc bấm). Trả về entry mới. */
-export function addChantLog(n: number, mantra = "dai-bi"): ChantEntry {
-  const entry = { t: new Date().toISOString(), n: Math.floor(n), m: mantra };
+/** Ghi một lượt tụng. `day` dạng yyyy-mm-dd để ghi bù cho một ngày đã qua (giờ lấy lúc bấm). */
+export function addChantLog(n: number, mantra = "dai-bi", day?: string): ChantEntry {
+  let t = new Date();
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    const [y, m, d] = day.split("-").map(Number);
+    t = new Date(y, m - 1, d, t.getHours(), t.getMinutes(), t.getSeconds());
+  }
+  const entry = { t: t.toISOString(), n: Math.floor(n), m: mantra };
   const list = getChantLogs();
   list.push(entry);
   safeSet(CHANT_KEY, list);

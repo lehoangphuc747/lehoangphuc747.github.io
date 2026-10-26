@@ -21,6 +21,7 @@ export const prerender = false;
         <div class="mantra-row">
           <select id="mantra" class="mantra-select" aria-label="Bài đang tụng"></select>
           <input id="mantra-other" class="mantra-other" type="text" maxlength="40" placeholder="Tên bài khác…" hidden aria-label="Tên bài tụng khác" />
+          <input id="chant-date" class="mantra-other" type="date" aria-label="Ngày tụng (ghi bù được)" />
         </div>
         <div class="tap-actions">
           <button id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
@@ -303,6 +304,7 @@ export const prerender = false;
 
   .mantra-row {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-sm);
     justify-content: center;
     margin-bottom: var(--spacing-md);
@@ -350,6 +352,15 @@ export const prerender = false;
   const statDays = document.getElementById("stat-days")!;
   const mantraSel = document.getElementById("mantra") as HTMLSelectElement;
   const mantraOther = document.getElementById("mantra-other") as HTMLInputElement;
+  const dateInput = document.getElementById("chant-date") as HTMLInputElement;
+  dateInput.max = dayKey(new Date());
+  dateInput.value = dayKey(new Date());
+
+  /** Ngày chọn trong ô date; null = hôm nay. */
+  function chosenDay(): string | undefined {
+    const v = dateInput.value;
+    return v && v !== dayKey(new Date()) ? v : undefined;
+  }
 
   // Chọn bài đang tụng: danh mục lấy từ storage.ts (một nguồn duy nhất)
   mantraSel.innerHTML = MANTRAS.map((m) => `<option value="${m.key}">${m.label}</option>`).join("");
@@ -432,7 +443,7 @@ export const prerender = false;
       input.focus();
       return;
     }
-    addChantLog(n, chosenMantra());
+    addChantLog(n, chosenMantra(), chosenDay());
     input.value = "";
     input.focus();
     render();
@@ -455,7 +466,7 @@ export const prerender = false;
 
   tapSave.addEventListener("click", () => {
     if (session < 1) return;
-    addChantLog(session, chosenMantra());
+    addChantLog(session, chosenMantra(), chosenDay());
     session = 0;
     setChantDraft(0);
     drawSession();
