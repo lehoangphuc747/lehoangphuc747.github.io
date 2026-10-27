@@ -1368,6 +1368,17 @@
     "url": "/sach/au-chau-hoang-phap-ky"
   },
   {
+    "slug": "cam-nang-tu-dao",
+    "title": "Cẩm Nang Tu Đạo",
+    "description": "Lời dạy của HT Quảng Khâm (1892–1986): tu hành, khổ hạnh, Tịnh Độ, xuất gia, nhân quả sám hối — gọn, thẳng, thực tế như cẩm nang bỏ túi cho người tu. Nguồn: dharmasite.net.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "Hòa Thượng Quảng Khâm",
+    "type": "book",
+    "url": "/sach/cam-nang-tu-dao"
+  },
+  {
     "slug": "chu-dai-bi",
     "title": "Chú Đại Bi Tụng Mỗi Ngày",
     "description": "Cẩm nang tự tụng Chú Đại Bi hằng ngày – Thiên Thủ Thiên Nhãn Vô Ngại Đại Bi Tâm Đà La Ni. Gồm cẩm nang thực hành, nghi thức Đại Bi Thập Chú và toàn văn Đại Bi Chú Giảng Giải của HT Tuyên Hóa (dẫn nhập + giảng từng câu trong 84 câu).",
@@ -1377,6 +1388,17 @@
     "author": "Đức Quán Thế Âm Bồ Tát",
     "type": "book",
     "url": "/sach/chu-dai-bi"
+  },
+  {
+    "slug": "chung-dao-ca",
+    "title": "Chứng Đạo Ca Lược Giảng",
+    "description": "Lược giảng Chứng Đạo Ca của Vĩnh Gia Huyền Giác: kệ chứng đạo và lời giảng về đốn giác, Như Lai thiền, buông tứ đại, sống với tự tánh. Nguồn: dharmasite.net.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "Hòa Thượng Tuyên Hóa",
+    "type": "book",
+    "url": "/sach/chung-dao-ca"
   },
   {
     "slug": "dai-the-chi",
@@ -1489,6 +1511,17 @@
     "url": "/sach/kinh-phap-cu"
   },
   {
+    "slug": "luan-tram-phap",
+    "title": "Luận Đại Thừa Trăm Pháp Minh Môn",
+    "description": "Lược giảng Bách Pháp Minh Môn Luận: tâm pháp (8 thức), tâm sở (51), sắc pháp (11), bất tương ưng (24) và vô vi (6) — bản đồ toàn diện trăm pháp của duy thức học. Nguồn: dharmasite.net.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "Hòa Thượng Tuyên Hóa lược giảng",
+    "type": "book",
+    "url": "/sach/luan-tram-phap"
+  },
+  {
     "slug": "pham-pho-mon",
     "title": "Phẩm Phổ Môn Lược Giảng",
     "description": "Lược giảng phẩm Phổ Môn (Kinh Pháp Hoa): mười nhân duyên, bảy nạn, ba độc, hai cầu, các hiện thân, kệ trùng tụng và ngũ quán của Bồ Tát Quán Thế Âm. Nguồn: dharmasite.net.",
@@ -1498,6 +1531,17 @@
     "author": "Hòa Thượng Tuyên Hóa",
     "type": "book",
     "url": "/sach/pham-pho-mon"
+  },
+  {
+    "slug": "phap-bao-dan",
+    "title": "Kinh Pháp Bảo Đàn Lược Giảng",
+    "description": "Lược giảng Kinh Pháp Bảo Đàn của Lục Tổ Huệ Năng: lược tự, hành do, Bát Nhã, nghi vấn, định huệ, tọa thiền, sám hối, cơ duyên, đốn tiệm, tuyên chiếu, phó chúc. Nguồn: dharmasite.net.",
+    "cover": null,
+    "date": null,
+    "tags": [],
+    "author": "Hòa Thượng Tuyên Hóa",
+    "type": "book",
+    "url": "/sach/phap-bao-dan"
   },
   {
     "slug": "phap-ngu",
