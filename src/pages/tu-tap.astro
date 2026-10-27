@@ -29,15 +29,7 @@ export const prerender = false;
         <span id="tap-count" class="tap-count">0</span>
         <span class="tap-label">biến buổi này</span>
         <button id="tap-btn" class="tap-btn" aria-label="Đếm thêm một biến">+1</button>
-        <p class="tap-hint">Bấm nút hoặc phím Cách sau mỗi biến</p>
-        <div class="tap-actions">
-          <button id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
-          <button id="tap-reset" class="btn btn-ghost">Bỏ</button>
-        </div>
-      </div>
-
-      <details class="manual">
-        <summary>Nhập tay số biến (khi quên bấm)</summary>
+        <p class="tap-hint">Bấm +1, phím Cách, hoặc gõ số biến rồi Ghi nhận</p>
         <form id="chant-form" class="chant-form">
           <input
             id="chant-input"
@@ -46,11 +38,12 @@ export const prerender = false;
             step="1"
             inputmode="numeric"
             placeholder="Số biến…"
-            aria-label="Số biến đã tụng"
+            aria-label="Số biến buổi này"
           />
-          <button type="submit" class="btn btn-primary">Ghi nhận</button>
+          <button type="submit" id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
+          <button type="button" id="tap-reset" class="btn btn-ghost">Bỏ</button>
         </form>
-      </details>
+      </div>
 
       <div class="stats">
         <div class="stat">
@@ -111,6 +104,10 @@ export const prerender = false;
 
   .narrow {
     max-width: 560px;
+  }
+
+  .tap-card .chant-form {
+    margin-top: var(--spacing-md);
   }
 
   .chant-form {
@@ -301,12 +298,6 @@ export const prerender = false;
     transform: scale(0.94);
   }
 
-  .tap-actions {
-    display: flex;
-    gap: var(--spacing-sm);
-    justify-content: center;
-  }
-
   .mantra-row {
     display: flex;
     flex-wrap: wrap;
@@ -366,20 +357,6 @@ export const prerender = false;
     font-weight: var(--font-semibold);
     color: var(--color-text-muted);
     margin: 0 0 var(--spacing-sm);
-  }
-
-  .manual {
-    margin-bottom: var(--spacing-xl);
-    color: var(--color-text-muted);
-  }
-
-  .manual summary {
-    cursor: pointer;
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .manual .chant-form {
-    margin-top: var(--spacing-sm);
   }
 </style>
 
@@ -488,15 +465,24 @@ export const prerender = false;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const n = Math.floor(Number(input.value));
-    if (!Number.isFinite(n) || n < 1) {
+    if (session < 1) {
       input.focus();
       return;
     }
-    addChantLog(n, chosenMantra(), chosenDay());
-    input.value = "";
-    input.focus();
+    addChantLog(session, chosenMantra(), chosenDay());
+    session = 0;
+    setChantDraft(0);
+    drawSession();
     render();
+    input.focus();
+  });
+
+  // Gõ số biến = sửa buổi này (đồng bộ với nút +1).
+  input.addEventListener("input", () => {
+    const n = Math.floor(Number(input.value));
+    session = Number.isFinite(n) && n > 0 ? n : 0;
+    setChantDraft(session);
+    drawSession();
   });
 
   // Bấm từng biến trong buổi tụng
@@ -505,6 +491,7 @@ export const prerender = false;
   function drawSession() {
     tapCount.textContent = String(session);
     tapSave.textContent = session > 0 ? `Ghi nhận ${session} biến` : "Ghi nhận buổi này";
+    if (document.activeElement !== input) input.value = session > 0 ? String(session) : "";
   }
 
   tapBtn.addEventListener("click", () => {
@@ -525,15 +512,6 @@ export const prerender = false;
 
   const logFilter = document.getElementById("log-filter") as HTMLInputElement;
   logFilter.addEventListener("input", render);
-
-  tapSave.addEventListener("click", () => {
-    if (session < 1) return;
-    addChantLog(session, chosenMantra(), chosenDay());
-    session = 0;
-    setChantDraft(0);
-    drawSession();
-    render();
-  });
 
   tapReset.addEventListener("click", () => {
     if (session < 1 || !confirm(`Bỏ ${session} biến đang bấm dở?`)) return;
