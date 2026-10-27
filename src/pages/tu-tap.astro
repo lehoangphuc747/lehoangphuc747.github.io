@@ -152,56 +152,6 @@ export const prerender = false;
     color: var(--color-text-muted);
   }
 
-  .log-day {
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .log-day-title .day-total {
-    color: var(--color-saffron);
-  }
-
-  .log-row {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-md);
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .log-n {
-    font-weight: var(--font-semibold);
-  }
-
-  .log-mantra {
-    font-weight: var(--font-regular, 400);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .log-time {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .log-del {
-    margin-left: auto;
-    border: none;
-    background: none;
-    color: var(--color-text-muted);
-    cursor: pointer;
-    font-size: var(--text-lg);
-    line-height: 1;
-    min-width: 32px;
-    min-height: 32px;
-  }
-
-  .log-del:hover {
-    color: #dc2626;
-  }
-
   .empty-state {
     text-align: center;
     color: var(--color-text-muted);
@@ -360,6 +310,81 @@ export const prerender = false;
   }
 </style>
 
+<!-- Hàng lịch sử do JS render bằng innerHTML nên nằm ngoài CSS scoped: để global mới chạm tới. -->
+<style is:global>
+  .log-day {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .log-day-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .log-day-title .day-total {
+    color: var(--color-saffron);
+  }
+
+  .log-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .log-n {
+    font-weight: var(--font-semibold);
+    color: var(--color-saffron);
+    background: color-mix(in srgb, var(--color-saffron) 12%, transparent);
+    border-radius: var(--radius-full);
+    padding: 2px 10px;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .log-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .log-mantra {
+    color: var(--color-text);
+    overflow-wrap: break-word;
+  }
+
+  .log-time {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .log-del {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    line-height: 1;
+    min-width: 32px;
+    min-height: 32px;
+    flex-shrink: 0;
+  }
+
+  .log-del:hover {
+    color: #dc2626;
+  }
+</style>
+
 <script>
   import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs, MANTRAS, mantraLabel } from "../lib/storage";
 
@@ -448,8 +473,11 @@ export const prerender = false;
         <h2 class="log-day-title">${k === today ? "Hôm nay" : fmtDay(k)} — <span class="day-total">${items.reduce((s, e) => s + e.n, 0)} biến</span></h2>
         ${items.map((e) => `
           <div class="log-row">
-            <span class="log-n">+${e.n} biến <span class="log-mantra">${esc(mantraLabel(e.m))}</span></span>
-            <span class="log-time">${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+            <span class="log-n">+${e.n}</span>
+            <span class="log-body">
+              <span class="log-mantra">${esc(mantraLabel(e.m))}</span>
+              <span class="log-time">${e.n} biến · ${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+            </span>
             <button class="log-del" data-t="${e.t}" title="Xoá lượt này">×</button>
           </div>`).join("")}
       </div>`).join("");
