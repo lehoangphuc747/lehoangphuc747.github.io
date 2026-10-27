@@ -2,6 +2,7 @@
 title: "Cõi Trời Trong Phật Giáo: 26 Tầng, 36 Tầng Và Những Hiểu Nhầm Phổ Biến"
 date: 2026-10-24
 author: "Phúc Phật Pháp"
+cover: "../../assets/bai-viet/coi-troi-tu-di-thangka.jpg"
 description: "Giải rõ bốn câu hỏi hay bị trộn: 33 tầng trời là gì, ba tầng cao hơn thuộc hệ nào, trong tầng có tầng nhỏ không, và sợi dây thiên nhân có thật trong kinh không. Kèm bảng tuổi thọ, cách tính một ngày cõi trời, ngũ tướng suy và bảng so sánh bốn hệ Phật – Đạo – Tiên hiệp – Thánh."
 tags: ["Cõi Trời", "Thiên Nhân", "Tam Giới", "Đạo Giáo", "Tịnh Độ", "Kiến Thức"]
 ---
