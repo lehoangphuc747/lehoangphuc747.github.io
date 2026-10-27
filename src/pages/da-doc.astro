@@ -196,6 +196,14 @@ export const prerender = false;
     return `${Math.floor(m / 60)}g${String(m % 60).padStart(2, "0")}p`;
   }
 
+  /** Hiện khoảng đã đọc cho dễ hiểu: đọc hết / đọc tới N% / đọc từ N% / đọc A–B%. */
+  function fmtRange(a: number, b: number): string {
+    if (a <= 0 && b >= 100) return "đọc hết";
+    if (a <= 0) return `đọc tới ${b}%`;
+    if (b >= 100) return `đọc từ ${a}%`;
+    return `đọc ${a}–${b}%`;
+  }
+
   function fmtDate(iso: string): string {
     return new Date(iso).toLocaleString("vi-VN", {
       day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
@@ -226,7 +234,7 @@ export const prerender = false;
           <span>${x.count} lần</span>
           <span>${fmtDuration(x.seconds)}</span>
           <span>lần cuối ${fmtDate(x.last)}</span>
-          <span>đọc ${x.a}–${x.b}%</span>
+          <span>${fmtRange(x.a, x.b)}</span>
         </div>
         <div class="bar"><span style="left:${x.a}%;width:${Math.max(1, x.b - x.a)}%"></span></div>
       </div>`).join("");
