@@ -1,0 +1,444 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout title="Sổ Thiện Ác">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Sổ Thiện Ác</h1>
+      <p class="page-intro">Theo Liễu Phàm Tứ Huấn: ngày ngày ghi việc thiện đã làm, việc ác đã phạm — để sửa mình</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="tap-card">
+        <form id="deed-form" class="deed-form">
+          <label class="field">
+            <span class="field-label">Ngày</span>
+            <input id="deed-date" type="date" aria-label="Ngày ghi (ghi bù được)" />
+          </label>
+          <label class="field">
+            <span class="field-label">Loại</span>
+            <select id="deed-kind" aria-label="Loại việc">
+              <option value="thien">Việc thiện (+)</option>
+              <option value="ac">Việc ác (−)</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span class="field-label">Việc gì</span>
+            <input id="deed-desc" type="text" maxlength="200" placeholder="VD: nhường ghế xe buýt; nổi nóng với mẹ…" aria-label="Mô tả việc" />
+          </label>
+          <button type="submit" class="btn btn-primary">Ghi nhận</button>
+        </form>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num stat-good" id="stat-good">0</span>
+          <span class="stat-label">việc thiện</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num stat-bad" id="stat-bad">0</span>
+          <span class="stat-label">việc ác</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-net">0</span>
+          <span class="stat-label">ròng (thiện − ác)</span>
+        </div>
+      </div>
+
+      <div class="log-tools">
+        <input id="log-filter" class="log-filter" type="search" placeholder="Lọc: gõ chữ trong việc đã ghi…" aria-label="Lọc sổ thiện ác" />
+      </div>
+      <div id="log-list" class="log-list"></div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>Chưa ghi việc nào. Ghi việc đầu tiên ở trên.</p>
+      </div>
+
+      <div class="backup-row">
+        <button id="btn-export" class="btn btn-ghost btn-sm">Tải backup JSON</button>
+        <label class="btn btn-ghost btn-sm file-label">Nhập backup
+          <input id="file-import" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+    background-color: var(--color-bg-alt);
+  }
+
+  .page-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .page-intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .section {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .narrow {
+    max-width: 560px;
+  }
+
+  .tap-card {
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .deed-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    text-align: left;
+  }
+
+  .deed-form .btn {
+    flex: 1 1 100%;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .field-wide {
+    flex: 1 1 100%;
+  }
+
+  .field-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+  }
+
+  .field input,
+  .field select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    width: 100%;
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-xl) 0;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .stat-num {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-saffron);
+  }
+
+  .stat-good {
+    color: #15803d;
+  }
+
+  .stat-bad {
+    color: #dc2626;
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .log-tools {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .log-filter {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+  }
+
+  .log-day {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .log-day-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .log-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-left-width: 4px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .log-row.good {
+    border-left-color: #15803d;
+  }
+
+  .log-row.bad {
+    border-left-color: #dc2626;
+  }
+
+  .log-mark {
+    font-weight: var(--font-semibold);
+    flex-shrink: 0;
+  }
+
+  .log-row.good .log-mark {
+    color: #15803d;
+  }
+
+  .log-row.bad .log-mark {
+    color: #dc2626;
+  }
+
+  .log-desc {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .log-time {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+  }
+
+  .log-del {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    line-height: 1;
+    min-width: 32px;
+    min-height: 32px;
+    flex-shrink: 0;
+  }
+
+  .log-del:hover {
+    color: #dc2626;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--color-saffron);
+    color: var(--color-bg);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .btn-sm {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--text-sm);
+  }
+
+  .backup-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .file-label {
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs } from "../lib/storage";
+
+  const form = document.getElementById("deed-form") as HTMLFormElement;
+  const dateInput = document.getElementById("deed-date") as HTMLInputElement;
+  const kindSel = document.getElementById("deed-kind") as HTMLSelectElement;
+  const descInput = document.getElementById("deed-desc") as HTMLInputElement;
+  const listEl = document.getElementById("log-list")!;
+  const emptyEl = document.getElementById("empty-state")!;
+  const statGood = document.getElementById("stat-good")!;
+  const statBad = document.getElementById("stat-bad")!;
+  const statNet = document.getElementById("stat-net")!;
+  const logFilter = document.getElementById("log-filter") as HTMLInputElement;
+  dateInput.max = dayKey(new Date());
+  dateInput.value = dayKey(new Date());
+
+  /** Ngày chọn trong ô date; null = hôm nay. */
+  function chosenDay(): string | undefined {
+    const v = dateInput.value;
+    return v && v !== dayKey(new Date()) ? v : undefined;
+  }
+
+  // Ngày local dạng yyyy-mm-dd (tránh lệch múi giờ của toISOString).
+  function dayKey(d: Date): string {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  /** Escape chữ người dùng tự nhập trước khi chèn vào innerHTML. */
+  function esc(s: string): string {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+  }
+
+  function fmtDay(key: string): string {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("vi-VN", {
+      weekday: "long", day: "numeric", month: "numeric", year: "numeric",
+    });
+  }
+
+  function render() {
+    const q = logFilter.value.trim().toLowerCase();
+    const logs = getDeedLogs()
+      .sort((a, b) => b.t.localeCompare(a.t))
+      .filter((e) => !q || e.d.toLowerCase().includes(q) || fmtDay(dayKey(new Date(e.t))).toLowerCase().includes(q));
+    const good = getDeedLogs().filter((e) => e.k !== "ac").length;
+    const bad = getDeedLogs().length - good;
+    statGood.textContent = String(good);
+    statBad.textContent = String(bad);
+    const net = good - bad;
+    statNet.textContent = (net > 0 ? "+" : "") + net;
+
+    if (!logs.length) {
+      listEl.innerHTML = "";
+      emptyEl.style.display = "";
+      return;
+    }
+    emptyEl.style.display = "none";
+
+    const groups = new Map<string, { t: string; k: string; d: string }[]>();
+    for (const e of logs) {
+      const k = dayKey(new Date(e.t));
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k)!.push(e);
+    }
+    const today = dayKey(new Date());
+
+    listEl.innerHTML = [...groups.entries()].map(([k, items]) => `
+      <div class="log-day">
+        <h2 class="log-day-title">${k === today ? "Hôm nay" : fmtDay(k)}</h2>
+        ${items.map((e) => `
+          <div class="log-row ${e.k === "ac" ? "bad" : "good"}">
+            <span class="log-mark">${e.k === "ac" ? "−" : "+"}</span>
+            <span class="log-desc">${esc(e.d)}</span>
+            <span class="log-time">${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+            <button class="log-del" data-t="${e.t}" title="Xoá dòng này">×</button>
+          </div>`).join("")}
+      </div>`).join("");
+
+    listEl.querySelectorAll<HTMLButtonElement>(".log-del").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Xoá dòng này?")) return;
+        removeDeedLog(btn.dataset.t!);
+        render();
+      });
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!descInput.value.trim()) {
+      descInput.focus();
+      return;
+    }
+    addDeedLog(kindSel.value, descInput.value, chosenDay());
+    descInput.value = "";
+    descInput.focus();
+    render();
+  });
+
+  logFilter.addEventListener("input", render);
+
+  render();
+
+  // Backup JSON thủ công
+  const btnExport = document.getElementById("btn-export") as HTMLButtonElement;
+  const fileImport = document.getElementById("file-import") as HTMLInputElement;
+
+  btnExport.addEventListener("click", () => {
+    const blob = new Blob([exportDeedLogs()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `so-thien-ac-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  fileImport.addEventListener("change", async () => {
+    const f = fileImport.files?.[0];
+    if (!f) return;
+    const added = importDeedLogs(await f.text());
+    fileImport.value = "";
+    alert(added > 0 ? `Đã nhập ${added} dòng.` : "File không có dòng mới nào.");
+    render();
+  });
+</script>

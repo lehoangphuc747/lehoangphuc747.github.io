@@ -255,3 +255,75 @@ export function getReadStats(): ReadStat[] {
 export function clearReadLogs() {
   safeSet(READ_KEY, []);
 }
+
+// --- Sổ thiện ác kiểu công quá cách (Liễu Phàm Tứ Huấn): mỗi việc ghi một dòng ---
+
+const DEED_KEY = "phucphatphap:deed-log";
+
+export const DEED_KINDS = [
+  { key: "thien", label: "Việc thiện" },
+  { key: "ac", label: "Việc ác" },
+];
+
+export interface DeedEntry { t: string; k: string; d: string; }
+
+/** Nhãn hiển thị của một loại việc. */
+export function deedLabel(key: string): string {
+  return DEED_KINDS.find((k) => k.key === key)?.label ?? key;
+}
+
+/** Tất cả việc đã ghi (cũ → mới). */
+export function getDeedLogs(): DeedEntry[] {
+  const list = safeGet(DEED_KEY);
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((e) => e && typeof e.t === "string" && typeof e.d === "string" && e.d.trim())
+    .map((e) => ({ t: e.t, k: e.k === "ac" ? "ac" : "thien", d: e.d.slice(0, 200) }));
+}
+
+/** Ghi một việc. `day` dạng yyyy-mm-dd để ghi bù (giờ lấy lúc bấm). */
+export function addDeedLog(kind: string, desc: string, day?: string): DeedEntry | null {
+  const d = desc.trim().slice(0, 200);
+  if (!d) return null;
+  let t = new Date();
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    const [y, m, dd] = day.split("-").map(Number);
+    t = new Date(y, m - 1, dd, t.getHours(), t.getMinutes(), t.getSeconds());
+  }
+  const entry = { t: t.toISOString(), k: kind === "ac" ? "ac" : "thien", d };
+  const list = getDeedLogs();
+  list.push(entry);
+  safeSet(DEED_KEY, list);
+  return entry;
+}
+
+/** Xoá một dòng đã ghi (khi nhập nhầm). */
+export function removeDeedLog(t: string) {
+  safeSet(DEED_KEY, getDeedLogs().filter((e) => e.t !== t));
+}
+
+/** Xuất toàn bộ sổ thiện ác ra file JSON (backup thủ công). */
+export function exportDeedLogs(): string {
+  return JSON.stringify({ app: "phucphatphap-deeds", v: 1, logs: getDeedLogs() }, null, 2);
+}
+
+/** Nhập sổ từ file JSON đã xuất (gộp, bỏ record hỏng/trùng giờ). Trả về số record nhập được. */
+export function importDeedLogs(json: string): number {
+  let data: any;
+  try { data = JSON.parse(json); } catch { return 0; }
+  const incoming = Array.isArray(data) ? data : data.logs;
+  if (!Array.isArray(incoming)) return 0;
+  const seen = new Set(getDeedLogs().map((e) => e.t));
+  let added = 0;
+  const list = getDeedLogs();
+  for (const e of incoming) {
+    if (!e || typeof e.t !== "string" || seen.has(e.t)) continue;
+    const d = typeof e.d === "string" ? e.d.trim().slice(0, 200) : "";
+    if (!d) continue;
+    list.push({ t: e.t, k: e.k === "ac" ? "ac" : "thien", d });
+    seen.add(e.t);
+    added += 1;
+  }
+  if (added) safeSet(DEED_KEY, list);
+  return added;
+}
