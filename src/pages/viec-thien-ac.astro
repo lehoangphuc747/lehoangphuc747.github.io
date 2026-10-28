@@ -4,11 +4,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 export const prerender = false;
 ---
 
-<BaseLayout title="Sổ Thiện Ác">
+<BaseLayout title="Nhật Ký">
   <section class="page-hero">
     <div class="container">
-      <h1 class="page-title">Sổ Thiện Ác</h1>
-      <p class="page-intro">Theo Liễu Phàm Tứ Huấn: ngày ngày ghi việc thiện đã làm, việc ác đã phạm — để sửa mình</p>
+      <h1 class="page-title">Nhật Ký</h1>
+      <p class="page-intro">Ngày ngày ghi việc thiện đã làm, việc ác đã phạm và điều biết ơn — để sửa mình</p>
     </div>
   </section>
 
@@ -25,6 +25,7 @@ export const prerender = false;
             <select id="deed-kind" aria-label="Loại việc">
               <option value="thien">Việc thiện (+)</option>
               <option value="ac">Việc ác (−)</option>
+              <option value="biet-on">Biết ơn (♥)</option>
             </select>
           </label>
           <label class="field field-wide">
@@ -33,6 +34,27 @@ export const prerender = false;
           </label>
           <button type="submit" class="btn btn-primary">Ghi nhận</button>
         </form>
+      </div>
+
+      <div class="tap-card reflect-card">
+        <h2 class="reflect-title">Phản tư &amp; Biết ơn <span class="reflect-sub">(5 phút neo giữ)</span></h2>
+        <p class="reflect-hint">Gắn với ngày đang chọn ở trên — đổi ngày là xem/sửa bản của ngày đó</p>
+        <label class="field field-wide">
+          <span class="field-label">3 điều tích cực / biết ơn hôm nay</span>
+          <input id="ref-g1" type="text" maxlength="200" placeholder="1. …" aria-label="Điều biết ơn 1" />
+          <input id="ref-g2" type="text" maxlength="200" placeholder="2. …" aria-label="Điều biết ơn 2" />
+          <input id="ref-g3" type="text" maxlength="200" placeholder="3. …" aria-label="Điều biết ơn 3" />
+        </label>
+        <label class="field field-wide">
+          <span class="field-label">Hôm nay mình thấy mình còn yếu/dốt cái gì?</span>
+          <textarea id="ref-limit" rows="2" maxlength="500" placeholder="VD: nóng vội khi…"></textarea>
+        </label>
+        <label class="field field-wide">
+          <span class="field-label">Hôm nay mình học được điểm tốt gì từ ai (hoặc từ chính trải nghiệm)?</span>
+          <textarea id="ref-lesson" rows="2" maxlength="500" placeholder="VD: học ở mẹ tính…"></textarea>
+        </label>
+        <button id="ref-save" type="button" class="btn btn-primary">Lưu phản tư ngày này</button>
+        <p id="ref-status" class="ref-status" aria-live="polite"></p>
       </div>
 
       <div class="stats">
@@ -45,13 +67,17 @@ export const prerender = false;
           <span class="stat-label">việc ác</span>
         </div>
         <div class="stat">
+          <span class="stat-num stat-thanks" id="stat-thanks">0</span>
+          <span class="stat-label">biết ơn</span>
+        </div>
+        <div class="stat">
           <span class="stat-num" id="stat-net">0</span>
           <span class="stat-label">ròng (thiện − ác)</span>
         </div>
       </div>
 
       <div class="log-tools">
-        <input id="log-filter" class="log-filter" type="search" placeholder="Lọc: gõ chữ trong việc đã ghi…" aria-label="Lọc sổ thiện ác" />
+        <input id="log-filter" class="log-filter" type="search" placeholder="Lọc: gõ chữ trong việc đã ghi…" aria-label="Lọc nhật ký" />
       </div>
       <div id="log-list" class="log-list"></div>
       <div id="empty-state" class="empty-state" style="display: none;">
@@ -135,7 +161,8 @@ export const prerender = false;
   }
 
   .field input,
-  .field select {
+  .field select,
+  .field textarea {
     padding: var(--spacing-sm) var(--spacing-md);
     font-size: var(--text-base);
     border: 1px solid var(--color-border);
@@ -143,6 +170,51 @@ export const prerender = false;
     background: var(--color-bg-card);
     color: var(--color-text);
     width: 100%;
+  }
+
+  .field textarea {
+    resize: vertical;
+    font-family: inherit;
+  }
+
+  .reflect-card input + input {
+    margin-top: var(--spacing-xs);
+  }
+
+  .reflect-card {
+    text-align: left;
+  }
+
+  .reflect-title {
+    text-align: center;
+    font-size: var(--text-xl);
+    margin: 0 0 var(--spacing-xs);
+  }
+
+  .reflect-sub {
+    font-weight: var(--font-normal);
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  .reflect-hint {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--spacing-md);
+  }
+
+  #ref-save {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+  }
+
+  .ref-status {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: var(--spacing-sm) 0 0;
+    min-height: 1.5em;
   }
 
   .stats {
@@ -173,6 +245,10 @@ export const prerender = false;
 
   .stat-bad {
     color: #dc2626;
+  }
+
+  .stat-thanks {
+    color: #b45309;
   }
 
   .stat-label {
@@ -278,6 +354,10 @@ export const prerender = false;
     border-left-color: #dc2626;
   }
 
+  .log-row.thanks {
+    border-left-color: #b45309;
+  }
+
   .log-mark {
     font-weight: var(--font-semibold);
     border-radius: var(--radius-full);
@@ -294,6 +374,11 @@ export const prerender = false;
   .log-row.bad .log-mark {
     color: #dc2626;
     background: rgba(220, 38, 38, 0.12);
+  }
+
+  .log-row.thanks .log-mark {
+    color: #b45309;
+    background: rgba(180, 83, 9, 0.12);
   }
 
   .log-body {
@@ -332,7 +417,7 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs } from "../lib/storage";
+  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs, getReflect, saveReflect } from "../lib/storage";
 
   const form = document.getElementById("deed-form") as HTMLFormElement;
   const dateInput = document.getElementById("deed-date") as HTMLInputElement;
@@ -342,6 +427,7 @@ export const prerender = false;
   const emptyEl = document.getElementById("empty-state")!;
   const statGood = document.getElementById("stat-good")!;
   const statBad = document.getElementById("stat-bad")!;
+  const statThanks = document.getElementById("stat-thanks")!;
   const statNet = document.getElementById("stat-net")!;
   const logFilter = document.getElementById("log-filter") as HTMLInputElement;
   dateInput.max = dayKey(new Date());
@@ -375,10 +461,13 @@ export const prerender = false;
     const logs = getDeedLogs()
       .sort((a, b) => b.t.localeCompare(a.t))
       .filter((e) => !q || e.d.toLowerCase().includes(q) || fmtDay(dayKey(new Date(e.t))).toLowerCase().includes(q));
-    const good = getDeedLogs().filter((e) => e.k !== "ac").length;
-    const bad = getDeedLogs().length - good;
+    const all = getDeedLogs();
+    const good = all.filter((e) => e.k === "thien").length;
+    const bad = all.filter((e) => e.k === "ac").length;
+    const thanks = all.length - good - bad;
     statGood.textContent = String(good);
     statBad.textContent = String(bad);
+    statThanks.textContent = String(thanks);
     const net = good - bad;
     statNet.textContent = (net > 0 ? "+" : "") + net;
 
@@ -400,15 +489,19 @@ export const prerender = false;
     listEl.innerHTML = [...groups.entries()].map(([k, items]) => `
       <div class="log-day">
         <h2 class="log-day-title">${k === today ? "Hôm nay" : fmtDay(k)}</h2>
-        ${items.map((e) => `
-          <div class="log-row ${e.k === "ac" ? "bad" : "good"}">
-            <span class="log-mark">${e.k === "ac" ? "−" : "+"}</span>
+        ${items.map((e) => {
+          const cls = e.k === "ac" ? "bad" : e.k === "biet-on" ? "thanks" : "good";
+          const mark = e.k === "ac" ? "−" : e.k === "biet-on" ? "♥" : "+";
+          return `
+          <div class="log-row ${cls}">
+            <span class="log-mark">${mark}</span>
             <span class="log-body">
               <span class="log-desc">${esc(e.d)}</span>
               <span class="log-time">${new Date(e.t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
             </span>
             <button class="log-del" data-t="${e.t}" title="Xoá dòng này">×</button>
-          </div>`).join("")}
+          </div>`;
+        }).join("")}
       </div>`).join("");
 
     listEl.querySelectorAll<HTMLButtonElement>(".log-del").forEach((btn) => {
@@ -436,6 +529,40 @@ export const prerender = false;
 
   render();
 
+  // --- Phản tư & Biết ơn: một bản mỗi ngày, theo ô Ngày ở trên ---
+  const refG = [1, 2, 3].map((i) => document.getElementById(`ref-g${i}`) as HTMLInputElement);
+  const refLimit = document.getElementById("ref-limit") as HTMLTextAreaElement;
+  const refLesson = document.getElementById("ref-lesson") as HTMLTextAreaElement;
+  const refSave = document.getElementById("ref-save") as HTMLButtonElement;
+  const refStatus = document.getElementById("ref-status")!;
+
+  /** Ngày đang xem phản tư = ô Ngày ở trên (trống = hôm nay). */
+  function reflectDay(): string {
+    return dateInput.value || dayKey(new Date());
+  }
+
+  function loadReflect() {
+    const r = getReflect(reflectDay());
+    refG.forEach((el, i) => { el.value = r?.g[i] ?? ""; });
+    refLimit.value = r?.limit ?? "";
+    refLesson.value = r?.lesson ?? "";
+    refStatus.textContent = r ? "Đã có bản ghi ngày này — sửa rồi bấm Lưu để đè." : "";
+  }
+
+  dateInput.addEventListener("change", loadReflect);
+
+  refSave.addEventListener("click", () => {
+    const ok = saveReflect({
+      day: reflectDay(),
+      g: refG.map((el) => el.value),
+      limit: refLimit.value,
+      lesson: refLesson.value,
+    });
+    refStatus.textContent = ok ? "Đã lưu phản tư ngày này." : "Chưa có gì để lưu — ghi ít nhất một dòng.";
+  });
+
+  loadReflect();
+
   // Backup JSON thủ công
   const btnExport = document.getElementById("btn-export") as HTMLButtonElement;
   const fileImport = document.getElementById("file-import") as HTMLInputElement;
@@ -444,7 +571,7 @@ export const prerender = false;
     const blob = new Blob([exportDeedLogs()], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `so-thien-ac-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `nhat-ky-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   });

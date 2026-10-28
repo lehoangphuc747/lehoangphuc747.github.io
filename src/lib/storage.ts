@@ -256,14 +256,20 @@ export function clearReadLogs() {
   safeSet(READ_KEY, []);
 }
 
-// --- Sổ thiện ác kiểu công quá cách (Liễu Phàm Tứ Huấn): mỗi việc ghi một dòng ---
+// --- Nhật ký (thiện / ác / biết ơn) kiểu công quá cách (Liễu Phàm Tứ Huấn) ---
 
 const DEED_KEY = "phucphatphap:deed-log";
 
 export const DEED_KINDS = [
   { key: "thien", label: "Việc thiện" },
   { key: "ac", label: "Việc ác" },
+  { key: "biet-on", label: "Biết ơn" },
 ];
+
+/** Chuẩn hoá loại việc: lạ → thiện (giữ tương thích record cũ). */
+function normKind(k: unknown): string {
+  return DEED_KINDS.some((x) => x.key === k) ? (k as string) : "thien";
+}
 
 export interface DeedEntry { t: string; k: string; d: string; }
 
@@ -278,7 +284,7 @@ export function getDeedLogs(): DeedEntry[] {
   if (!Array.isArray(list)) return [];
   return list
     .filter((e) => e && typeof e.t === "string" && typeof e.d === "string" && e.d.trim())
-    .map((e) => ({ t: e.t, k: e.k === "ac" ? "ac" : "thien", d: e.d.slice(0, 200) }));
+    .map((e) => ({ t: e.t, k: normKind(e.k), d: e.d.slice(0, 200) }));
 }
 
 /** Ghi một việc. `day` dạng yyyy-mm-dd để ghi bù (giờ lấy lúc bấm). */
@@ -290,7 +296,7 @@ export function addDeedLog(kind: string, desc: string, day?: string): DeedEntry 
     const [y, m, dd] = day.split("-").map(Number);
     t = new Date(y, m - 1, dd, t.getHours(), t.getMinutes(), t.getSeconds());
   }
-  const entry = { t: t.toISOString(), k: kind === "ac" ? "ac" : "thien", d };
+  const entry = { t: t.toISOString(), k: normKind(kind), d };
   const list = getDeedLogs();
   list.push(entry);
   safeSet(DEED_KEY, list);
@@ -302,9 +308,9 @@ export function removeDeedLog(t: string) {
   safeSet(DEED_KEY, getDeedLogs().filter((e) => e.t !== t));
 }
 
-/** Xuất toàn bộ sổ thiện ác ra file JSON (backup thủ công). */
+/** Xuất toàn bộ nhật ký ra file JSON (backup thủ công, kèm bản phản tư). */
 export function exportDeedLogs(): string {
-  return JSON.stringify({ app: "phucphatphap-deeds", v: 1, logs: getDeedLogs() }, null, 2);
+  return JSON.stringify({ app: "phucphatphap-deeds", v: 1, logs: getDeedLogs(), reflects: getAllReflects() }, null, 2);
 }
 
 /** Nhập sổ từ file JSON đã xuất (gộp, bỏ record hỏng/trùng giờ). Trả về số record nhập được. */
@@ -320,10 +326,70 @@ export function importDeedLogs(json: string): number {
     if (!e || typeof e.t !== "string" || seen.has(e.t)) continue;
     const d = typeof e.d === "string" ? e.d.trim().slice(0, 200) : "";
     if (!d) continue;
-    list.push({ t: e.t, k: e.k === "ac" ? "ac" : "thien", d });
+    list.push({ t: e.t, k: normKind(e.k), d });
     seen.add(e.t);
     added += 1;
   }
   if (added) safeSet(DEED_KEY, list);
+  // Bản phản tư đi kèm (không bắt buộc, file cũ không có vẫn nhập được)
+  const rin = Array.isArray(data) ? [] : data.reflects;
+  if (Array.isArray(rin)) {
+    const map = safeGet(REFLECT_KEY) || {};
+    for (const r of rin) {
+      if (!r || typeof r.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.day)) continue;
+      map[r.day] = {
+        g: Array.isArray(r.g) ? r.g.filter((s: unknown) => typeof s === "string").slice(0, 3) : [],
+        limit: typeof r.limit === "string" ? r.limit.slice(0, 500) : "",
+        lesson: typeof r.lesson === "string" ? r.lesson.slice(0, 500) : "",
+      };
+      added += 1;
+    }
+    safeSet(REFLECT_KEY, map);
+  }
   return added;
+}
+
+// --- Phản tư & Biết ơn cuối ngày (mỗi ngày một bản, 5 phút neo giữ) ---
+
+const REFLECT_KEY = "phucphatphap:reflect-log";
+
+export interface ReflectEntry {
+  day: string;   // yyyy-mm-dd
+  g: string[];   // 3 điều tích cực / biết ơn
+  limit: string; // hôm nay thấy mình còn yếu/dốt cái gì
+  lesson: string;// học được điểm tốt gì từ ai / từ trải nghiệm
+}
+
+/** Toàn bộ bản phản tư (cũ → mới). */
+export function getAllReflects(): ReflectEntry[] {
+  const map = safeGet(REFLECT_KEY);
+  if (!map || typeof map !== "object") return [];
+  return Object.entries(map)
+    .filter(([day, e]: [string, any]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && e && typeof e === "object")
+    .map(([day, e]: [string, any]) => ({
+      day,
+      g: Array.isArray(e.g) ? e.g.filter((s: unknown) => typeof s === "string").slice(0, 3) : [],
+      limit: typeof e.limit === "string" ? e.limit.slice(0, 500) : "",
+      lesson: typeof e.lesson === "string" ? e.lesson.slice(0, 500) : "",
+    }))
+    .sort((a, b) => a.day.localeCompare(b.day));
+}
+
+/** Bản phản tư của một ngày (null nếu chưa ghi). */
+export function getReflect(day: string): ReflectEntry | null {
+  const found = getAllReflects().find((r) => r.day === day);
+  return found ?? null;
+}
+
+/** Ghi/đè bản phản tư của một ngày. Trả về false nếu trống trơn (không có gì để lưu). */
+export function saveReflect(e: ReflectEntry): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.day)) return false;
+  const g = e.g.map((s) => s.trim().slice(0, 200)).filter(Boolean).slice(0, 3);
+  const limit = e.limit.trim().slice(0, 500);
+  const lesson = e.lesson.trim().slice(0, 500);
+  if (!g.length && !limit && !lesson) return false;
+  const map = safeGet(REFLECT_KEY) || {};
+  map[e.day] = { g, limit, lesson };
+  safeSet(REFLECT_KEY, map);
+  return true;
 }
