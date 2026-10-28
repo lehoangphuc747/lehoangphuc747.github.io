@@ -19,6 +19,7 @@
     "better-auth": "^1.6.11",
     "drizzle-orm": "^0.45.2",
     "gray-matter": "^4.0.3",
+    "jheat.js": "^5.2.0",
     "plyr": "^3.8.4"
   },
   "devDependencies": {
