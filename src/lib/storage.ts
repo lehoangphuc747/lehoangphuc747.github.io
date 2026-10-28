@@ -426,7 +426,7 @@ export function importDeedLogs(json: string): number {
     for (const r of rin) {
       if (!r || typeof r.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.day)) continue;
       map[r.day] = {
-        g: Array.isArray(r.g) ? r.g.filter((s: unknown) => typeof s === "string").slice(0, 3) : [],
+        g: Array.isArray(r.g) ? r.g.filter((s: unknown) => typeof s === "string") : [],
         limit: typeof r.limit === "string" ? r.limit.slice(0, 500) : "",
         lesson: typeof r.lesson === "string" ? r.lesson.slice(0, 500) : "",
       };
@@ -443,7 +443,7 @@ const REFLECT_KEY = "phucphatphap:reflect-log";
 
 export interface ReflectEntry {
   day: string;   // yyyy-mm-dd
-  g: string[];   // 3 điều tích cực / biết ơn
+  g: string[];   // điều tích cực / biết ơn (mỗi dòng một điều, không giới hạn)
   limit: string; // hôm nay thấy mình còn yếu/dốt cái gì
   lesson: string;// học được điểm tốt gì từ ai / từ trải nghiệm
 }
@@ -456,7 +456,7 @@ export function getAllReflects(): ReflectEntry[] {
     .filter(([day, e]: [string, any]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && e && typeof e === "object")
     .map(([day, e]: [string, any]) => ({
       day,
-      g: Array.isArray(e.g) ? e.g.filter((s: unknown) => typeof s === "string").slice(0, 3) : [],
+      g: Array.isArray(e.g) ? e.g.filter((s: unknown) => typeof s === "string") : [],
       limit: typeof e.limit === "string" ? e.limit.slice(0, 500) : "",
       lesson: typeof e.lesson === "string" ? e.lesson.slice(0, 500) : "",
     }))
@@ -472,7 +472,7 @@ export function getReflect(day: string): ReflectEntry | null {
 /** Ghi/đè bản phản tư của một ngày. Trả về false nếu trống trơn (không có gì để lưu). */
 export function saveReflect(e: ReflectEntry): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.day)) return false;
-  const g = e.g.map((s) => s.trim().slice(0, 200)).filter(Boolean).slice(0, 3);
+  const g = e.g.map((s) => s.trim().slice(0, 200)).filter(Boolean);
   const limit = e.limit.trim().slice(0, 500);
   const lesson = e.lesson.trim().slice(0, 500);
   if (!g.length && !limit && !lesson) return false;

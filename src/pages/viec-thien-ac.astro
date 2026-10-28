@@ -40,10 +40,8 @@ export const prerender = false;
         <h2 class="reflect-title">Phản tư &amp; Biết ơn <span class="reflect-sub">(5 phút neo giữ)</span></h2>
         <p class="reflect-hint">Gắn với ngày đang chọn ở trên — đổi ngày là xem/sửa bản của ngày đó</p>
         <label class="field field-wide">
-          <span class="field-label">3 điều tích cực / biết ơn hôm nay</span>
-          <input id="ref-g1" type="text" maxlength="200" placeholder="1. …" aria-label="Điều biết ơn 1" />
-          <input id="ref-g2" type="text" maxlength="200" placeholder="2. …" aria-label="Điều biết ơn 2" />
-          <input id="ref-g3" type="text" maxlength="200" placeholder="3. …" aria-label="Điều biết ơn 3" />
+          <span class="field-label">Điều tích cực / biết ơn hôm nay (mỗi dòng một điều, ghi bao nhiêu cũng được)</span>
+          <textarea id="ref-g" rows="3" maxlength="2000" placeholder="Được sống&#10;Có bố mẹ&#10;…"></textarea>
         </label>
         <label class="field field-wide">
           <span class="field-label">Hôm nay mình thấy mình còn yếu/dốt cái gì?</span>
@@ -177,10 +175,6 @@ export const prerender = false;
   .field textarea {
     resize: vertical;
     font-family: inherit;
-  }
-
-  .reflect-card input + input {
-    margin-top: var(--spacing-xs);
   }
 
   .reflect-card {
@@ -558,7 +552,7 @@ export const prerender = false;
   render();
 
   // --- Phản tư & Biết ơn: một bản mỗi ngày, theo ô Ngày ở trên ---
-  const refG = [1, 2, 3].map((i) => document.getElementById(`ref-g${i}`) as HTMLInputElement);
+  const refG = document.getElementById("ref-g") as HTMLTextAreaElement;
   const refLimit = document.getElementById("ref-limit") as HTMLTextAreaElement;
   const refLesson = document.getElementById("ref-lesson") as HTMLTextAreaElement;
   const refSave = document.getElementById("ref-save") as HTMLButtonElement;
@@ -571,7 +565,7 @@ export const prerender = false;
 
   function loadReflect() {
     const r = getReflect(reflectDay());
-    refG.forEach((el, i) => { el.value = r?.g[i] ?? ""; });
+    refG.value = r ? r.g.join("\n") : "";
     refLimit.value = r?.limit ?? "";
     refLesson.value = r?.lesson ?? "";
     refStatus.textContent = r ? "Đã có bản ghi ngày này — sửa rồi bấm Lưu để đè." : "";
@@ -582,7 +576,7 @@ export const prerender = false;
   refSave.addEventListener("click", () => {
     const ok = saveReflect({
       day: reflectDay(),
-      g: refG.map((el) => el.value),
+      g: refG.value.split("\n"),
       limit: refLimit.value,
       lesson: refLesson.value,
     });
