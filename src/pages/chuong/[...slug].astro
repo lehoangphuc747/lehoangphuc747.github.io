@@ -576,7 +576,9 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
 </style>
 
 <script>
-    import { getProgress, setProgress } from "../../lib/storage";
+    import { getProgress, setProgress, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     (function () {
         const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");

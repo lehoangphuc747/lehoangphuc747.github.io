@@ -111,7 +111,9 @@ const authors = [
 </BaseLayout>
 
 <script>
-    import { getAllProgress } from "../../lib/storage";
+    import { getAllProgress, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     const pills = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
     const wrappers = document.querySelectorAll<HTMLElement>(".article-wrapper");

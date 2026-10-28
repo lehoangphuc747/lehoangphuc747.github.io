@@ -309,7 +309,9 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getBookmarks, removeBookmark } from "../lib/storage";
+  import { getBookmarks, removeBookmark, storeReady } from "../lib/storage";
+
+  await storeReady();
 
   const gridEl = document.getElementById("card-grid")!;
   const emptyEl = document.getElementById("empty-state")!;

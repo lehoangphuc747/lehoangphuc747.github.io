@@ -417,7 +417,9 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs, getReflect, saveReflect } from "../lib/storage";
+  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs, getReflect, saveReflect, storeReady } from "../lib/storage";
+
+  await storeReady();
 
   const form = document.getElementById("deed-form") as HTMLFormElement;
   const dateInput = document.getElementById("deed-date") as HTMLInputElement;

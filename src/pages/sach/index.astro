@@ -161,7 +161,9 @@ for (const ch of allChapters) {
 </style>
 
 <script>
-    import { getAllProgress } from "../../lib/storage";
+    import { getAllProgress, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     const wrappers = document.querySelectorAll<HTMLElement>(".book-wrapper");
 

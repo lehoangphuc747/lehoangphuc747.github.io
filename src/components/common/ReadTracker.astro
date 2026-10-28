@@ -4,7 +4,9 @@
 ---
 
 <script>
-  import { addReadEntry } from "../../lib/storage";
+  import { addReadEntry, storeReady } from "../../lib/storage";
+
+  await storeReady();
 
   const m = location.pathname.match(/^\/(bai-viet|sach|chuong|media)\/(.+)$/);
   if (m) {

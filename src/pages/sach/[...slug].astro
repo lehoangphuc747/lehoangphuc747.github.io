@@ -412,7 +412,9 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
 </style>
 
 <script>
-    import { getProgress, setProgress } from "../../lib/storage";
+    import { getProgress, setProgress, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     (function () {
         const slug = document.querySelector("[data-article-slug]")?.getAttribute("data-article-slug");
@@ -500,7 +502,9 @@ const sortedChapters = bookChapters.sort((a, b) => a.data.order - b.data.order);
         </script>
 
 <script>
-    import { getAllProgress } from "../../lib/storage";
+    import { getAllProgress, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     // Load chapter progress badges
     (function () {

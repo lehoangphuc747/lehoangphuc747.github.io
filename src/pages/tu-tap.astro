@@ -386,7 +386,9 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs, MANTRAS, mantraLabel } from "../lib/storage";
+  import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs, MANTRAS, mantraLabel, storeReady } from "../lib/storage";
+
+  await storeReady();
 
   const form = document.getElementById("chant-form") as HTMLFormElement;
   const input = document.getElementById("chant-input") as HTMLInputElement;

@@ -185,7 +185,9 @@ const displayLabel = label || labels[type];
 </style>
 
 <script>
-    import { isBookmarked, toggleBookmark } from "../../lib/storage";
+    import { isBookmarked, toggleBookmark, storeReady } from "../../lib/storage";
+
+    await storeReady();
 
     document.querySelectorAll<HTMLButtonElement>(".bookmark-btn").forEach((btn) => {
         const slug = btn.dataset.slug;

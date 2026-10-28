@@ -1,25 +1,112 @@
-// Client-side storage helpers (localStorage).
-// Dùng cho bookmark (favorite/read-later/bookmark) và reading progress.
-// Chỉ chạy được trong browser — import từ <script> client của Astro.
+// Client storage — SQLite trên server (một nhà, mở cửa nào cũng thấy).
+// API giữ nguyên chữ ký sync: đọc từ cache, ghi cache + đẩy server (keepalive để không mất khi tắt tab).
+// Trang nào dùng cũng `await storeReady()` một lần ở đầu <script>.
+// Lần đầu chạy sẽ gộp dữ liệu cũ còn kẹt trong localStorage lên server (dedupe, gọi lại vô hại).
+
+let cache: Record<string, any> = {};
+let hydrating: Promise<void> | null = null;
 
 const BM_PREFIX = "phucphatphap:bookmark:";
 const PROGRESS_KEY = "phucphatphap:progress";
 
-function safeGet(key: string): any {
+/** Đợi cache nạp xong từ server (kèm gộp dữ liệu localStorage cũ). */
+export function storeReady(): Promise<void> {
+  if (!hydrating) hydrating = hydrate();
+  return hydrating;
+}
+
+function push(op: object): void {
+  storeReady().then(() =>
+    fetch("/api/store", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(op),
+      keepalive: true,
+    })
+      .then((r) => {
+        if (!r.ok) console.warn("[store] ghi lỗi", r.status);
+      })
+      .catch((e) => console.warn("[store] không ghi được", e)),
+  );
+}
+
+async function hydrate(): Promise<void> {
+  let server: Record<string, any> = {};
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
+    const r = await fetch("/api/store");
+    if (!r.ok) throw new Error("GET " + r.status);
+    const raw = (await r.json()) as Record<string, string>;
+    for (const [k, v] of Object.entries(raw)) {
+      try {
+        server[k] = JSON.parse(v);
+      } catch {
+        /* record hỏng — bỏ */
+      }
+    }
+  } catch (e) {
+    console.warn("[store] không tải được, dùng trống", e);
   }
+  // Gộp dữ liệu cũ trong localStorage lên server một lần.
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith("phucphatphap:")) continue;
+      const raw = localStorage.getItem(k);
+      if (raw == null) continue;
+      let parsed: any;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        continue;
+      }
+      if (Array.isArray(parsed)) {
+        pushMerge(k, parsed);
+        const base = Array.isArray(server[k]) ? server[k] : [];
+        server[k] = [...base, ...parsed].filter(
+          (e, idx, arr) => arr.findIndex((x) => JSON.stringify(x) === JSON.stringify(e)) === idx,
+        );
+      } else {
+        if (server[k] === undefined) {
+          server[k] = parsed;
+          pushPutDirect(k, raw);
+        }
+      }
+    }
+  } catch {
+    /* localStorage khóa — bỏ qua */
+  }
+  cache = server;
+}
+
+function pushMerge(key: string, entries: any[]): void {
+  storeReady().then(() =>
+    fetch("/api/store", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ op: "merge", key, entries }),
+      keepalive: true,
+    }).catch((e) => console.warn("[store] không gộp được", e)),
+  );
+}
+
+function pushPutDirect(key: string, raw: string): void {
+  storeReady().then(() =>
+    fetch("/api/store", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key, value: raw }),
+      keepalive: true,
+    }).catch((e) => console.warn("[store] không đẩy được", e)),
+  );
+}
+
+function safeGet(key: string): any {
+  return key in cache ? cache[key] : null;
 }
 
 function safeSet(key: string, value: any) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // quota/serialization error — bỏ qua, không làm chết trang
-  }
+  cache[key] = value;
+  pushPutDirect(key, JSON.stringify(value));
 }
 
 /** Danh sách slug đã bookmark theo type (favorite | read-later | bookmark). */
@@ -218,7 +305,8 @@ export function addReadEntry(e: Omit<ReadEntry, "st"> & { st?: string }): ReadEn
   };
   const list = getReadLogs();
   list.push(entry);
-  safeSet(READ_KEY, list.slice(-READ_CAP));
+  cache[READ_KEY] = list.slice(-READ_CAP);
+  push({ op: "append", key: READ_KEY, entry, cap: READ_CAP });
   return entry;
 }
 

@@ -173,7 +173,9 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getReadStats, clearReadLogs, getReadLogs } from "../lib/storage";
+  import { getReadStats, clearReadLogs, getReadLogs, storeReady } from "../lib/storage";
+
+  await storeReady();
 
   const listEl = document.getElementById("read-list")!;
   const emptyEl = document.getElementById("empty-state")!;

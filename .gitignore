@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# local sqlite (dữ liệu thật của user, không commit)
+data/
+
 # generated types
 .astro/
 
