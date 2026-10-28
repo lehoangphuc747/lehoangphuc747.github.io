@@ -84,6 +84,8 @@ export const prerender = false;
         <p>Chưa ghi việc nào. Ghi việc đầu tiên ở trên.</p>
       </div>
 
+      <div id="reflect-list" class="log-list"></div>
+
       <div class="backup-row">
         <button id="btn-export" class="btn btn-ghost btn-sm">Tải backup JSON</button>
         <label class="btn btn-ghost btn-sm file-label">Nhập backup
@@ -417,7 +419,7 @@ export const prerender = false;
 </style>
 
 <script>
-  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs, getReflect, saveReflect, storeReady } from "../lib/storage";
+  import { getDeedLogs, addDeedLog, removeDeedLog, exportDeedLogs, importDeedLogs, getReflect, saveReflect, getAllReflects, storeReady } from "../lib/storage";
 
   await storeReady();
 
@@ -506,6 +508,30 @@ export const prerender = false;
         }).join("")}
       </div>`).join("");
 
+    const reflectEl = document.getElementById("reflect-list")!;
+    const reflects = getAllReflects().sort((a, b) => b.day.localeCompare(a.day));
+    reflectEl.innerHTML = reflects.length ? `<div class="log-day">
+      <h2 class="log-day-title">Phản tư &amp; Biết ơn các ngày (bấm vào ngày để sửa)</h2>
+      ${reflects.map((r) => `
+        <div class="log-row thanks">
+          <span class="log-mark">♥</span>
+          <span class="log-body">
+            <span class="log-desc"><b class="reflect-day-link" data-day="${r.day}" style="cursor:pointer;text-decoration:underline">${r.day === today ? "Hôm nay" : fmtDay(r.day)}</b></span>
+            ${r.g.map((g) => `<span class="log-desc">• ${esc(g)}</span>`).join("")}
+            ${r.limit ? `<span class="log-desc">Yếu/dốt: ${esc(r.limit)}</span>` : ""}
+            ${r.lesson ? `<span class="log-desc">Bài học: ${esc(r.lesson)}</span>` : ""}
+          </span>
+        </div>`).join("")}
+    </div>` : "";
+
+    reflectEl.querySelectorAll<HTMLElement>(".reflect-day-link").forEach((el) => {
+      el.addEventListener("click", () => {
+        dateInput.value = el.dataset.day!;
+        loadReflect();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     listEl.querySelectorAll<HTMLButtonElement>(".log-del").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!confirm("Xoá dòng này?")) return;
@@ -561,6 +587,7 @@ export const prerender = false;
       lesson: refLesson.value,
     });
     refStatus.textContent = ok ? "Đã lưu phản tư ngày này." : "Chưa có gì để lưu — ghi ít nhất một dòng.";
+    if (ok) render();
   });
 
   loadReflect();
