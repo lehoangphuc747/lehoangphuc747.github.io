@@ -45,11 +45,6 @@ export const prerender = false;
         </form>
       </div>
 
-      <div class="tap-card heat-card">
-        <h2 class="heat-title">Nhịp tụng theo ngày</h2>
-        <div id="chant-heatmap" data-heat-js='{}'></div>
-      </div>
-
       <div class="stats">
         <div class="stat">
           <span class="stat-num" id="stat-today">0</span>
@@ -128,15 +123,6 @@ export const prerender = false;
     border-radius: var(--radius-md);
     background: var(--color-bg-card);
     color: var(--color-text);
-  }
-
-  .heat-card {
-    overflow-x: auto;
-  }
-
-  .heat-title {
-    font-size: var(--text-xl);
-    margin: 0 0 var(--spacing-md);
   }
 
   .stats {
@@ -401,10 +387,6 @@ export const prerender = false;
 
 <script>
   import { getChantLogs, addChantLog, removeChantLog, getChantDraft, setChantDraft, exportChantLogs, importChantLogs, MANTRAS, mantraLabel, storeReady } from "../lib/storage";
-  import "jheat.js/dist/heat.esm.js";
-  import "jheat.js/dist/heat.js.css";
-  import "jheat.js/dist/themes/light/heat.js.light.theme.css";
-  import "jheat.js/dist/locale/vi.js";
 
   await storeReady();
 
@@ -461,42 +443,6 @@ export const prerender = false;
     });
   }
 
-  /** Vẽ lại heatmap từ sổ tụng (mỗi ngày một ô, đậm dần theo số biến; chỉ hiện 3 tháng gần nhất). */
-  let heatTries = 0;
-  async function drawHeat() {
-    const heat = (window as any).$heat;
-    if (!heat) return;
-    if (!heat.getIds().includes("chant-heatmap")) {
-      if (heatTries++ < 50) setTimeout(drawHeat, 100); // đợi Heat.js bind xong
-      return;
-    }
-    heatTries = 0;
-    const m = new Date().getMonth() + 1;
-    heat.updateBindingOptions("chant-heatmap", {
-      showOnlyDataForYearsAvailable: true,
-      views: { map: { showMinimalDayNames: true, monthsToShow: [m - 2, m - 1, m].map((x) => ((x - 1) % 12 + 12) % 12 + 1) } },
-      colorRanges: [
-        { minimum: 1, cssClassName: "day-color-1", tooltipText: "1+ biến", visible: true },
-        { minimum: 5, cssClassName: "day-color-2", tooltipText: "5+ biến", visible: true },
-        { minimum: 10, cssClassName: "day-color-3", tooltipText: "10+ biến", visible: true },
-        { minimum: 20, cssClassName: "day-color-4", tooltipText: "20+ biến", visible: true },
-      ],
-    });
-    const totals = new Map<string, number>();
-    for (const e of getChantLogs()) {
-      totals.set(dayKey(new Date(e.t)), (totals.get(dayKey(new Date(e.t))) ?? 0) + e.n);
-    }
-    heat.reset("chant-heatmap", false);
-    for (const [k, n] of totals) {
-      const [y, m, d] = k.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      heat.addDate("chant-heatmap", dt, "Biến tụng", false);
-      heat.updateDate("chant-heatmap", dt, n, "Biến tụng", false);
-    }
-    heat.refresh("chant-heatmap");
-    const card = document.querySelector(".heat-card");
-    if (card) card.scrollLeft = card.scrollWidth; // cuộn tới tháng mới nhất
-  }
 
   function render() {
     const q = logFilter.value.trim().toLowerCase();
@@ -546,8 +492,6 @@ export const prerender = false;
         render();
       });
     });
-
-    drawHeat();
   }
 
   form.addEventListener("submit", (e) => {

@@ -179,6 +179,30 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
         }
     }
 
+    /* Chú tụng: 2 cột, vừa trọn một màn hình ngang desktop */
+    @media (min-width: 900px) and (orientation: landscape) {
+        .prose :global(.mantra) {
+            width: min(94vw, 1400px);
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            column-count: 2;
+            column-gap: var(--spacing-2xl);
+            font-size: clamp(12px, 1.9vh, 18px);
+            line-height: 1.55;
+        }
+        .prose :global(.mantra h3) {
+            column-span: all;
+            text-align: center;
+            margin-top: 0;
+        }
+        .prose :global(.mantra p) {
+            break-inside: avoid;
+            margin-bottom: 0.7em;
+            font-size: inherit;
+        }
+    }
+
     /* ==========================================
        Prose Content Styles
        ========================================== */
