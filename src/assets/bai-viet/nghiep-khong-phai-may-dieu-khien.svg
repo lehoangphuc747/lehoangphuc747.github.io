@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A0B10"/>
+      <stop offset="0.55" stop-color="#191924"/>
+      <stop offset="1" stop-color="#33121C"/>
+    </linearGradient>
+    <linearGradient id="plankA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B1538"/>
+      <stop offset="1" stop-color="#D4A017"/>
+    </linearGradient>
+    <radialGradient id="ballA" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#FFF6DC"/>
+      <stop offset="0.6" stop-color="#E8C46A"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9B0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgA)"/>
+  <ellipse cx="600" cy="380" rx="420" ry="240" fill="url(#glowA)"/>
+
+  <!-- tấm ván nghiêng (độ nghiêng = tập khí) -->
+  <g transform="rotate(-11 600 430)">
+    <rect x="200" y="418" width="800" height="26" rx="10" fill="url(#plankA)" opacity="0.9"/>
+    <rect x="200" y="444" width="800" height="8" rx="4" fill="#000" opacity="0.35"/>
+  </g>
+
+  <!-- viên bi lăn -->
+  <circle cx="470" cy="378" r="34" fill="url(#ballA)"/>
+  <ellipse cx="470" cy="420" rx="42" ry="10" fill="#D4A017" opacity="0.18"/>
+
+  <!-- đường lăn mờ -->
+  <path d="M470 378 C520 396 560 424 600 452" stroke="#FFF3CE" stroke-width="3" fill="none" stroke-dasharray="10 12" opacity="0.35"/>
+
+  <!-- mũi tên hướng đổi -->
+  <g stroke="#FFF3CE" stroke-width="3" fill="none" opacity="0.5">
+    <path d="M600 452 C700 470 800 452 900 400"/>
+    <path d="M880 392 L906 398 L888 418"/>
+  </g>
+
+  <!-- hoa sen nhỏ -->
+  <g transform="translate(600 560)" fill="#D4A017" opacity="0.6">
+    <path d="M0 0 C-9 -22 9 -22 0 0 Z" transform="rotate(-32)"/>
+    <path d="M0 0 C-9 -22 9 -22 0 0 Z" transform="rotate(-15)"/>
+    <path d="M0 0 C-9 -26 9 -26 0 0 Z"/>
+    <path d="M0 0 C-9 -22 9 -22 0 0 Z" transform="rotate(15)"/>
+    <path d="M0 0 C-9 -22 9 -22 0 0 Z" transform="rotate(32)"/>
+  </g>
+</svg>
