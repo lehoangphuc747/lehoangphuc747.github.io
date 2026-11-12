@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C0906"/>
+      <stop offset="0.55" stop-color="#241610"/>
+      <stop offset="1" stop-color="#3A1220"/>
+    </linearGradient>
+    <radialGradient id="haloB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9B0" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#E8C46A" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A5A2B"/>
+      <stop offset="1" stop-color="#3B2312"/>
+    </linearGradient>
+    <linearGradient id="lotusB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F3E8"/>
+      <stop offset="1" stop-color="#C9B79A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgB)"/>
+
+  <!-- hào quang -->
+  <circle cx="600" cy="280" r="230" fill="url(#haloB)"/>
+  <circle cx="600" cy="280" r="150" fill="none" stroke="#D4A017" stroke-width="3" opacity="0.35"/>
+
+  <!-- tượng Phật ngồi thiền -->
+  <g fill="url(#woodB)">
+    <circle cx="600" cy="252" r="52"/>
+    <path d="M600 300 C520 300 470 350 456 420 L744 420 C730 350 680 300 600 300 Z"/>
+    <path d="M470 420 Q600 470 730 420 L730 440 L470 440 Z"/>
+  </g>
+  <!-- tay trong lòng -->
+  <ellipse cx="600" cy="392" rx="52" ry="20" fill="#2A1A0E" opacity="0.6"/>
+
+  <!-- đài sen -->
+  <g fill="url(#lotusB)">
+    <ellipse cx="600" cy="452" rx="150" ry="26"/>
+    <path d="M600 430 C560 430 530 444 520 462 C556 456 578 450 600 450 C622 450 644 456 680 462 C670 444 640 430 600 430 Z" opacity="0.9"/>
+    <path d="M470 458 C444 448 430 432 428 414 C452 428 476 440 500 446 Z"/>
+    <path d="M730 458 C756 448 770 432 772 414 C748 428 724 440 700 446 Z"/>
+  </g>
+  <ellipse cx="600" cy="474" rx="168" ry="16" fill="#000" opacity="0.25"/>
+
+  <!-- nến hai bên -->
+  <g>
+    <ellipse cx="380" cy="452" rx="9" ry="16" fill="#FFE9B0"/>
+    <rect x="370" y="466" width="20" height="44" rx="4" fill="#E8DCC0" opacity="0.75"/>
+    <ellipse cx="820" cy="452" rx="9" ry="16" fill="#FFE9B0"/>
+    <rect x="810" y="466" width="20" height="44" rx="4" fill="#E8DCC0" opacity="0.75"/>
+  </g>
+
+  <!-- nền bàn -->
+  <path d="M0 560 L1200 545 L1200 675 L0 675 Z" fill="#0A0705"/>
+  <path d="M0 560 L1200 545" stroke="#D4A017" stroke-width="2" opacity="0.22"/>
+</svg>

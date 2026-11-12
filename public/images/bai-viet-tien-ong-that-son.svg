@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A0C10"/>
+      <stop offset="0.55" stop-color="#161D22"/>
+      <stop offset="1" stop-color="#3A1218"/>
+    </linearGradient>
+    <radialGradient id="caveGlow" cx="0.5" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#FFF3CE" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#E8C46A" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="staff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6DC"/>
+      <stop offset="0.5" stop-color="#F6D98A"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg4)"/>
+
+  <!-- vòm hang -->
+  <path d="M420 640 L420 330 C420 210 520 150 600 150 C680 150 780 210 780 330 L780 640 Z"
+        fill="#07080A"/>
+  <path d="M420 640 L420 330 C420 210 520 150 600 150 C680 150 780 210 780 330 L780 640 Z"
+        fill="url(#caveGlow)" opacity="0.85"/>
+  <path d="M420 640 L420 330 C420 210 520 150 600 150 C680 150 780 210 780 330 L780 640 Z"
+        fill="none" stroke="#D4A017" stroke-width="3" opacity="0.45"/>
+
+  <!-- đá hai bên -->
+  <path d="M0 675 L0 430 L150 470 L210 560 L250 675 Z" fill="#0D1014"/>
+  <path d="M1200 675 L1200 400 L1030 450 L980 560 L950 675 Z" fill="#0D1014"/>
+
+  <!-- gậy đầu rồng phát sáng -->
+  <g>
+    <rect x="592" y="300" width="16" height="300" rx="8" fill="url(#staff)"/>
+    <path d="M600 300 C600 280 566 274 560 250 C556 232 574 220 592 226 C580 210 590 192 610 192 C632 192 646 208 640 228 C660 232 664 254 648 266 C636 276 618 274 600 300 Z"
+          fill="#FFF3CE" opacity="0.9"/>
+    <circle cx="600" cy="232" r="5" fill="#3A1218"/>
+  </g>
+
+  <!-- sao mờ trên cao -->
+  <g fill="#F2C94C" opacity="0.55">
+    <circle cx="250" cy="120" r="3"/>
+    <circle cx="340" cy="70" r="2"/>
+    <circle cx="900" cy="110" r="3"/>
+    <circle cx="990" cy="180" r="2"/>
+    <circle cx="150" cy="230" r="2"/>
+    <circle cx="1050" cy="90" r="2"/>
+  </g>
+
+  <!-- nền hang -->
+  <ellipse cx="600" cy="632" rx="300" ry="26" fill="#D4A017" opacity="0.12"/>
+</svg>

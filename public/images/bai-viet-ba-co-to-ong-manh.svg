@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#100A0A"/>
+      <stop offset="0.55" stop-color="#2A1013"/>
+      <stop offset="1" stop-color="#6E1029"/>
+    </linearGradient>
+    <linearGradient id="cloth6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4234A"/>
+      <stop offset="1" stop-color="#8B1538"/>
+    </linearGradient>
+    <radialGradient id="halo6" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF3CE" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg6)"/>
+  <ellipse cx="600" cy="330" rx="420" ry="300" fill="url(#halo6)" opacity="0.7"/>
+
+  <!-- tà áo đỏ treo hai bên -->
+  <g opacity="0.95">
+    <path d="M150 150 L250 150 L250 190 L150 190 Z" fill="#8B1538"/>
+    <path d="M150 190 C150 320 140 470 150 620 L250 620 L250 190 Z" fill="url(#cloth6)" opacity="0.55"/>
+    <path d="M1050 150 L950 150 L950 190 L1050 190 Z" fill="#8B1538"/>
+    <path d="M1050 190 C1050 320 1060 470 1050 620 L950 620 L950 190 Z" fill="url(#cloth6)" opacity="0.55"/>
+  </g>
+
+  <!-- bàn thờ -->
+  <rect x="330" y="420" width="540" height="20" rx="6" fill="#D4A017" opacity="0.85"/>
+  <path d="M330 440 L870 440 L840 620 L360 620 Z" fill="#3A1418"/>
+  <rect x="330" y="600" width="540" height="20" rx="6" fill="#D4A017" opacity="0.5"/>
+
+  <!-- ba bát hương -->
+  <g>
+    <g transform="translate(450 0)">
+      <path d="M-52 420 L52 420 L40 360 L-40 360 Z" fill="#2A0E12"/>
+      <ellipse cx="0" cy="360" rx="52" ry="14" fill="#6E4A22"/>
+      <rect x="-4" y="312" width="8" height="50" fill="#CBB994"/>
+      <rect x="-16" y="306" width="6" height="56" fill="#CBB994"/>
+      <rect x="10" y="306" width="6" height="56" fill="#CBB994"/>
+      <circle cx="-4" cy="308" r="4" fill="#FFB347"/>
+      <circle cx="-16" cy="302" r="4" fill="#FFB347"/>
+      <circle cx="10" cy="302" r="4" fill="#FFB347"/>
+    </g>
+    <g transform="translate(600 0)">
+      <path d="M-60 420 L60 420 L46 348 L-46 348 Z" fill="#341016"/>
+      <ellipse cx="0" cy="348" rx="60" ry="16" fill="#7A5426"/>
+      <rect x="-3" y="292" width="8" height="58" fill="#CBB994"/>
+      <rect x="-18" y="288" width="6" height="62" fill="#CBB994"/>
+      <rect x="12" y="288" width="6" height="62" fill="#CBB994"/>
+      <circle cx="-3" cy="288" r="4" fill="#FFB347"/>
+      <circle cx="-18" cy="282" r="4" fill="#FFB347"/>
+      <circle cx="12" cy="282" r="4" fill="#FFB347"/>
+    </g>
+    <g transform="translate(750 0)">
+      <path d="M-52 420 L52 420 L40 360 L-40 360 Z" fill="#2A0E12"/>
+      <ellipse cx="0" cy="360" rx="52" ry="14" fill="#6E4A22"/>
+      <rect x="-4" y="312" width="8" height="50" fill="#CBB994"/>
+      <rect x="-16" y="306" width="6" height="56" fill="#CBB994"/>
+      <rect x="10" y="306" width="6" height="56" fill="#CBB994"/>
+      <circle cx="-4" cy="308" r="4" fill="#FFB347"/>
+      <circle cx="-16" cy="302" r="4" fill="#FFB347"/>
+      <circle cx="10" cy="302" r="4" fill="#FFB347"/>
+    </g>
+  </g>
+
+  <!-- đèn dầu hai bên -->
+  <g fill="#FFE9B0">
+    <ellipse cx="390" cy="404" rx="9" ry="13"/>
+    <ellipse cx="810" cy="404" rx="9" ry="13"/>
+  </g>
+</svg>

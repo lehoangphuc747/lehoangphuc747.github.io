@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0A08"/>
+      <stop offset="0.5" stop-color="#1F1A14"/>
+      <stop offset="1" stop-color="#3A1220"/>
+    </linearGradient>
+    <radialGradient id="ringC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#D4A017" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#D4A017" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C46A"/>
+      <stop offset="1" stop-color="#8B5A12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgC)"/>
+
+  <!-- vòng tròn Đạo -->
+  <circle cx="600" cy="300" r="230" fill="url(#ringC)"/>
+  <circle cx="600" cy="300" r="228" fill="none" stroke="#D4A017" stroke-width="2" opacity="0.3"/>
+
+  <!-- mặt đất -->
+  <path d="M0 500 L1200 490 L1200 675 L0 675 Z" fill="#0A0806"/>
+  <path d="M0 500 L1200 490" stroke="#D4A017" stroke-width="2" opacity="0.18"/>
+
+  <!-- lá rụng -->
+  <g fill="url(#leafC)">
+    <g transform="translate(430 250) rotate(28)"><path d="M0 -26 C16 -18 20 6 0 26 C-20 6 -16 -18 0 -26 Z"/><line x1="0" y1="-22" x2="0" y2="24" stroke="#5A3A0C" stroke-width="1.6"/></g>
+    <g transform="translate(700 190) rotate(-18)"><path d="M0 -22 C14 -15 17 5 0 22 C-17 5 -14 -15 0 -22 Z"/><line x1="0" y1="-18" x2="0" y2="20" stroke="#5A3A0C" stroke-width="1.4"/></g>
+    <g transform="translate(760 400) rotate(52)"><path d="M0 -20 C13 -14 16 4 0 20 C-16 4 -13 -14 0 -20 Z"/><line x1="0" y1="-16" x2="0" y2="18" stroke="#5A3A0C" stroke-width="1.4"/></g>
+    <g transform="translate(520 440) rotate(-42)"><path d="M0 -18 C12 -12 14 4 0 18 C-14 4 -12 -12 0 -18 Z"/><line x1="0" y1="-14" x2="0" y2="16" stroke="#5A3A0C" stroke-width="1.2"/></g>
+    <g transform="translate(600 300) rotate(8)" opacity="0.7"><path d="M0 -16 C11 -11 13 4 0 16 C-13 4 -11 -11 0 -16 Z"/></g>
+  </g>
+
+  <!-- lá đáp xuống đất -->
+  <g transform="translate(600 483) rotate(74)" opacity="0.85" fill="url(#leafC)">
+    <path d="M0 -24 C15 -17 18 5 0 24 C-18 5 -15 -17 0 -24 Z"/>
+  </g>
+  <ellipse cx="600" cy="494" rx="46" ry="8" fill="#000" opacity="0.4"/>
+</svg>
