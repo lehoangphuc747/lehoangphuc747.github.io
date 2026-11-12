@@ -26,20 +26,23 @@ export const prerender = false;
             <input id="chant-date" class="mantra-other" type="date" aria-label="Ngày tụng (ghi bù được)" />
           </label>
         </div>
-        <span id="tap-count" class="tap-count">0</span>
-        <span class="tap-label">biến buổi này</span>
-        <button id="tap-btn" class="tap-btn" aria-label="Đếm thêm một biến">+1</button>
-        <p class="tap-hint">Bấm +1, phím Cách, hoặc gõ số biến rồi Ghi nhận</p>
-        <form id="chant-form" class="chant-form">
+        <div class="tap-stepper">
+          <button type="button" id="tap-minus" class="tap-step" aria-label="Bớt một biến">−</button>
           <input
-            id="chant-input"
+            id="tap-count"
+            class="tap-count"
             type="number"
-            min="1"
+            min="0"
             step="1"
             inputmode="numeric"
-            placeholder="Số biến…"
+            value="0"
             aria-label="Số biến buổi này"
           />
+          <button type="button" id="tap-btn" class="tap-step tap-step-plus" aria-label="Đếm thêm một biến">+</button>
+        </div>
+        <span class="tap-label">biến buổi này</span>
+        <p class="tap-hint">Bấm +, phím Cách, hoặc gõ thẳng số biến rồi Ghi nhận</p>
+        <form id="chant-form" class="chant-form">
           <button type="submit" id="tap-save" class="btn btn-primary">Ghi nhận buổi này</button>
           <button type="button" id="tap-reset" class="btn btn-ghost">Bỏ</button>
         </form>
@@ -113,16 +116,6 @@ export const prerender = false;
   .chant-form {
     display: flex;
     gap: var(--spacing-sm);
-  }
-
-  .chant-form input {
-    flex: 1;
-    padding: var(--spacing-sm) var(--spacing-md);
-    font-size: var(--text-xl);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-card);
-    color: var(--color-text);
   }
 
   .stats {
@@ -212,12 +205,39 @@ export const prerender = false;
     margin-bottom: var(--spacing-md);
   }
 
+  .tap-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+  }
+
   .tap-count {
-    display: block;
+    width: 4ch;
+    font-family: inherit;
     font-size: 4rem;
     font-weight: var(--font-semibold);
     color: var(--color-saffron);
-    line-height: 1;
+    line-height: 1.1;
+    text-align: center;
+    background: none;
+    border: none;
+    border-bottom: 2px dashed var(--color-border);
+    border-radius: 0;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .tap-count::-webkit-outer-spin-button,
+  .tap-count::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .tap-count:focus {
+    outline: none;
+    border-bottom-color: var(--color-saffron);
   }
 
   .tap-label {
@@ -225,18 +245,18 @@ export const prerender = false;
     color: var(--color-text-muted);
   }
 
-  .tap-btn {
+  .tap-step {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 160px;
-    height: 160px;
-    margin: var(--spacing-md) auto var(--spacing-sm);
+    width: 64px;
+    height: 64px;
+    flex: none;
     border-radius: var(--radius-full);
-    border: none;
-    background: var(--color-saffron);
-    color: var(--color-bg);
-    font-size: var(--text-3xl);
+    border: 1px solid var(--color-border);
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-2xl);
     font-weight: var(--font-semibold);
     cursor: pointer;
     touch-action: manipulation;
@@ -244,7 +264,13 @@ export const prerender = false;
     -webkit-user-select: none;
   }
 
-  .tap-btn:active {
+  .tap-step-plus {
+    border-color: var(--color-saffron);
+    background: var(--color-saffron);
+    color: var(--color-bg);
+  }
+
+  .tap-step:active {
     transform: scale(0.94);
   }
 
@@ -391,9 +417,9 @@ export const prerender = false;
   await storeReady();
 
   const form = document.getElementById("chant-form") as HTMLFormElement;
-  const input = document.getElementById("chant-input") as HTMLInputElement;
   const tapBtn = document.getElementById("tap-btn")!;
-  const tapCount = document.getElementById("tap-count")!;
+  const tapMinus = document.getElementById("tap-minus") as HTMLButtonElement;
+  const tapCount = document.getElementById("tap-count") as HTMLInputElement;
   const tapSave = document.getElementById("tap-save") as HTMLButtonElement;
   const tapReset = document.getElementById("tap-reset") as HTMLButtonElement;
   const listEl = document.getElementById("log-list")!;
@@ -497,7 +523,7 @@ export const prerender = false;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (session < 1) {
-      input.focus();
+      tapCount.focus();
       return;
     }
     addChantLog(session, chosenMantra(), chosenDay());
@@ -505,24 +531,27 @@ export const prerender = false;
     setChantDraft(0);
     drawSession();
     render();
-    input.focus();
   });
 
-  // Gõ số biến = sửa buổi này (đồng bộ với nút +1).
-  input.addEventListener("input", () => {
-    const n = Math.floor(Number(input.value));
+  // Gõ thẳng số biến trong ô giữa = sửa buổi này (đồng bộ với nút + / −).
+  tapCount.addEventListener("input", () => {
+    const n = Math.floor(Number(tapCount.value));
     session = Number.isFinite(n) && n > 0 ? n : 0;
     setChantDraft(session);
     drawSession();
+  });
+
+  tapCount.addEventListener("change", drawSession);
+  tapCount.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") form.requestSubmit();
   });
 
   // Bấm từng biến trong buổi tụng
   let session = getChantDraft();
 
   function drawSession() {
-    tapCount.textContent = String(session);
+    if (document.activeElement !== tapCount) tapCount.value = String(session);
     tapSave.textContent = session > 0 ? `Ghi nhận ${session} biến` : "Ghi nhận buổi này";
-    if (document.activeElement !== input) input.value = session > 0 ? String(session) : "";
   }
 
   tapBtn.addEventListener("click", () => {
@@ -530,6 +559,13 @@ export const prerender = false;
     setChantDraft(session);
     drawSession();
     if (navigator.vibrate) navigator.vibrate(10);
+  });
+
+  tapMinus.addEventListener("click", () => {
+    if (session < 1) return;
+    session -= 1;
+    setChantDraft(session);
+    drawSession();
   });
 
   // Phím Cách = +1 khi không đang gõ trong ô nhập/select.
