@@ -465,10 +465,18 @@ export const prerender = false;
       .sort((a, b) => b.t.localeCompare(a.t))
       .filter((e) => !q || e.d.toLowerCase().includes(q) || fmtDay(dayKey(new Date(e.t))).toLowerCase().includes(q));
     const all = getDeedLogs();
-    // Việc đã ghi trước đây → gợi ý chọn lại trong ô mô tả (mới nhất trước, bỏ trùng).
+    // Việc đã ghi trước đây → gợi ý chọn lại trong ô mô tả.
+    // Bỏ trùng theo bản chuẩn hoá (thường/cách/dấu câu), giữ cách viết mới nhất, mới nhất đứng trước.
     const hist = document.getElementById("deed-history")!;
-    hist.innerHTML = [...new Set(all.slice().sort((a, b) => b.t.localeCompare(a.t)).map((e) => e.d))]
-      .slice(0, 300).map((d) => `<option value="${esc(d)}"></option>`).join("");
+    const seen = new Set<string>();
+    hist.innerHTML = all.slice().sort((a, b) => b.t.localeCompare(a.t))
+      .filter((e) => {
+        const k = e.d.toLowerCase().replace(/[\s,.;:!?…]+/g, " ").trim();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      })
+      .slice(0, 300).map((e) => `<option value="${esc(e.d)}"></option>`).join("");
     const good = all.filter((e) => e.k === "thien").length;
     const bad = all.filter((e) => e.k === "ac").length;
     const thanks = all.length - good - bad;
