@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0A12"/>
+      <stop offset="0.55" stop-color="#1B1626"/>
+      <stop offset="1" stop-color="#3A1220"/>
+    </linearGradient>
+    <radialGradient id="glow9" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9B0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F3E8"/>
+      <stop offset="1" stop-color="#B9A98C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg9)"/>
+
+  <!-- sóng "tần số" mờ phía trên -->
+  <g fill="none" stroke="#8B1538" stroke-width="3" opacity="0.55">
+    <path d="M120 200 C260 150 340 250 480 200 C620 150 700 250 840 200 C960 158 1030 230 1120 196"/>
+    <path d="M120 258 C260 208 340 308 480 258 C620 208 700 308 840 258 C960 216 1030 288 1120 254" opacity="0.7"/>
+    <path d="M120 316 C260 266 340 366 480 316 C620 266 700 366 840 316 C960 274 1030 346 1120 312" opacity="0.4"/>
+  </g>
+
+  <!-- quầng sáng -->
+  <ellipse cx="600" cy="470" rx="240" ry="150" fill="url(#glow9)"/>
+
+  <!-- bát bố thí -->
+  <path d="M430 470 Q600 620 770 470 Z" fill="url(#bowl9)"/>
+  <ellipse cx="600" cy="470" rx="170" ry="30" fill="#E8DCC0"/>
+  <ellipse cx="600" cy="470" rx="140" ry="20" fill="#3A1220" opacity="0.35"/>
+
+  <!-- hạt sáng rơi vào bát -->
+  <g fill="#FFE9B0">
+    <circle cx="600" cy="404" r="13"/>
+    <circle cx="548" cy="356" r="8" opacity="0.8"/>
+    <circle cx="656" cy="344" r="9" opacity="0.85"/>
+    <circle cx="600" cy="300" r="6" opacity="0.6"/>
+  </g>
+
+  <!-- hoa sen nhỏ dưới bát -->
+  <g transform="translate(600 556)" fill="#D4A017" opacity="0.7">
+    <path d="M0 0 C-10 -24 10 -24 0 0 Z" transform="rotate(-34)"/>
+    <path d="M0 0 C-10 -24 10 -24 0 0 Z" transform="rotate(-16)"/>
+    <path d="M0 0 C-10 -28 10 -28 0 0 Z"/>
+    <path d="M0 0 C-10 -24 10 -24 0 0 Z" transform="rotate(16)"/>
+    <path d="M0 0 C-10 -24 10 -24 0 0 Z" transform="rotate(34)"/>
+  </g>
+</svg>
