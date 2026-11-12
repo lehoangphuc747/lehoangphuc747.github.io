@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08090E"/>
+      <stop offset="0.5" stop-color="#171C24"/>
+      <stop offset="1" stop-color="#2E1218"/>
+    </linearGradient>
+    <linearGradient id="window8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEFC4"/>
+      <stop offset="1" stop-color="#E8C46A"/>
+    </linearGradient>
+    <radialGradient id="lamp8" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9B0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg8)"/>
+
+  <!-- trăng mờ -->
+  <circle cx="240" cy="130" r="46" fill="#F7F3E8" opacity="0.16"/>
+  <circle cx="240" cy="130" r="30" fill="#F7F3E8" opacity="0.5"/>
+
+  <!-- mặt đất -->
+  <path d="M0 560 L1200 540 L1200 675 L0 675 Z" fill="#07080B"/>
+
+  <!-- hàng rào -->
+  <g stroke="#12161C" stroke-width="12" stroke-linecap="round">
+    <line x1="180" y1="560" x2="180" y2="470"/>
+    <line x1="260" y1="558" x2="260" y2="468"/>
+    <line x1="940" y1="552" x2="940" y2="462"/>
+    <line x1="1020" y1="550" x2="1020" y2="460"/>
+  </g>
+
+  <!-- nhà -->
+  <path d="M400 560 L400 350 L600 250 L800 350 L800 560 Z" fill="#141A22"/>
+  <path d="M370 355 L600 240 L830 355 L800 372 L600 270 L400 372 Z" fill="#8B1538"/>
+  <rect x="560" y="430" width="80" height="130" rx="4" fill="#2A1216"/>
+  <circle cx="626" cy="498" r="5" fill="#D4A017"/>
+  <rect x="452" y="400" width="70" height="62" rx="4" fill="url(#window8)" opacity="0.9"/>
+  <rect x="678" y="400" width="70" height="62" rx="4" fill="url(#window8)" opacity="0.9"/>
+  <g stroke="#141A22" stroke-width="5">
+    <line x1="487" y1="400" x2="487" y2="462"/>
+    <line x1="452" y1="431" x2="522" y2="431"/>
+    <line x1="713" y1="400" x2="713" y2="462"/>
+    <line x1="678" y1="431" x2="748" y2="431"/>
+  </g>
+
+  <!-- ánh sáng hắt xuống sân -->
+  <ellipse cx="487" cy="575" rx="110" ry="26" fill="url(#lamp8)"/>
+  <ellipse cx="713" cy="575" rx="110" ry="26" fill="url(#lamp8)"/>
+
+  <!-- bóng người ngoài cổng -->
+  <path d="M1010 560 L1010 470 Q1010 442 1040 442 Q1070 442 1070 470 L1070 560 Z" fill="#05060A"/>
+  <circle cx="1040" cy="424" r="22" fill="#05060A"/>
+
+  <!-- cột cổng -->
+  <rect x="930" y="440" width="16" height="122" fill="#141A22"/>
+  <rect x="1120" y="440" width="16" height="122" fill="#141A22"/>
+</svg>
