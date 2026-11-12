@@ -30,7 +30,8 @@ export const prerender = false;
           </label>
           <label class="field field-wide">
             <span class="field-label">Việc gì</span>
-            <input id="deed-desc" type="text" maxlength="200" placeholder="VD: nhường ghế xe buýt; nổi nóng với mẹ…" aria-label="Mô tả việc" />
+            <input id="deed-desc" type="text" maxlength="200" list="deed-history" placeholder="VD: nhường ghế xe buýt; nổi nóng với mẹ…" aria-label="Mô tả việc" />
+            <datalist id="deed-history"></datalist>
           </label>
           <button type="submit" class="btn btn-primary">Ghi nhận</button>
         </form>
@@ -342,6 +343,10 @@ export const prerender = false;
     margin-bottom: var(--spacing-xs);
   }
 
+  .log-list .log-row {
+    cursor: pointer;
+  }
+
   .log-row.good {
     border-left-color: #15803d;
   }
@@ -460,6 +465,10 @@ export const prerender = false;
       .sort((a, b) => b.t.localeCompare(a.t))
       .filter((e) => !q || e.d.toLowerCase().includes(q) || fmtDay(dayKey(new Date(e.t))).toLowerCase().includes(q));
     const all = getDeedLogs();
+    // Việc đã ghi trước đây → gợi ý chọn lại trong ô mô tả (mới nhất trước, bỏ trùng).
+    const hist = document.getElementById("deed-history")!;
+    hist.innerHTML = [...new Set(all.slice().sort((a, b) => b.t.localeCompare(a.t)).map((e) => e.d))]
+      .slice(0, 300).map((d) => `<option value="${esc(d)}"></option>`).join("");
     const good = all.filter((e) => e.k === "thien").length;
     const bad = all.filter((e) => e.k === "ac").length;
     const thanks = all.length - good - bad;
@@ -491,7 +500,7 @@ export const prerender = false;
           const cls = e.k === "ac" ? "bad" : e.k === "biet-on" ? "thanks" : "good";
           const mark = e.k === "ac" ? "−" : e.k === "biet-on" ? "♥" : "+";
           return `
-          <div class="log-row ${cls}">
+          <div class="log-row ${cls}" data-k="${e.k}" data-d="${esc(e.d)}" title="Bấm để ghi lại việc này">
             <span class="log-mark">${mark}</span>
             <span class="log-body">
               <span class="log-desc">${esc(e.d)}</span>
@@ -522,6 +531,16 @@ export const prerender = false;
       el.addEventListener("click", () => {
         dateInput.value = el.dataset.day!;
         loadReflect();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    listEl.querySelectorAll<HTMLElement>(".log-row").forEach((row) => {
+      row.addEventListener("click", (ev) => {
+        if ((ev.target as HTMLElement).closest(".log-del")) return;
+        kindSel.value = row.dataset.k!;
+        descInput.value = row.dataset.d!;
+        descInput.focus();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
