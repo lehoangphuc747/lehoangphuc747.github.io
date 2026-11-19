@@ -227,6 +227,21 @@ export function importChantLogs(json: string): number {
   return added;
 }
 
+// --- Chuỗi ngày tụng ---
+
+/** Số ngày tụng liên tiếp, đếm lùi từ `today`. Chưa tụng hôm nay thì chuỗi vẫn tính từ hôm qua (hôm qua chưa hết hạn). */
+export function chantStreak(dayKeys: Iterable<string>, today: string): number {
+  const has = new Set(dayKeys);
+  const [y, m, d] = today.split("-").map(Number);
+  const cur = new Date(y, m - 1, d);
+  if (!has.has(today)) cur.setDate(cur.getDate() - 1);
+  const key = (dt: Date) =>
+    `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  let n = 0;
+  while (has.has(key(cur))) { n += 1; cur.setDate(cur.getDate() - 1); }
+  return n;
+}
+
 // --- Bản nháp buổi tụng đang bấm dở (đóng trang mở lại vẫn còn) ---
 
 const DRAFT_KEY = "phucphatphap:chant-draft";
