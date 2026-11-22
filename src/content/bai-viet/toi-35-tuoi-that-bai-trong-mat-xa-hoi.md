@@ -34,15 +34,15 @@ Hết bài gốc. Không thêm đoạn nào, không số liệu nào, không l�
 
 ## Đọc lại chuyện ấy
 
-**"Thất bại" ở đây được đo bằng ba thứ.** Học kỹ sư mà không làm đúng ngành; thu nhập vài chục đến vài trăm đô một tháng; ở với mẹ. Cả ba đều đo được, đếm được, khoe được — và cả ba đều không nói gì về việc người ta ngủ có ngon hay sáng dậy có muốn sống không. Cái thước ấy có ích: nó xếp người vào chỗ, cho vay hay không cho vay. Nhưng đó là thước của xã hội, không phải thước của một đời người.
+**"Thất bại" ở đây được đo bằng ba thứ.** Học kỹ sư mà không làm đúng ngành; thu nhập vài chục đến vài trăm đô một tháng; ở với mẹ. Cả ba đều đếm được, khoe được — và không nói gì về việc người ta ngủ có ngon hay sáng dậy có muốn sống không. Cái thước ấy có ích: nó xếp người vào chỗ, cho vay hay không cho vay. Nhưng đó là thước của xã hội, không phải thước của một đời người.
 
-"Anh ta thất bại" và "tôi hạnh phúc" cùng đúng mà không mâu thuẫn — hai câu trả lời cho hai câu hỏi khác nhau. Chỗ lạ là người trong cuộc phải mở đầu bằng "tôi là người thất bại" thì lời nói mình vui mới đáng nghe, như thể phải tự bôi nhọ trước.
+"Anh ta thất bại" và "tôi hạnh phúc" cùng đúng mà không mâu thuẫn — hai câu trả lời cho hai câu hỏi khác nhau. Chỗ lạ là phải mở đầu bằng "tôi là người thất bại" thì lời nói mình vui mới đáng nghe — như thể phải tự bôi nhọ trước đã.
 
-**Ở với mẹ ở tuổi 35 thì bị đọc thành "chưa lớn".** Ở Hàn hay ở Việt, câu này gần như mặc định bị hiểu là ăn bám, thiếu trách nhiệm. Nhưng có hai thứ khác nhau đang bị gộp làm một: *không thể* tự lo cho mình, và *chọn* ở cùng người thân. Ở phần lớn thế giới, nhiều thế hệ chung một mái nhà là chuyện thường; nó chỉ lạ trong vài chục năm gần đây ở đô thị châu Á. Nói vậy không phải để bênh — nếu là ăn bám thật thì đó là vấn đề thật, nhưng bài đăng không đủ dữ kiện để kết luận.
+**Ở với mẹ ở tuổi 35 thì bị đọc thành "chưa lớn".** Ở Hàn hay ở Việt, câu này gần như mặc định bị hiểu là ăn bám, thiếu trách nhiệm. Nhưng có hai thứ khác nhau đang bị gộp làm một: *không thể* tự lo cho mình, và *chọn* ở cùng người thân. Ở phần lớn thế giới, nhiều thế hệ chung một mái nhà là chuyện thường; nó chỉ lạ trong vài chục năm gần đây ở đô thị châu Á. Nói vậy không phải để bênh: nếu là ăn bám thật thì đó là vấn đề thật, nhưng bài đăng không đủ dữ kiện.
 
 **Triết lý 1% nghe dễ thương, nhưng nó không phải "cố gắng ít".** Nó đặt mục tiêu nhỏ đến mức không cần động lực để bắt đầu, và điều đó có tác dụng thật: thứ giết người ta thường không phải thiếu ý chí mà là mức khởi đầu quá cao. Chỗ yếu: 1% mỗi ngày chỉ có nghĩa khi biết 1% ấy đổ vào đâu, và nó không thay được một quyết định lớn. Và đời người không cộng dồn tuyến tính, nên "chỉ 1% là đủ" đúng ở chỗ chống lại sự tê liệt, sai nếu bị đọc thành "thế là đủ cho mọi thứ".
 
-**Phản biện mạnh nhất trong 625 bình luận không phải là chửi.** Đó là câu hỏi về tiền khi có người ốm. Anh này hạnh phúc một phần vì anh ấy khỏe và người thân chưa gặp biến cố; nếu mẹ anh ấy đổ bệnh, vài trăm đô một tháng không cứu được gì. Câu hỏi ấy đáng trả lời thật. Nhưng nó không phá được luận điểm gốc: cần đủ tiền để không sợ, và cần biết đủ là bao nhiêu — hai việc khác nhau.
+**Phản biện mạnh nhất trong 625 bình luận không phải là chửi.** Đó là câu hỏi về tiền khi có người ốm. Anh này hạnh phúc một phần vì anh ấy khỏe và người thân chưa gặp biến cố; nếu mẹ anh ấy đổ bệnh, vài trăm đô một tháng không cứu được gì. Nhưng nó không phá được luận điểm gốc: cần đủ tiền để không sợ, và cần biết đủ là bao nhiêu — hai việc khác nhau.
 
 Sau khi thấy bình luận trái chiều, page viết thêm:
 
@@ -52,7 +52,7 @@ Sau khi thấy bình luận trái chiều, page viết thêm:
 
 Facebook ghi **625 bình luận**, đọc được **98**; phần lớn là câu ngắn chúc lành. Dưới đây là những câu có nội dung, trích nguyên văn, chỉ sửa chính tả và dấu câu.
 
-> "Ở nhà đã sắm quan tài rồi, nhưng anh ấy đã tỉnh lại, từ đó thay đổi hẳn nhân sinh quan... Những ai chưa từng trải qua ranh giới sinh tử không hiểu được cuộc đời này ngắn ngủi và đẹp đẽ đến mức nào đâu."
+> "Ở nhà đã sắm quan tài rồi, nhưng... anh ấy đã tỉnh lại, từ đó trở đi anh ấy thay đổi hẳn nhân sinh quan... Những ai chưa từng trải qua ranh giới sinh tử không hiểu được cuộc đời này ngắn ngủi và đẹp đẽ đến mức nào đâu."
 > — **Ấu Lăng**
 
 > "Nó chỉ đúng khi gia đình bạn không có biến cố gì, bản thân bạn không bệnh nhưng ba mẹ bệnh... giờ thì tiền chữa ở đâu... khi nhìn thật kỹ lại thì sống vậy là rất ích kỷ, vô trách nhiệm với gia đình."
@@ -80,12 +80,12 @@ Facebook ghi **625 bình luận**, đọc được **98**; phần lớn là câu
 
 Đây là quan điểm của một người, kể trong một clip, được một page tóm tắt lại — không phải giáo lý, không phải công thức. Nó chỉ là một tờ khai: tôi có ít tiền, tôi ở với mẹ, và tôi vẫn thấy đời đáng sống.
 
-Có một điều dễ lẫn: hạnh phúc không phải bằng chứng của thành công, và thành công cũng không phải bằng chứng của hạnh phúc. Người ta hay dùng cái này suy ra cái kia theo cả hai chiều, và cả hai chiều đều sai: người thành đạt trầm cảm là chuyện có thật, người ít tiền mà vui cũng có thật. Điều đáng nói là ta thường chỉ chấp nhận chiều thứ nhất.
+Có một điều dễ lẫn: hạnh phúc không phải bằng chứng của thành công, và thành công cũng không phải bằng chứng của hạnh phúc. Người ta hay dùng cái này suy ra cái kia theo cả hai chiều, và cả hai chiều đều sai: người thành đạt trầm cảm là chuyện có thật, người ít tiền mà vui cũng có thật. Đáng nói là ta thường chỉ chấp nhận chiều thứ nhất.
 
-Còn câu hỏi về tiền thì tôi đã trả lời ở trên, và câu trả lời không phải "tiền không quan trọng" mà là "cần đủ, và phải biết đủ là bao nhiêu".
+Câu hỏi về tiền khi có người ốm thì tôi không gạt đi: cần đủ để không phải sợ, và phải biết đủ là bao nhiêu.
 
 Kinh Pháp Cú, câu 204, có một dòng gần đúng với chuyện này: *không bệnh là mối lợi tối thượng, biết đủ là của cải tối thượng*. Đức Phật không nói nghèo là hay, cũng không nói giàu là xấu; ngài nói cái thước nằm ở chỗ khác — ở việc mình còn so đo hay không. Tri túc không phải thôi phấn đấu, mà là thôi để cái mình chưa có quyết định mình có vui hôm nay hay không.
 
-Bài này không khuyên ai nghỉ việc hay dọn về ở với mẹ. Nó chỉ nhắc một chuyện nhỏ: ba con số tuổi, thu nhập, chỗ ở không đủ để phán một đời người — của người khác, và nhất là của chính mình.
+Bài này không khuyên ai nghỉ việc hay dọn về ở với mẹ; nó chỉ nhắc rằng ba con số tuổi, thu nhập, chỗ ở không đủ để phán một đời người — nhất là đời mình.
 
 *Nguồn: bài đăng của page Tôi Tự Học trên Facebook, 21/04/2026. Bình luận trích nguyên văn, chỉ sửa chính tả và dấu câu; tên người bình luận giữ như trên Facebook.*

@@ -50,7 +50,7 @@ Một lần thì có thể là trượt chân. Nhưng mỗi lần quật là m�
 
 Bố tác giả không đi tìm thầy. Ông chờ, và người kia tự nói ra tên tuổi, tự nói vì sao mình ở đây. Điều xảy ra sau đó mới khiến câu chuyện này khác phần lớn chuyện tâm linh khác: thay vì sợ, ông thương.
 
-> *"Bố em cực kì thương và đồng cảm với tướng quân V và coi vị tướng quân V này như người anh trai và gọi bằng Bác V."*
+> *"Bố e cực kì thương và đồng cảm với tướng quân V và coi vị tướng quân V này như người anh trai và gọi bằng Bác V."*
 
 Ban thờ đầu tiên đặt trong bếp, sau chuyển sang phòng học của tác giả — lúc đó cậu học lớp 8. Nghĩa là ngài ở ngay chỗ học bài, chỗ ngủ, suốt nhiều năm. Hàng xóm đồn nhà nuôi âm binh ma quỷ; gia đình vẫn để vậy.
 
@@ -64,7 +64,7 @@ Hai anh chị lớn đi học đại học, trong nhà chỉ còn cậu bé lớ
 
 Chi tiết đáng chú ý không phải chỗ "có ai gọi", mà chỗ phản ứng: một đứa trẻ sợ ma, tỉnh dậy giữa bóng điện mờ và cây cối um tùm — và không sợ.
 
-> *"Kì lạ khi đó em không sợ mà tìm thấy bà trong nhà vệ sinh."*
+> *"Kì lạ khi đó e ko sợ mà tìm thấy bà trong nhà vệ sinh."*
 
 Về sau, khi nói chuyện được với bác V, bố tác giả mới biết chính bác là người gọi. Đây là chỗ dễ bị kể sai nhất — sẽ nói ở phần Lời bàn.
 
@@ -98,7 +98,7 @@ Câu chuyện khép lại ở đó, bằng hai chữ: **"Còn tiếp…"**
 
 **Nguyễn Vũ Huy Kiên** xúc động trước hoàn cảnh hơn là trước phép lạ:
 
-> *"Thật sự em đọc câu chuyện này của tướng quân V và gia đình anh em rất xúc động vì hoàn cảnh của tướng quân đã phải trải qua và những linh hồn phải chịu đói khát."*
+> *"Anh cho em xin phép hỏi không biết vị tướng ấy có phải Thời Nhà Lê Sơ không ạ"*
 
 **Ngô Nguyệt** đọc phần hũ vàng theo hướng khác:
 
@@ -106,7 +106,7 @@ Câu chuyện khép lại ở đó, bằng hai chữ: **"Còn tiếp…"**
 
 **Hương Diamond** thì tiếc, và đề xuất một phương án nghe rất hợp lý:
 
-> *"Sao không lấy hũ vàng đấy mà xây luôn miếu với đình làng? Mình không tham, không lấy làm của riêng mình thì mình đứng ra lấy xong làm công đức, có phải vẹn cả đôi đường không."*
+> *"Sao ko lấy hũ vàng đấy mà xây luôn miếu với đình làng. Mình ko tham ko lấy làm của riêng mình thì mình đứng ra lấy xong làm công đức có phải vẹn cả đôi đường ko"*
 
 **Nguyen Thuy** bắt lỗi cách gọi:
 
