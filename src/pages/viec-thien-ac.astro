@@ -32,6 +32,9 @@ export const prerender = true; // GH Pages: build tĩnh
             <span class="field-label">Việc gì</span>
             <input id="deed-desc" type="text" maxlength="200" list="deed-history" placeholder="VD: nhường ghế xe buýt; nổi nóng với mẹ…" aria-label="Mô tả việc" />
             <datalist id="deed-history"></datalist>
+            <select id="deed-pick" class="deed-pick" aria-label="Chọn việc đã ghi">
+              <option value="">— Chọn việc đã ghi —</option>
+            </select>
             <div id="deed-suggest" class="suggest-list" aria-label="Gợi ý việc đã ghi (bấm để chọn)"></div>
           </label>
           <button type="submit" class="btn btn-primary">Ghi nhận</button>
@@ -177,6 +180,10 @@ export const prerender = true; // GH Pages: build tĩnh
   .field textarea {
     resize: vertical;
     font-family: inherit;
+  }
+
+  .deed-pick {
+    margin-top: 4px;
   }
 
   .reflect-card {
@@ -466,6 +473,7 @@ export const prerender = true; // GH Pages: build tĩnh
   const statNet = document.getElementById("stat-net")!;
   const logFilter = document.getElementById("log-filter") as HTMLInputElement;
   const suggestEl = document.getElementById("deed-suggest")!;
+  const pickEl = document.getElementById("deed-pick") as HTMLSelectElement;
   /** Việc vừa bấm chọn trong danh sách gợi ý: ẩn ngay, không chờ Ghi nhận. */
   const picked = new Set<string>();
   dateInput.max = dayKey(new Date());
@@ -520,6 +528,8 @@ export const prerender = true; // GH Pages: build tĩnh
         return true;
       });
     hist.innerHTML = suggestions.slice(0, 300).map((e) => `<option value="${esc(e.d)}"></option>`).join("");
+    pickEl.innerHTML = `<option value="">— Chọn việc đã ghi —</option>` +
+      suggestions.slice(0, 300).map((e) => `<option value="${esc(e.d)}">${esc(e.d)}</option>`).join("");
     suggestEl.innerHTML = suggestions.slice(0, 40)
       .map((e) => `<button type="button" class="suggest-chip" data-d="${esc(e.d)}">${esc(e.d)}</button>`).join("");
     const good = all.filter((e) => e.k === "thien").length;
@@ -633,6 +643,16 @@ export const prerender = true; // GH Pages: build tĩnh
 
   // Đổi ngày → gợi ý tính lại theo việc đã ghi trong ngày đó.
   dateInput.addEventListener("change", () => render());
+
+  // Chọn trong dropdown: điền vào ô, ẩn khỏi dropdown + chip.
+  pickEl.addEventListener("change", () => {
+    const v = pickEl.value;
+    if (!v) return;
+    descInput.value = v;
+    picked.add(norm(v));
+    render();
+    descInput.focus();
+  });
 
   render();
 
