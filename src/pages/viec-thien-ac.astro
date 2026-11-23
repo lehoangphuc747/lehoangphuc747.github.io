@@ -32,6 +32,7 @@ export const prerender = true; // GH Pages: build tĩnh
             <span class="field-label">Việc gì</span>
             <input id="deed-desc" type="text" maxlength="200" list="deed-history" placeholder="VD: nhường ghế xe buýt; nổi nóng với mẹ…" aria-label="Mô tả việc" />
             <datalist id="deed-history"></datalist>
+            <div id="deed-suggest" class="suggest-list" aria-label="Gợi ý việc đã ghi (bấm để chọn)"></div>
           </label>
           <button type="submit" class="btn btn-primary">Ghi nhận</button>
         </form>
@@ -415,6 +416,37 @@ export const prerender = true; // GH Pages: build tĩnh
   .log-del:hover {
     color: #dc2626;
   }
+
+  /* Gợi ý việc đã ghi: render bằng innerHTML nên phải để global. */
+  .suggest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 132px;
+    overflow-y: auto;
+    margin-top: 2px;
+  }
+
+  .suggest-list:empty {
+    display: none;
+  }
+
+  .suggest-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border-radius: var(--radius-full);
+    padding: 4px 10px;
+    font-size: var(--text-sm);
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .suggest-chip:hover {
+    border-color: var(--color-saffron);
+  }
 </style>
 
 <script>
@@ -433,6 +465,9 @@ export const prerender = true; // GH Pages: build tĩnh
   const statThanks = document.getElementById("stat-thanks")!;
   const statNet = document.getElementById("stat-net")!;
   const logFilter = document.getElementById("log-filter") as HTMLInputElement;
+  const suggestEl = document.getElementById("deed-suggest")!;
+  /** Việc vừa bấm chọn trong danh sách gợi ý: ẩn ngay, không chờ Ghi nhận. */
+  const picked = new Set<string>();
   dateInput.max = dayKey(new Date());
   dateInput.value = dayKey(new Date());
 
@@ -452,6 +487,11 @@ export const prerender = true; // GH Pages: build tĩnh
     return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
   }
 
+  /** Bản chuẩn hoá để so trùng: thường/cách/dấu câu. */
+  function norm(s: string): string {
+    return s.toLowerCase().replace(/[\s,.;:!?…]+/g, " ").trim();
+  }
+
   function fmtDay(key: string): string {
     const [y, m, d] = key.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("vi-VN", {
@@ -467,16 +507,21 @@ export const prerender = true; // GH Pages: build tĩnh
     const all = getDeedLogs();
     // Việc đã ghi trước đây → gợi ý chọn lại trong ô mô tả.
     // Bỏ trùng theo bản chuẩn hoá (thường/cách/dấu câu), giữ cách viết mới nhất, mới nhất đứng trước.
+    // Ẩn việc đã ghi trong ngày đang chọn và việc vừa bấm chọn, chỉ còn những việc chưa làm.
     const hist = document.getElementById("deed-history")!;
     const seen = new Set<string>();
-    hist.innerHTML = all.slice().sort((a, b) => b.t.localeCompare(a.t))
+    const daySel = dateInput.value || dayKey(new Date());
+    const loggedDay = new Set(all.filter((e) => dayKey(new Date(e.t)) === daySel).map((e) => norm(e.d)));
+    const suggestions = all.slice().sort((a, b) => b.t.localeCompare(a.t))
       .filter((e) => {
-        const k = e.d.toLowerCase().replace(/[\s,.;:!?…]+/g, " ").trim();
-        if (seen.has(k)) return false;
+        const k = norm(e.d);
+        if (seen.has(k) || loggedDay.has(k) || picked.has(k)) return false;
         seen.add(k);
         return true;
-      })
-      .slice(0, 300).map((e) => `<option value="${esc(e.d)}"></option>`).join("");
+      });
+    hist.innerHTML = suggestions.slice(0, 300).map((e) => `<option value="${esc(e.d)}"></option>`).join("");
+    suggestEl.innerHTML = suggestions.slice(0, 40)
+      .map((e) => `<button type="button" class="suggest-chip" data-d="${esc(e.d)}">${esc(e.d)}</button>`).join("");
     const good = all.filter((e) => e.k === "thien").length;
     const bad = all.filter((e) => e.k === "ac").length;
     const thanks = all.length - good - bad;
@@ -575,6 +620,19 @@ export const prerender = true; // GH Pages: build tĩnh
   });
 
   logFilter.addEventListener("input", render);
+
+  // Bấm 1 gợi ý: điền vào ô và ẩn khỏi danh sách ngay.
+  suggestEl.addEventListener("click", (ev) => {
+    const chip = (ev.target as HTMLElement).closest<HTMLElement>(".suggest-chip");
+    if (!chip) return;
+    descInput.value = chip.dataset.d!;
+    picked.add(norm(chip.dataset.d!));
+    render();
+    descInput.focus();
+  });
+
+  // Đổi ngày → gợi ý tính lại theo việc đã ghi trong ngày đó.
+  dateInput.addEventListener("change", () => render());
 
   render();
 
