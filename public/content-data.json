@@ -1772,6 +1772,40 @@
     "url": "/bai-viet/nha-ma-giua-cho"
   },
   {
+    "slug": "dot-den-tru-quy",
+    "title": "Đốt đèn trừ quỷ: trận đèn chín ngọn trong căn hộ Thuận Kiều",
+    "description": "Một ông cụ ở lầu 7 Thuận Kiều ra mua rượu rồi chết ở chân cầu thang, hồ sơ ghi tai nạn. Bác thầy pháp phải bày trận đèn chín ngọn ngay trong căn hộ, vì nhà tang lễ không cho làm, để đưa vong đi và chặn đường nó quay về.",
+    "cover": "/images/bai-viet-dot-den-tru-quy.svg",
+    "date": "2022-06-14",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Thuận Kiều",
+      "Trùng Tang",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/dot-den-tru-quy"
+  },
+  {
+    "slug": "huu-bat-tinh-tran-duyen-thay-phap",
+    "title": "Hữu bất tinh trận: cặp đèn chân mộ và người đàn bà bán tàu hũ",
+    "description": "Một thầy pháp đi xe đò về Quy Nhơn, ghé sạp tàu hũ và nhận ra cặp chân đèn cổ đang rao bán là đèn để trên mộ. Người đàn bà bán hàng kể chuyện chồng mất, một nạn kiếp, và những gò đất mọc quanh mộ mà một thầy cúng từng gọi là ung nhọt âm khí.",
+    "cover": "/images/bai-viet-huu-bat-tinh-tran-duyen-thay-phap.svg",
+    "date": "2022-06-10",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Phong Thủy",
+      "Mồ Mả",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/huu-bat-tinh-tran-duyen-thay-phap"
+  },
+  {
     "slug": "minh-hon-dam-cuoi-ma",
     "title": "Minh hôn: đám cưới ma và món nợ ba mươi năm",
     "description": "Người thầy pháp về Đà Nẵng tịnh dưỡng, nhận lời lên núi hái măng cùng một gia đình địa phương, rồi nhận ra ấn đường cả nhà đen kịt và sau vườn nhà họ có một ngôi mộ đôi không ai dám kể.",
@@ -1837,6 +1871,40 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/am-ma-nhap-xac-duyen-thay-phap"
+  },
+  {
+    "slug": "hon-tim-vat-chu-thuan-kieu",
+    "title": "Hồn tìm vật chủ ở chung cư Thuận Kiều: người đàn ông ngồi trước mặt cô",
+    "description": "Một tháng trời căn hộ tầng 11 chung cư Thuận Kiều có tiếng khóc ban đêm mà người ở không nhớ gì. Bác sĩ kết luận di chứng tuổi thơ, thầy pháp cũng nói không dính tâm linh — cho đến đêm cô Hồng ngủ lại và nghe chuông gió reo trong nhà khóa kín.",
+    "cover": "/images/bai-viet-hon-tim-vat-chu-thuan-kieu.svg",
+    "date": "2021-06-28",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư Thuận Kiều",
+      "Vật Chủ",
+      "Nhập Xác",
+      "Chuyện Ma Có Thật"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/hon-tim-vat-chu-thuan-kieu"
+  },
+  {
+    "slug": "song-cung-ma-chung-cu-tk",
+    "title": "Sống cùng ma trong chung cư Thuận Kiều: chiếc rương áo cũ và bốn cái chết",
+    "description": "Một thương gia măng khô giàu có dọn vào chung cư Thuận Kiều, hai tuần sau thì đập chén cãi vợ, đốt cả rương áo cũ dưới lề đường. Ba người con trai lần lượt chết, và cái chết thứ tư xảy ra ngay trong đám tang.",
+    "cover": "/images/bai-viet-song-cung-ma-chung-cu-tk.svg",
+    "date": "2021-06-23",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư Thuận Kiều",
+      "Oan Gia",
+      "Trùng Tang",
+      "Chuyện Ma Có Thật"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/song-cung-ma-chung-cu-tk"
   },
   {
     "slug": "xom-ma-quan-11",
@@ -1988,6 +2056,23 @@
     "url": "/bai-viet/quy-dua-duong-dan-loi-chung-cu-tk"
   },
   {
+    "slug": "quy-goi-moi-nhau-chung-cu-tk",
+    "title": "Quỷ gọi mồi nhậu: người bán khổ qua cà ớt và cái chung cư không người ở",
+    "description": "Thời mới lập nghiệp, Tân nhậu đêm ở quận 5 và quen cô Chè bán khổ qua cà ớt dồn chả cá. Một tối cô nhận cuộc gọi giao hàng vào chung cư TK — nơi đã đóng cửa, không còn người ở — và sáng hôm sau không ai còn thấy cô như cũ.",
+    "cover": "/images/bai-viet-quy-goi-moi-nhau-chung-cu-tk.svg",
+    "date": "2020-05-13",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Ma Quỷ",
+      "Kinh Dị",
+      "Sài Gòn"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-goi-moi-nhau-chung-cu-tk"
+  },
+  {
     "slug": "dam-cuoi-ma-chung-cu-tk",
     "title": "Chung cư TK: đám cưới ma",
     "description": "Một kỹ sư miền Tây được bạn thân lo toàn bộ chi phí để hoàn thiện bản thiết kế cuối cùng. Rồi anh đổi giờ giấc, bỏ việc, và chỉ còn những cuộc gọi không ai bắt máy — cùng một cô gái đứng dưới mưa trước chung cư TK.",
@@ -2035,6 +2120,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/chuoi-chuyen-kinh-di-chung-cu-tk"
+  },
+  {
+    "slug": "can-phong-so-2-doan-dien-gap-quy",
+    "title": "Căn phòng số 2 ở Huế: bàn thờ chỉ có một nắm tóc",
+    "description": "Năm 2017, Tân theo đoàn nghệ sĩ ra Huế và nhận phòng ở một khách sạn mà phòng số 2 không phải phòng: chỉ có bàn thờ đỏ đèn, không tượng, một nắm tóc. Hàng xóm kể về người phụ nữ áo đỏ đi lại ban đêm, còn dưới nền khách sạn là một ngôi mộ từ thời Minh.",
+    "cover": "/images/bai-viet-can-phong-so-2-doan-dien-gap-quy.svg",
+    "date": "2019-06-28",
+    "tags": [
+      "Tâm Linh",
+      "Khách Sạn Ma",
+      "Huế",
+      "Bùa Trấn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/can-phong-so-2-doan-dien-gap-quy"
   },
   {
     "slug": "gap-ma-tren-chuyen-bay-sang-malaysia",
