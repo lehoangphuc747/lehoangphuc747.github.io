@@ -1822,6 +1822,39 @@
     "url": "/bai-viet/minh-hon-dam-cuoi-ma"
   },
   {
+    "slug": "the-tho-ba-cau-vong",
+    "title": "Thẻ thổ bá và lễ cầu vong: chuyến đi về hướng đông của thầy pháp",
+    "description": "Sau khi tìm được nơi chôn của Đại Kỳ giới, thầy pháp đi về hướng đông tìm Tiểu Kỳ giới, học tục thủy táng và nhận một tấm thẻ gọi quỷ dưới địa phủ. Kể lại, kèm lời bàn tách nghi lễ dân gian khỏi giáo lý.",
+    "cover": null,
+    "date": "2022-06-04",
+    "tags": [
+      "Tâm Linh",
+      "Duyên Thầy Pháp",
+      "Nghi Lễ",
+      "Cầu Siêu"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/the-tho-ba-cau-vong"
+  },
+  {
+    "slug": "song-quoc-vong-hon",
+    "title": "Song quốc vong hồn: hai quốc gia cổ sau cánh cửa một nhà kho Pháp",
+    "description": "Rời Quy Nhơn, bác thầy pháp ra Huế, ngồi trên một con đò giữa sớm vạn đò và nghe người ngậm ngải tìm trầm ngân lại đúng câu chú mà cổ binh của bác vẫn đọc mỗi đêm. Câu chú dẫn cả đoàn về một nhà kho thời Pháp, nơi người ta dựng một lăng mộ giả.",
+    "cover": null,
+    "date": "2022-05-29",
+    "tags": [
+      "Tâm Linh",
+      "Duyên Thầy Pháp",
+      "Cổ Binh",
+      "Lâm Ấp",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/song-quoc-vong-hon"
+  },
+  {
     "slug": "ngu-loi-than-chu-duyen-thay-phap",
     "title": "Ngũ lôi thần chú và đạo binh dưới đầm Thị Nại",
     "description": "Tới Quy Nhơn, bác thầy pháp tìm một ngôi đình để tá túc và thấy trước cửa một thế trận vẽ vội bằng tay. Người thầy coi đình đã hai đêm không về, còn ngoài đầm có một xác chết trôi mang dấu lạ.",
@@ -1907,6 +1940,22 @@
     "url": "/bai-viet/song-cung-ma-chung-cu-tk"
   },
   {
+    "slug": "quy-nhap-chung-cu-tk",
+    "title": "Quỷ nhập ở chung cư TK: người ngồi nhậu đêm đó không phải Thống",
+    "description": "Nhóm bạn tuổi mới lớn nhậu ở chung cư TK, người anh lớn trong nhóm bỗng bệnh rồi có những hành vi không giải thích được. Một câu chuyện cũ trong chuỗi chung cư TK, kể lại và tách phần tín ngưỡng khỏi giáo lý.",
+    "cover": null,
+    "date": "2021-06-01",
+    "tags": [
+      "Tâm Linh",
+      "Chuyện Kinh Dị",
+      "Chung Cư TK",
+      "Nhập Xác"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-nhap-chung-cu-tk"
+  },
+  {
     "slug": "xom-ma-quan-11",
     "title": "Xóm ma quận 11 — bữa nhậu bên nghĩa địa đã bốc mộ",
     "description": "Một con hẻm người Hoa đỏ đèn lồng, bên kia đường là nghĩa địa vừa bốc hết mộ. Tân và nhóm bạn nhậu ở đó ba ngày, tới đêm thứ năm thì có những vị khách không mời ngồi vào mâm.",
@@ -1939,6 +1988,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/duyen-thay-phap-tap-660"
+  },
+  {
+    "slug": "can-phong-so-5-chung-cu-tk",
+    "title": "Căn phòng số 5 ở chung cư TK và người thầy pháp Đài Loan",
+    "description": "Giữa lúc cư dân chung cư TK trả nhà hàng loạt vì những cái chết không ai dám nói ra, một người Đài Loan nhận mình là thầy pháp và mua căn C5 trên lầu năm. Ông khắc bùa lên cửa, lập bàn thờ Tổ Sư, và cả tòa nhà im tiếng được một thời gian.",
+    "cover": null,
+    "date": "2020-07-26",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Thầy Pháp",
+      "Đài Loan",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/can-phong-so-5-chung-cu-tk"
   },
   {
     "slug": "vong-17-tuoi-chung-cu-tk",
