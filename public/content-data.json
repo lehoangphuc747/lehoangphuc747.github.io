@@ -1739,6 +1739,23 @@
     "url": "/bai-viet/re-nghiep-bao-tap-1009"
   },
   {
+    "slug": "ngoi-nha-tho-quy-duyen-thay-phap",
+    "title": "Ngôi nhà thờ quỷ và duyên thầy pháp",
+    "description": "Một con hẻm Sài Gòn nằm trong dự án mở đường, một ngôi chùa tại gia, và một vị sư nhất quyết không rời căn nhà ở mũi tàu. Sau khi ông mất, người công nhân đập nhà mất hai ngón tay trên gác mái, nơi có bàn thờ và một cái đầu quỷ bằng nhựa.",
+    "cover": "/images/bai-viet-ngoi-nha-tho-quy-duyen-thay-phap.svg",
+    "date": "2022-07-20",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Sài Gòn",
+      "Ngôi Nhà Hoang",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ngoi-nha-tho-quy-duyen-thay-phap"
+  },
+  {
     "slug": "nha-ma-giua-cho",
     "title": "Nhà ma giữa chợ: bốn người đàn ông chết ở cùng một chỗ",
     "description": "Một căn nhà chật nằm giữa chợ Sài Gòn, nơi tiệm game, quán ăn và siêu thị 24 giờ lần lượt thuê, và những người đàn ông lần lượt chết trong cùng một tư thế. Người kể lý giải bằng nhân duyên; bài viết tách phần nào là giáo lý, phần nào là mê tín.",
@@ -1822,6 +1839,22 @@
     "url": "/bai-viet/duyen-thay-phap-tap-660"
   },
   {
+    "slug": "vong-17-tuoi-chung-cu-tk",
+    "title": "Vong 17 tuổi ở chung cư TK: câu nói đùa và ba dấu tay trên cổ",
+    "description": "Một ca sĩ trẻ ngồi ăn khuya cạnh chung cư TK đem chuyện ma ra giễu, ba hôm sau người cậu làm thầy trục vong trong nhà đột tử, trên cổ cô hiện ba dấu tay phụ nữ. Kể lại và tách phần tín ngưỡng khỏi giáo lý.",
+    "cover": "/images/bai-viet-vong-17-tuoi-chung-cu-tk.svg",
+    "date": "2020-06-08",
+    "tags": [
+      "Tâm Linh",
+      "Chuyện Kinh Dị",
+      "Chung Cư TK",
+      "Khẩu Nghiệp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/vong-17-tuoi-chung-cu-tk"
+  },
+  {
     "slug": "chung-cu-tk-tien-kiep-kinh-hoang",
     "title": "Chung cư TK: con số 77 và mối duyên từ tiền kiếp",
     "description": "Một chàng trai 20 tuổi nhận việc trong chung cư TK, ngủ trưa ở văn phòng rồi mơ thấy một người bạn nhỏ gọi mình bằng cái tên không phải của mình. Càng đi theo giấc mơ, cậu càng về gần một tai nạn đã xảy ra bốn mươi năm trước.",
@@ -1855,6 +1888,23 @@
     "url": "/bai-viet/chung-cu-tk-chu-goi-hon"
   },
   {
+    "slug": "linh-hon-gac-cong-chung-cu-tk",
+    "title": "Chung cư TK: linh hồn gác cổng",
+    "description": "Mỗi sáng, hồ bơi của chung cư TK lại có một hai con bồ câu chết nổi lên, trong khi đêm về không ai thấy con chim nào bay tới. Một người bảo vệ già quyết định đứng trên tầng cao nhất để nhìn xuống.",
+    "cover": "/images/bai-viet-linh-hon-gac-cong-chung-cu-tk.svg",
+    "date": "2020-05-17",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Hồ Bơi",
+      "Người Bảo Vệ",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/linh-hon-gac-cong-chung-cu-tk"
+  },
+  {
     "slug": "chung-cu-tk-ma-thu",
     "title": "Con kỳ lân cẩm thạch ở chung cư TK",
     "description": "Một người giàu mua tượng kỳ lân bằng cẩm thạch ở chung cư TK rồi tự tìm thầy khai quang cho nhanh. Bài viết kể lại chuyện đó, và tách phần tín ngưỡng đồ đá khỏi giáo lý nhà Phật.",
@@ -1869,6 +1919,39 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/chung-cu-tk-ma-thu"
+  },
+  {
+    "slug": "quy-dua-duong-dan-loi-chung-cu-tk",
+    "title": "Chung cư TK: quỷ đưa đường dẫn lối",
+    "description": "Một phật tử giàu có bỗng đòi hủy bức tượng đã gần hoàn thành: toàn thân đen, mắt đỏ, lòng bàn tay và bàn chân cũng đỏ. Sư trụ trì hỏi bà thấy hình ảnh đó ở đâu — và câu trả lời nằm ở một căn hộ trong chung cư TK.",
+    "cover": "/images/bai-viet-quy-dua-duong-dan-loi-chung-cu-tk.svg",
+    "date": "2020-05-14",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Tượng Phật",
+      "Tu Tại Gia",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-dua-duong-dan-loi-chung-cu-tk"
+  },
+  {
+    "slug": "chuyen-kinh-di-ngoai-chung-cu-tk-p2",
+    "title": "Chuyện kinh dị bên ngoài chung cư TK (phần 2): người áo đen trong bãi giữ xe",
+    "description": "Gia đình một người bạn của Tân ở ngay sau chung cư TK, chỉ cách bãi giữ xe bảy mét. Người chồng gặp một bóng áo đen tóc dài trên ban công, rồi đến đứa con một tuổi bò sang bãi xe bên kia trong đêm.",
+    "cover": "/images/bai-viet-chuyen-kinh-di-ngoai-chung-cu-tk-p2.svg",
+    "date": "2020-05-03",
+    "tags": [
+      "Tâm Linh",
+      "Chuyện Kinh Dị",
+      "Chung Cư TK",
+      "Nhân Quả"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/chuyen-kinh-di-ngoai-chung-cu-tk-p2"
   },
   {
     "slug": "chuoi-chuyen-kinh-di-chung-cu-tk",
@@ -1903,6 +1986,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/gap-ma-tren-chuyen-bay-sang-malaysia"
+  },
+  {
+    "slug": "doan-phim-gap-ma-mieu-hoang-da-lat",
+    "title": "Đoàn phim gặp ma tại ngôi miếu hoang Đà Lạt",
+    "description": "Một đoàn quay phim lên Đà Lạt, đổi bối cảnh sang ngôi miếu hoang trên hơn 150 bậc đá. Máy quay chết, đèn tắt, và lời cảnh báo của người địa phương khiến cả ê-kíp phải làm một lễ cúng muộn.",
+    "cover": "/images/bai-viet-doan-phim-gap-ma-mieu-hoang-da-lat.svg",
+    "date": "2019-06-13",
+    "tags": [
+      "Tâm Linh",
+      "Đà Lạt",
+      "Miếu Hoang",
+      "Quay Phim",
+      "Kể Chuyện Ma"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/doan-phim-gap-ma-mieu-hoang-da-lat"
   },
   {
     "slug": "an-lac",
