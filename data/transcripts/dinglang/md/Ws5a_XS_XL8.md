@@ -1,0 +1,14 @@
+---
+id: "Ws5a_XS_XL8"
+title: "TẬP 121. THÁC QUỶ- CHUYỆN MA TRUNG QUỐC- NÚI HOHXIN"
+channel: "DINGLANG FOOD AND HORROR"
+url: "https://youtu.be/Ws5a_XS_XL8"
+upload_date: "20190701"
+duration: "18:33"
+duration_s: 1113
+views: 123632
+likes: 2500
+comments: 89
+lang: "en"
+---
+Hi guys! Welcome to Dinh Lang Food and Horror. In our horror story session today… I’m feeling much better now, because of the weather, haha So I am more energized and will be able to share more information with you later Some of you commented on the last episode, saying that it is similar to a very popular Chinese zombie story and that it is somewhat similar to a movie that you guys have seen Well Okay… Movies are based on real life. But my stories have very specific background information, and why certain things happen Those are the details that are missed out in movies They only discuss a certain myth, that’s all In addition, I also discussed some other topics that are related, regarding voodoo magic, talismans and rituals of Chinese people You know, besides from the “Phap Tang” ceremony which is the action of burying a coffin vertically, or “Tinh Dinh Y Nguyet”, that you guys already know about Before burying the coffin vertically into the ground, a Shaman has to know where there is a “Lai Long” What is a “Lai Long”?. A “Lai Long” is the path in which a Dragon vein will flow through A Dragon vein has already been there. So “Lai Long” and Dragon vein are two different things I will explain about these two things more, so that when we discuss further into this topic, you guys won’t get confused about them. People do not discuss this in movies I am the only one who will give you this kind of information Moreover, there are certain methods people use in building a grave that will bring good fortune Opposite to that, there are Shamans who want to put a revenge on certain people, that they built graves which create ill fortune For example, “Tho Huyet” or “Thach Huyet”. Have you ever heard of those? I think that some of you might have already heard of these words, and many of you haven’t There are many other terms related to the Chinese traditional burial ceremonies that are difficult to understand There are more than just “Phap Tang”, in which a coffin is buried upward It is just a method out of many more, that people made into a movie Besides from that, the Chinese people have many other methods That’s why there are many different types of bad spirits woken in different provinces throughout China And so, stories regarding these topics are being told in places where the Chinese people live, too So what is “Tho Huyet”? “Tho Huyet” is the place where they bury a coffin, but it has to be in a mountain hey have to choose a piece of land in the mountain, in which the soil has a deep red color And when they hold the soil up in their hands, it has to be soft, without any rocks mixed in nor hardness to it
