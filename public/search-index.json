@@ -1973,6 +1973,23 @@
     "url": "/bai-viet/xom-ma-quan-11"
   },
   {
+    "slug": "thien-linh-cai-truy-hon",
+    "title": "Thiên linh cái: năm cái chén quanh mộ tổ và lời giao kèo bằng tuổi thọ",
+    "description": "Một người đàn bà nghèo bỗng trúng số liên tiếp, quanh mộ tổ mọc ra năm cái chén, và vì sao thầy Ba Minh nhìn thấy thế trận ấy lại lắc đầu bỏ đi.",
+    "cover": null,
+    "date": "2021-03-10",
+    "tags": [
+      "Tâm Linh",
+      "Bùa Ngải",
+      "Miền Tây",
+      "Thiên Linh Cái",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/thien-linh-cai-truy-hon"
+  },
+  {
     "slug": "duyen-thay-phap-tap-660",
     "title": "Duyên thầy pháp: cặp cá trê trắng ở đầu làng và cậu bé được chọn",
     "description": "Miền Tây những năm còn khó khăn, một cậu bé sáu tuổi học lén được chữ, ở sát vách nhà ông thầy pháp Ba Minh. Một buổi chiều mưa giông, cha cậu vác về hai con cá trê trắng — và cả nhà phải học một bài học nhớ tới già.",
@@ -2007,6 +2024,23 @@
     "url": "/bai-viet/can-phong-so-5-chung-cu-tk"
   },
   {
+    "slug": "quy-vao-nha",
+    "title": "Quỷ vào nhà: tô bún mọc và cái miếu trên cây đa",
+    "description": "Một quán bún mọc ế khách, ba cây nhang cắm trước mặt mỗi tối, rồi cái miếu nhỏ trên cây đa bị văng trúng — và một người đàn ông tóc đỏ đòi cưới cô gái bán bún.",
+    "cover": null,
+    "date": "2020-07-14",
+    "tags": [
+      "Tâm Linh",
+      "Quỷ Nhập Nhà",
+      "Cây Đa",
+      "Miếu",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-vao-nha"
+  },
+  {
     "slug": "vong-17-tuoi-chung-cu-tk",
     "title": "Vong 17 tuổi ở chung cư TK: câu nói đùa và ba dấu tay trên cổ",
     "description": "Một ca sĩ trẻ ngồi ăn khuya cạnh chung cư TK đem chuyện ma ra giễu, ba hôm sau người cậu làm thầy trục vong trong nhà đột tử, trên cổ cô hiện ba dấu tay phụ nữ. Kể lại và tách phần tín ngưỡng khỏi giáo lý.",
@@ -2023,6 +2057,22 @@
     "url": "/bai-viet/vong-17-tuoi-chung-cu-tk"
   },
   {
+    "slug": "ma-bat-coc-chung-cu-tk",
+    "title": "Ma bắt cóc ở chung cư TK",
+    "description": "Một bé gái sinh đôi biến mất giữa bữa tân gia đông người ở chung cư TK, rồi được tìm thấy trong căn hộ khóa kín trên lầu sáu, nơi lớp bụi chỉ có dấu chân trẻ con.",
+    "cover": null,
+    "date": "2020-06-02",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Ma Bắt Cóc",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ma-bat-coc-chung-cu-tk"
+  },
+  {
     "slug": "khu-a-co-nguoi-chung-cu-tk",
     "title": "Chung cư TK: khu A có người",
     "description": "Ba lốc cùng một dự án, chỉ lốc C kín người ở. Lốc A về sau có đúng một cư dân: một người đàn bà Hồng Kông mua ba căn liền kề ở tầng 10, đêm đêm đốt giấy tiền ngoài hành lang.",
@@ -2037,6 +2087,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/khu-a-co-nguoi-chung-cu-tk"
+  },
+  {
+    "slug": "quy-nuoc-chung-cu-tk",
+    "title": "Quỷ nước ở hồ bơi chung cư TK và cái chết của người ca sĩ",
+    "description": "Một ca sĩ đang lên bị trượt chân xuống hồ bơi chung cư TK, cảm giác có bàn tay kéo xuống đáy, rồi đổi tính, đổi nghệ danh — và nhiều năm sau chết đuối ở một hồ nước bên Mỹ.",
+    "cover": null,
+    "date": "2020-05-21",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Quỷ Nước",
+      "Duyên Âm",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-nuoc-chung-cu-tk"
   },
   {
     "slug": "chung-cu-tk-tien-kiep-kinh-hoang",
@@ -2105,6 +2172,23 @@
     "url": "/bai-viet/chung-cu-tk-ma-thu"
   },
   {
+    "slug": "dam-cuoi-trang-chung-cu-tk",
+    "title": "Đám cưới trắng ở chung cư TK: những con số trong giấc mơ",
+    "description": "Một người chạy ba gác ngủ nhờ gần chung cư TK, được ai đó viết số vào lòng bàn tay trong mơ và trúng số hai lần — rồi được đề nghị trả ơn bằng một đám cưới.",
+    "cover": null,
+    "date": "2020-05-15",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Đám Cưới Ma",
+      "Cờ Bạc",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/dam-cuoi-trang-chung-cu-tk"
+  },
+  {
     "slug": "quy-dua-duong-dan-loi-chung-cu-tk",
     "title": "Chung cư TK: quỷ đưa đường dẫn lối",
     "description": "Một phật tử giàu có bỗng đòi hủy bức tượng đã gần hoàn thành: toàn thân đen, mắt đỏ, lòng bàn tay và bàn chân cũng đỏ. Sư trụ trì hỏi bà thấy hình ảnh đó ở đâu — và câu trả lời nằm ở một căn hộ trong chung cư TK.",
@@ -2137,6 +2221,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/quy-goi-moi-nhau-chung-cu-tk"
+  },
+  {
+    "slug": "buc-tranh-ghe-ron-chung-cu-tk",
+    "title": "Bức tranh ghê rợn ở chung cư TK",
+    "description": "Hai vợ chồng già bơm vá xe, bán thuốc lá dưới chân chung cư TK nuôi đứa cháu bệnh Down và bị cả xóm nói ngược đãi. Nhiều năm sau, một bức tranh gửi từ nước ngoài về cho thấy đứa bé đã nhìn thấy gì trong căn hộ lầu năm.",
+    "cover": null,
+    "date": "2020-05-07",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Bức Tranh",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/buc-tranh-ghe-ron-chung-cu-tk"
   },
   {
     "slug": "dam-cuoi-ma-chung-cu-tk",
