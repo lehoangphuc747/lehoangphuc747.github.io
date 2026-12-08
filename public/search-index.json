@@ -1772,6 +1772,23 @@
     "url": "/bai-viet/nha-ma-giua-cho"
   },
   {
+    "slug": "ma-dua-ve",
+    "title": "Ma đưa về: cây đa bên giếng và người đàn bà dẫn lối",
+    "description": "Một gia đình giáo viên về vùng kinh tế mới nhận căn nhà giữa đồng, sau lưng là gốc đa cổ, bên hông là cái giếng vừa đào. Đứa con hai tuổi bắt đầu nói chuyện một mình với người không ai thấy.",
+    "cover": null,
+    "date": "2022-07-02",
+    "tags": [
+      "Tâm Linh",
+      "Ma Quỷ",
+      "Cây Đa",
+      "Nhân Duyên",
+      "Kể Chuyện Ma"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ma-dua-ve"
+  },
+  {
     "slug": "dot-den-tru-quy",
     "title": "Đốt đèn trừ quỷ: trận đèn chín ngọn trong căn hộ Thuận Kiều",
     "description": "Một ông cụ ở lầu 7 Thuận Kiều ra mua rượu rồi chết ở chân cầu thang, hồ sơ ghi tai nạn. Bác thầy pháp phải bày trận đèn chín ngọn ngay trong căn hộ, vì nhà tang lễ không cho làm, để đưa vong đi và chặn đường nó quay về.",
@@ -1973,6 +1990,23 @@
     "url": "/bai-viet/xom-ma-quan-11"
   },
   {
+    "slug": "quy-chay",
+    "title": "Quỷ cháy: ngôi đình bốc lửa và loài ma sinh ra từ tro",
+    "description": "Một người bán giấy tiền vàng bạc xin chỗ mưu sinh trước ngôi đình làng và được dặn đúng một câu: đừng bán khuya. Vài tháng sau, ngôi đình cháy rụi và người giữ đình chết trong đó.",
+    "cover": null,
+    "date": "2021-03-16",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Quỷ Trái",
+      "Đình Miếu",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-chay"
+  },
+  {
     "slug": "thien-linh-cai-truy-hon",
     "title": "Thiên linh cái: năm cái chén quanh mộ tổ và lời giao kèo bằng tuổi thọ",
     "description": "Một người đàn bà nghèo bỗng trúng số liên tiếp, quanh mộ tổ mọc ra năm cái chén, và vì sao thầy Ba Minh nhìn thấy thế trận ấy lại lắc đầu bỏ đi.",
@@ -2073,6 +2107,39 @@
     "url": "/bai-viet/ma-bat-coc-chung-cu-tk"
   },
   {
+    "slug": "can-ho-tang-33-quy-u-hon",
+    "title": "Căn hộ tầng 33 và chiếc mặt nạ gỗ",
+    "description": "Một anh thợ bảo trì nhận sửa cửa sổ căn hộ trên tầng 33 chung cư TK, ít hôm sau chết vì tai nạn, mặt không còn nhận diện được. Hai người chủ căn hộ làm một lễ cúng dưới hồ bơi, và từ đó tầng 33 không còn im tiếng. Bài viết kể lại chuyện đó và tách phần tín ngưỡng khỏi giáo lý nhà Phật.",
+    "cover": null,
+    "date": "2020-06-01",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Phong Ấn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/can-ho-tang-33-quy-u-hon"
+  },
+  {
+    "slug": "quy-song-hon-chung-cu-tk",
+    "title": "Quỷ song hồn trong tấm khánh gỗ ở chung cư TK",
+    "description": "Một cô gái thuê nhà ở chung cư TK mang về tấm khánh gỗ cổ treo đầu giường. Đêm đầu tiên, có thứ gì nhỏ xuống mặt cô, và trên trần nhà có một người chỉ còn nửa thân, cười với cô.",
+    "cover": null,
+    "date": "2020-05-29",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Trừ Tà",
+      "Người Hoa",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-song-hon-chung-cu-tk"
+  },
+  {
     "slug": "khu-a-co-nguoi-chung-cu-tk",
     "title": "Chung cư TK: khu A có người",
     "description": "Ba lốc cùng một dự án, chỉ lốc C kín người ở. Lốc A về sau có đúng một cư dân: một người đàn bà Hồng Kông mua ba căn liền kề ở tầng 10, đêm đêm đốt giấy tiền ngoài hành lang.",
@@ -2120,6 +2187,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/chung-cu-tk-tien-kiep-kinh-hoang"
+  },
+  {
+    "slug": "che-khuya-chung-cu-tk",
+    "title": "Chè khuya ở chung cư TK",
+    "description": "Một người từng mua căn hộ ở chung cư TK viết thư kể vì sao ông bán nhà chỉ sau vài tháng: hàng xóm ồn ào, một người đàn bà nấu ăn cuối hành lang lúc nửa đêm, và những bịch chè xuất hiện trước cửa. Bài viết kể lại chuyện đó và tách phần tín ngưỡng khỏi giáo lý nhà Phật.",
+    "cover": null,
+    "date": "2020-05-19",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Ma Đêm",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/che-khuya-chung-cu-tk"
   },
   {
     "slug": "chung-cu-tk-chu-goi-hon",
@@ -2253,6 +2336,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/dam-cuoi-ma-chung-cu-tk"
+  },
+  {
+    "slug": "cau-quy-gap-quy-chung-cu-tk",
+    "title": "Cầu quỷ gặp quỷ: một lời nói ở chung cư TK",
+    "description": "Người chở ba gác nói giữa chợ rằng mình không sợ thứ ma không đầu. Đêm đó có người ngồi đối diện mời ông nhậu, và hỏi ông có muốn gặp thử không.",
+    "cover": null,
+    "date": "2020-05-05",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Ma Không Đầu",
+      "Lời Nói",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/cau-quy-gap-quy-chung-cu-tk"
   },
   {
     "slug": "chuyen-kinh-di-ngoai-chung-cu-tk-p2",
