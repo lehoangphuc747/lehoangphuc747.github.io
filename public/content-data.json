@@ -1857,6 +1857,40 @@
     "url": "/bai-viet/ma-dua-ve"
   },
   {
+    "slug": "thao-chay-luc-0h-tan-gap-ma",
+    "title": "Tháo chạy lúc 0 giờ — phòng 1502 và con chó mực dẫn đường",
+    "description": "Một chuyến xả stress đi Vũng Tàu gấp, một căn phòng được nâng hạng lên tầng 15, và cái đêm Tân phải trả phòng lúc 0 giờ rồi chạy về Sài Gòn theo con chó mực giữa ngã ba.",
+    "cover": "/images/bai-viet-thao-chay-luc-0h-tan-gap-ma.svg",
+    "date": "2022-06-28",
+    "tags": [
+      "Tâm Linh",
+      "Vũng Tàu",
+      "Khách Sạn",
+      "Phong Thủy",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/thao-chay-luc-0h-tan-gap-ma"
+  },
+  {
+    "slug": "goc-cay-quy",
+    "title": "Gốc cây quỷ ở đường Huyền Trân Công Chúa",
+    "description": "Một nữ nhà báo viết loạt bài về đêm của thành phố, rồi theo hai cô gái ra gốc cây ở cây số 9 để cúng máu cho người bạn đã chết. Vài tháng sau, cô mất ký ức mỗi đêm và mang thai mà không biết cha đứa bé là ai.",
+    "cover": "/images/bai-viet-goc-cay-quy.svg",
+    "date": "2022-06-25",
+    "tags": [
+      "Tâm Linh",
+      "Gốc Cây Quỷ",
+      "Nhà Báo",
+      "Huyền Trân Công Chúa",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/goc-cay-quy"
+  },
+  {
     "slug": "dot-den-tru-quy",
     "title": "Đốt đèn trừ quỷ: trận đèn chín ngọn trong căn hộ Thuận Kiều",
     "description": "Một ông cụ ở lầu 7 Thuận Kiều ra mua rượu rồi chết ở chân cầu thang, hồ sơ ghi tai nạn. Bác thầy pháp phải bày trận đèn chín ngọn ngay trong căn hộ, vì nhà tang lễ không cho làm, để đưa vong đi và chặn đường nó quay về.",
@@ -2160,6 +2194,40 @@
     "url": "/bai-viet/su-ra-di-cua-mot-thay-phap"
   },
   {
+    "slug": "tru-quy",
+    "title": "Trừ quỷ ở làng bên: sáu lon gạo và ba con mèo đen",
+    "description": "Một người đàn ông ở làng dưới chạy ngược dòng nước tìm thầy Ba Minh, kể vợ mình mang thai gần ngày sinh rồi mất, còn giấy chứng tử lại ghi trong bụng chị không có gì. Thầy pháp nhìn căn nhà rồi nói: có quỷ dữ.",
+    "cover": "/images/bai-viet-tru-quy.svg",
+    "date": "2021-02-27",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Trừ Quỷ",
+      "Duyên Thầy Pháp",
+      "Nhân Quả"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/tru-quy"
+  },
+  {
+    "slug": "tieng-khoc-trong-lu-mam",
+    "title": "Tiếng khóc trong lu mắm",
+    "description": "Một ghe buôn mắm người Cam ghé bến miền Tây, một câu vọng cổ vừa dứt thì gió nổi, và tiếng trẻ con khóc vọng ra từ những chiếc lu sành giữa lòng sông.",
+    "cover": "/images/bai-viet-tieng-khoc-trong-lu-mam.svg",
+    "date": "2021-02-26",
+    "tags": [
+      "Tâm Linh",
+      "Miền Tây",
+      "Bùa Ngải",
+      "Thầy Pháp",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/tieng-khoc-trong-lu-mam"
+  },
+  {
     "slug": "duyen-thay-phap-tap-660",
     "title": "Duyên thầy pháp: cặp cá trê trắng ở đầu làng và cậu bé được chọn",
     "description": "Miền Tây những năm còn khó khăn, một cậu bé sáu tuổi học lén được chữ, ở sát vách nhà ông thầy pháp Ba Minh. Một buổi chiều mưa giông, cha cậu vác về hai con cá trê trắng — và cả nhà phải học một bài học nhớ tới già.",
@@ -2226,6 +2294,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/quy-vao-nha"
+  },
+  {
+    "slug": "giai-bi-an-chung-cu-tk",
+    "title": "Giải bí ẩn chung cư TK",
+    "description": "Một chung cư cao cấp xây xong bỏ trống mấy chục năm, không ai buôn bán hay ở được. Tân lần theo long mạch dưới tòa nhà, so với cách Singapore giữ con rồng của mình, và chạm tới một cái mộ bị giấu từ đời Nguyên.",
+    "cover": "/images/bai-viet-giai-bi-an-chung-cu-tk.svg",
+    "date": "2020-06-24",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Phong Thủy",
+      "Long Mạch",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/giai-bi-an-chung-cu-tk"
   },
   {
     "slug": "vong-17-tuoi-chung-cu-tk",
@@ -2590,6 +2675,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/chuoi-chuyen-kinh-di-chung-cu-tk"
+  },
+  {
+    "slug": "huyet-mo-trong-khach-san-bo-hoang",
+    "title": "Huyệt mộ trong khách sạn bỏ hoang ở Genting",
+    "description": "Một khách sạn xây xong trăm phần trăm trên đỉnh Genting rồi bỏ hoang, không tập đoàn nào mua lại. Người ta kể chuyện ma, ít ai kể cái huyệt mộ nằm dưới nền hầm.",
+    "cover": "/images/bai-viet-huyet-mo-trong-khach-san-bo-hoang.svg",
+    "date": "2020-04-16",
+    "tags": [
+      "Tâm Linh",
+      "Malaysia",
+      "Genting",
+      "Phong Thủy",
+      "Huyệt Mộ"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/huyet-mo-trong-khach-san-bo-hoang"
   },
   {
     "slug": "can-phong-so-2-doan-dien-gap-quy",
