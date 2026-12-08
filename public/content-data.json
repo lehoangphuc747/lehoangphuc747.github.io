@@ -1788,6 +1788,40 @@
     "url": "/bai-viet/minh-hon-dam-cuoi-ma"
   },
   {
+    "slug": "ngu-loi-than-chu-duyen-thay-phap",
+    "title": "Ngũ lôi thần chú và đạo binh dưới đầm Thị Nại",
+    "description": "Tới Quy Nhơn, bác thầy pháp tìm một ngôi đình để tá túc và thấy trước cửa một thế trận vẽ vội bằng tay. Người thầy coi đình đã hai đêm không về, còn ngoài đầm có một xác chết trôi mang dấu lạ.",
+    "cover": "/images/bai-viet-ngu-loi-than-chu-duyen-thay-phap.svg",
+    "date": "2022-05-25",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Đầm Thị Nại",
+      "Cổ Binh",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ngu-loi-than-chu-duyen-thay-phap"
+  },
+  {
+    "slug": "ma-tinh-loan-the",
+    "title": "Ma tình loạn thế: hai vong nữ canh đồi và bà cụ đi mót khoai mì",
+    "description": "Trên đường về Quy Nhơn, bác thầy pháp đi nhờ xe chở xi măng và nghe người tài xế kể chuyện sợ đường rừng. Rồi một bãi tập kết vật liệu, một bà cụ đi mót khoai mì trở về với những vết cào, và một cái bóp canh gác thời Pháp nằm trên đồi.",
+    "cover": "/images/bai-viet-ma-tinh-loan-the.svg",
+    "date": "2022-05-21",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Cổ Binh",
+      "Tình Duyên",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ma-tinh-loan-the"
+  },
+  {
     "slug": "am-ma-nhap-xac-duyen-thay-phap",
     "title": "Âm ma nhập xác: đêm cầu siêu ở ngã tư và cú ngã của người thầy pháp",
     "description": "Sau khi thu phục cổ binh thần tướng, bác thầy pháp lên đường đưa cô về cố quốc và ghé một ngôi đình ở Phan Thiết. Ở đó có một ngã tư vừa mở đường, hai năm tai nạn liên miên, và một lời nhờ cúng vong mà bác không thể từ chối.",
@@ -1853,6 +1887,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/vong-17-tuoi-chung-cu-tk"
+  },
+  {
+    "slug": "khu-a-co-nguoi-chung-cu-tk",
+    "title": "Chung cư TK: khu A có người",
+    "description": "Ba lốc cùng một dự án, chỉ lốc C kín người ở. Lốc A về sau có đúng một cư dân: một người đàn bà Hồng Kông mua ba căn liền kề ở tầng 10, đêm đêm đốt giấy tiền ngoài hành lang.",
+    "cover": "/images/bai-viet-khu-a-co-nguoi-chung-cu-tk.svg",
+    "date": "2020-05-23",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Hồng Kông",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/khu-a-co-nguoi-chung-cu-tk"
   },
   {
     "slug": "chung-cu-tk-tien-kiep-kinh-hoang",
@@ -1936,6 +1986,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/quy-dua-duong-dan-loi-chung-cu-tk"
+  },
+  {
+    "slug": "dam-cuoi-ma-chung-cu-tk",
+    "title": "Chung cư TK: đám cưới ma",
+    "description": "Một kỹ sư miền Tây được bạn thân lo toàn bộ chi phí để hoàn thiện bản thiết kế cuối cùng. Rồi anh đổi giờ giấc, bỏ việc, và chỉ còn những cuộc gọi không ai bắt máy — cùng một cô gái đứng dưới mưa trước chung cư TK.",
+    "cover": "/images/bai-viet-dam-cuoi-ma-chung-cu-tk.svg",
+    "date": "2020-05-06",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Đám Cưới Ma",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/dam-cuoi-ma-chung-cu-tk"
   },
   {
     "slug": "chuyen-kinh-di-ngoai-chung-cu-tk-p2",
