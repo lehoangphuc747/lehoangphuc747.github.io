@@ -1790,6 +1790,22 @@
     "url": "/bai-viet/nghiep-choi-ngai-1940"
   },
   {
+    "slug": "malay-ngay-quay-lai-gia-dinh-thanh-quy",
+    "title": "Malay ngày quay lại: căn văn phòng có cả gia đình thành quỷ",
+    "description": "Sau gần ba năm không qua Malaysia, Tân trở lại Kuala Lumpur và thuê đúng căn phòng đối diện một văn phòng bỏ trống trong khu phố bích họa. Ba đêm ở đó, anh tự kiểm chứng những gì người bạn làm ăn kể.",
+    "cover": null,
+    "date": "2022-08-04",
+    "tags": [
+      "Tâm Linh",
+      "Malaysia",
+      "Duyên Âm",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/malay-ngay-quay-lai-gia-dinh-thanh-quy"
+  },
+  {
     "slug": "quy-xin-toc-duyen-thay-phap",
     "title": "Quỷ xin tóc: người chết trôi dưới long mạch và cái giá của một huyệt sai",
     "description": "Một gia đình lao động bên sông chôn ông cụ ở chỗ thầy cúng bảo là kết huyệt. Chưa hết tuần chung thất, người trong nhà bắt đầu mơ thấy một người con gái lở loét về xin da đầu và tóc.",
@@ -1839,6 +1855,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/ac-than-duyen-thay-phap"
+  },
+  {
+    "slug": "khi-am-duyen-thay-phap",
+    "title": "Khí âm và duyên thầy pháp",
+    "description": "Một cô gái đi mùa hè xanh về, đêm nào cũng ngồi bên cửa sổ hát một mình, rồi nói giọng khác trong bữa cơm. Thầy pháp tới nhà, đi qua bàn thờ, rồi dừng lại ở một đôi dép nhựa.",
+    "cover": null,
+    "date": "2022-07-11",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Sài Gòn",
+      "Nhập Xác",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/khi-am-duyen-thay-phap"
   },
   {
     "slug": "hon-ma-5-phung-duyen-thay-phap",
@@ -2296,6 +2329,22 @@
     "url": "/bai-viet/quy-am-doan-lo-to"
   },
   {
+    "slug": "lay-mau-cau-tai",
+    "title": "Lấy máu cầu tài: mâm cúng của thầy Ba Minh và lời cảnh báo bà Tư không nghe",
+    "description": "Một bà giúp việc miền Tây mê số đề thấy mâm cúng tổ của thầy pháp và tin rằng giàu sang đến từ pháp thuật. Bà tìm một thầy pháp người Hoa ở chợ huyện để học cách cầu tài bằng đồ tươi sống.",
+    "cover": null,
+    "date": "2021-03-11",
+    "tags": [
+      "Tâm Linh",
+      "Bùa Ngải",
+      "Cờ Bạc",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/lay-mau-cau-tai"
+  },
+  {
     "slug": "thien-linh-cai-truy-hon",
     "title": "Thiên linh cái: năm cái chén quanh mộ tổ và lời giao kèo bằng tuổi thọ",
     "description": "Một người đàn bà nghèo bỗng trúng số liên tiếp, quanh mộ tổ mọc ra năm cái chén, và vì sao thầy Ba Minh nhìn thấy thế trận ấy lại lắc đầu bỏ đi.",
@@ -2311,6 +2360,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/thien-linh-cai-truy-hon"
+  },
+  {
+    "slug": "ngu-ma-chieu-tai",
+    "title": "Ngũ ma chiêu tài",
+    "description": "Một cụ già gấp cào cào lá dừa ngoài chợ, một gia đình sáu anh em sa sút cùng lúc, và hai khu mộ đối diện nhau ở nghĩa địa. Thầy Ba Minh nhìn ra thứ nằm dưới năm ngôi mộ nhỏ.",
+    "cover": null,
+    "date": "2021-03-09",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Phong Thủy",
+      "Mộ Phần",
+      "Duyên Thầy Pháp"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ngu-ma-chieu-tai"
   },
   {
     "slug": "ta-linh-ngan-nam",
@@ -2516,6 +2582,22 @@
     "url": "/bai-viet/quy-vao-nha"
   },
   {
+    "slug": "chung-cu-727",
+    "title": "Chung cư 727",
+    "description": "Một nhà văn Nhật đi tìm cảm giác thật ở những nơi đồn là có ma, ghé chung cư 727 và bị mùi thuốc lá từ tuổi thơ dẫn lên các tầng trên. Trên đó có một khu chợ sáng đèn, một cô gái mù và một gói thuốc đã ngừng sản xuất.",
+    "cover": null,
+    "date": "2020-07-08",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư 727",
+      "Nhật Bản",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/chung-cu-727"
+  },
+  {
     "slug": "giai-bi-an-chung-cu-tk",
     "title": "Giải bí ẩn chung cư TK",
     "description": "Một chung cư cao cấp xây xong bỏ trống mấy chục năm, không ai buôn bán hay ở được. Tân lần theo long mạch dưới tòa nhà, so với cách Singapore giữ con rồng của mình, và chạm tới một cái mộ bị giấu từ đời Nguyên.",
@@ -2646,6 +2728,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/toc-ma-muon-hon-chung-cu-tk"
+  },
+  {
+    "slug": "quy-doi-sinh-con-chung-cu-tk",
+    "title": "Quỷ đòi sinh con ở chung cư TK",
+    "description": "Một cô dâu mới dọn vào căn hộ lầu năm chung cư TK, chỉ kịp dội sạch đống tro nhang còn sót trong toilet. Chó mực mang lên trấn ma chết trong đêm, rồi một người đàn bà mang bầu hiện về xin ký gửi đứa con.",
+    "cover": null,
+    "date": "2020-05-26",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Quỷ Đòi Sinh Con",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-doi-sinh-con-chung-cu-tk"
   },
   {
     "slug": "tranh-tho-quy-chung-cu-tk",
