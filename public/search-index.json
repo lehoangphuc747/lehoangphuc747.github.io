@@ -2328,6 +2328,23 @@
     "url": "/bai-viet/xom-ma-quan-11"
   },
   {
+    "slug": "nuoi-quy",
+    "title": "Nuôi Quỷ: Đứa Con Trong Gầm Giường",
+    "description": "Một cô gái bị cha đuổi khỏi nhà, nghe lời bạn nuôi một tượng con nuôi để làm ăn. Tiền tới thật, rồi cái giá cũng tới — và căn nhà ở Phú Nhuận tới giờ vẫn có người tới cúng.",
+    "cover": null,
+    "date": "2021-04-04",
+    "tags": [
+      "Tâm Linh",
+      "Kuman Thong",
+      "Phú Nhuận",
+      "Nhân Quả",
+      "Gia Đình"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/nuoi-quy"
+  },
+  {
     "slug": "hanh-lang-benh-vien",
     "title": "Hành lang bệnh viện",
     "description": "Một bệnh viện bỏ hoang từ thời Pháp thuộc, một đứa trẻ bị bắn trong giờ giới nghiêm, và một thầy pháp nhận lời đưa các linh hồn ra khỏi đó để xây trường học.",
@@ -2548,6 +2565,22 @@
     "url": "/bai-viet/ma-ganh-hat"
   },
   {
+    "slug": "ma-goc-xoai",
+    "title": "Ma gốc xoài",
+    "description": "Thầy Ba Minh dạy đệ tử bằng cổ tích, bằng 33 loài ma quỷ và bằng một đêm đầu tiên trong vườn xoài. Ở đó có con chó đen hai mắt đỏ, một mũi kiếm đồng tiền cổ và một cái cây đã được trấn từ sáng.",
+    "cover": null,
+    "date": "2021-02-24",
+    "tags": [
+      "Tâm Linh",
+      "Thầy Pháp",
+      "Miền Tây",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ma-goc-xoai"
+  },
+  {
     "slug": "duyen-thay-phap-tap-660",
     "title": "Duyên thầy pháp: cặp cá trê trắng ở đầu làng và cậu bé được chọn",
     "description": "Miền Tây những năm còn khó khăn, một cậu bé sáu tuổi học lén được chữ, ở sát vách nhà ông thầy pháp Ba Minh. Một buổi chiều mưa giông, cha cậu vác về hai con cá trê trắng — và cả nhà phải học một bài học nhớ tới già.",
@@ -2631,6 +2664,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/da-lat-oan-hon"
+  },
+  {
+    "slug": "quy-theo-chung-cu-tk",
+    "title": "Quỷ theo: hồn cô bạn nhỏ theo người đàn ông suốt ba mươi năm",
+    "description": "Một quán tiềm gà ác ven đường Hậu Giang, Quận 6, một đám tang bưng hòm đi chôn lúc nửa đêm, và một ông chú ngồi một mình với đĩa đậu phộng. Ba thứ đó ghép lại thành câu chuyện về món nợ tuổi lên sáu.",
+    "cover": null,
+    "date": "2020-09-29",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Quận 6",
+      "Duyên Âm",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-theo-chung-cu-tk"
   },
   {
     "slug": "ngai-nguoi-chung-cu-tk",
@@ -3259,6 +3309,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/huyet-mo-trong-khach-san-bo-hoang"
+  },
+  {
+    "slug": "yeu-ban-gai-cua-ma",
+    "title": "Yêu Bạn Gái Của Ma: Bàn Thờ Không Tên Ở Quận 5",
+    "description": "Cô gái làm tiệm pizza ở quận 5 nói mình có người yêu, nhưng sáu tháng không ai thấy mặt. Căn nhà cô thuê chỉ có một bàn thờ không hình, không tên — và người yêu đó chết đã hai năm.",
+    "cover": null,
+    "date": "2020-03-25",
+    "tags": [
+      "Tâm Linh",
+      "Duyên Âm",
+      "Quận 5",
+      "Ma Quỷ",
+      "Nhân Quả"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/yeu-ban-gai-cua-ma"
   },
   {
     "slug": "chuyen-xe-dem",
