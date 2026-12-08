@@ -2193,6 +2193,23 @@
     "url": "/bai-viet/quy-de-duyen-thay-phap"
   },
   {
+    "slug": "cau-chuyen-tang-15-chung-cu-tk",
+    "title": "Câu chuyện tầng 15 chung cư TK",
+    "description": "Căn hộ chật trên tầng 15 lốc C có một cái cũi trẻ con dựng giữa nhà, dù đứa con gái đã sáu, bảy tuổi. Rồi một hôm cô bé bị vỡ đầu và nói một câu khiến cả hành lang im lặng.",
+    "cover": "/images/bai-viet-cau-chuyen-tang-15-chung-cu-tk.svg",
+    "date": "2021-12-03",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Quỷ Nhi",
+      "Gia Đình",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/cau-chuyen-tang-15-chung-cu-tk"
+  },
+  {
     "slug": "nha-ma-5-tang",
     "title": "Nhà ma 5 tầng trên đường Lê Văn Sỹ",
     "description": "Một người đàn ông ở Canada kể lại mười năm anh giữ căn nhà năm tầng của dòng họ trên đường Lê Văn Sỹ: cho người Pháp thuê, ngủ dưới hầm xe, chờ ngày bán nhà để đi định cư. Khi khách dọn đi, căn nhà bắt đầu lên tiếng.",
@@ -2277,6 +2294,23 @@
     "url": "/bai-viet/quy-nhap-chung-cu-tk"
   },
   {
+    "slug": "xuong-may-oan-hon-quan-12",
+    "title": "Xưởng may oan hồn Quận 12",
+    "description": "Một xưởng in áo thun ở Quận 12 có giá thuê rẻ bất thường, và hai người chủ già không sợ thứ gì trong đó. Câu chuyện bắt đầu từ một nhánh hoa lan đen đặt trên bàn thờ.",
+    "cover": "/images/bai-viet-xuong-may-oan-hon-quan-12.svg",
+    "date": "2021-04-11",
+    "tags": [
+      "Tâm Linh",
+      "Quận 12",
+      "Xưởng May",
+      "Oan Hồn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/xuong-may-oan-hon-quan-12"
+  },
+  {
     "slug": "xom-ma-quan-11",
     "title": "Xóm ma quận 11 — bữa nhậu bên nghĩa địa đã bốc mộ",
     "description": "Một con hẻm người Hoa đỏ đèn lồng, bên kia đường là nghĩa địa vừa bốc hết mộ. Tân và nhóm bạn nhậu ở đó ba ngày, tới đêm thứ năm thì có những vị khách không mời ngồi vào mâm.",
@@ -2292,6 +2326,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/xom-ma-quan-11"
+  },
+  {
+    "slug": "hanh-lang-benh-vien",
+    "title": "Hành lang bệnh viện",
+    "description": "Một bệnh viện bỏ hoang từ thời Pháp thuộc, một đứa trẻ bị bắn trong giờ giới nghiêm, và một thầy pháp nhận lời đưa các linh hồn ra khỏi đó để xây trường học.",
+    "cover": "/images/bai-viet-hanh-lang-benh-vien.svg",
+    "date": "2021-03-24",
+    "tags": [
+      "Tâm Linh",
+      "Bệnh Viện Bỏ Hoang",
+      "Thầy Pháp",
+      "Phong Ấn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/hanh-lang-benh-vien"
   },
   {
     "slug": "ta-than-duoi-song-mien-tay",
@@ -2514,6 +2565,23 @@
     "url": "/bai-viet/duyen-thay-phap-tap-660"
   },
   {
+    "slug": "tran-banh-ma-am",
+    "title": "Trận banh ma ám",
+    "description": "Cuối thập niên 90, tụi nhỏ phường 3 đá banh ngoài bãi đất trống, gôn là hai đôi dép lào. Một trái banh lăn vào cái miếu hoang, và đêm đó có thằng nhỏ về nhà đá bể bàn thờ.",
+    "cover": "/images/bai-viet-tran-banh-ma-am.svg",
+    "date": "2021-02-19",
+    "tags": [
+      "Tâm Linh",
+      "Bóng Đá Đường Phố",
+      "Sài Gòn Xưa",
+      "Nhập Hồn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/tran-banh-ma-am"
+  },
+  {
     "slug": "tien-tri-goi-hon-chung-cu-tk",
     "title": "Tiên tri gọi hồn ở chung cư TK",
     "description": "Ông bán cà phê cóc ở quận 5 nói trước rằng chung cư TK sẽ bỏ hoang, chỉ khu thương mại sống sót. Năm cậu học trò kéo tới gây sự, rồi ba người trong nhóm quay lại gọi hồn bằng một điếu thuốc không nhãn.",
@@ -2696,6 +2764,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/nguoi-dien-quay-ve-chung-cu-tk"
+  },
+  {
+    "slug": "quy-tro-ve",
+    "title": "Quỷ Trở Về: căn hộ đèn mờ và món nợ hai mươi năm",
+    "description": "Một ông trùm gác kiếm hai mươi năm dọn vào chung cư TK ở ẩn, rồi nhận ra căn hộ kế bên được bài trí y như động nhà hàng trá hình ngày trước, và người đứng trong đó là cô gái anh từng hại chết.",
+    "cover": "/images/bai-viet-quy-tro-ve.svg",
+    "date": "2020-06-09",
+    "tags": [
+      "Tâm Linh",
+      "Chuyện Kinh Dị",
+      "Chung Cư TK",
+      "Nhân Quả"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/quy-tro-ve"
   },
   {
     "slug": "vong-17-tuoi-chung-cu-tk",
@@ -3243,6 +3327,22 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/doan-phim-gap-ma-mieu-hoang-da-lat"
+  },
+  {
+    "slug": "ma-vay-com-khach-san-nha-trang",
+    "title": "Ma Vầy Cơm: đoàn nghệ sĩ và khách sạn Nha Trang",
+    "description": "Một đoàn nghệ sĩ đi làm từ thiện ở Nha Trang, ăn sáng với hai ông bà bán bún riêu lúc bốn giờ, rồi thuê đúng khách sạn họ chỉ. Hôm sau cả đoàn bỏ tiền phòng, bỏ cả chuyến đi, về Sài Gòn trong đêm.",
+    "cover": "/images/bai-viet-ma-vay-com-khach-san-nha-trang.svg",
+    "date": "2019-06-12",
+    "tags": [
+      "Tâm Linh",
+      "Chuyện Kinh Dị",
+      "Du Lịch",
+      "Khách Sạn"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/ma-vay-com-khach-san-nha-trang"
   },
   {
     "slug": "an-lac",
