@@ -1840,6 +1840,22 @@
     "url": "/bai-viet/ngoi-nha-tho-quy-duyen-thay-phap"
   },
   {
+    "slug": "nguoi-dao-mo-hoang",
+    "title": "Người đào mộ hoang",
+    "description": "Một người đàn ông về hưu kể lại nghề bốc mộ hoang thời trai trẻ: loại cây đốt lên báo trắng đen, cách hóa trang để người chết yên, và cái giá phải trả sau này.",
+    "cover": "/images/bai-viet-nguoi-dao-mo-hoang.svg",
+    "date": "2022-07-17",
+    "tags": [
+      "Tâm Linh",
+      "Mộ Hoang",
+      "Tây Nguyên",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/nguoi-dao-mo-hoang"
+  },
+  {
     "slug": "ac-than-duyen-thay-phap",
     "title": "Ác thần và bốn mươi chín bát hương",
     "description": "Một gia đình miền Tây đập thông hai căn nhà ra bờ sông mà quên cúng, rồi mỗi đêm trong phòng cô con gái lại đầy bát hương lớn nhỏ. Người đầu tiên được mời tới giúp đã không trụ nổi một đêm.",
@@ -2311,6 +2327,23 @@
     "url": "/bai-viet/quy-chay"
   },
   {
+    "slug": "mong-ma-duyen-thay-phap",
+    "title": "Mộng ma và cái sọ trong vườn mía",
+    "description": "Một người học nghề thầy pháp kể lại sai lầm thời trẻ ở một đám tang tỉnh xa, và cách thầy Ba Minh phân biệt bóng đè với bệnh, mộng du với ma nhập.",
+    "cover": "/images/bai-viet-mong-ma-duyen-thay-phap.svg",
+    "date": "2021-03-13",
+    "tags": [
+      "Tâm Linh",
+      "Miền Tây",
+      "Trùng Tang",
+      "Mộng Ma",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/mong-ma-duyen-thay-phap"
+  },
+  {
     "slug": "quy-am-doan-lo-to",
     "title": "Quỷ ám đoàn lô tô: chiếc rương không ai được mở",
     "description": "Một đoàn tạp kỹ người Hoa dựng rạp bên bến sông miền Tây, ba ngày sau thì người dọn lều lô tô chết cứng trong tư thế đang ăn cơm. Thầy Ba Minh lần ra một chiếc rương mà cả đoàn giữ suốt ngàn năm mà không ai dám mở.",
@@ -2481,6 +2514,23 @@
     "url": "/bai-viet/duyen-thay-phap-tap-660"
   },
   {
+    "slug": "tien-tri-goi-hon-chung-cu-tk",
+    "title": "Tiên tri gọi hồn ở chung cư TK",
+    "description": "Ông bán cà phê cóc ở quận 5 nói trước rằng chung cư TK sẽ bỏ hoang, chỉ khu thương mại sống sót. Năm cậu học trò kéo tới gây sự, rồi ba người trong nhóm quay lại gọi hồn bằng một điếu thuốc không nhãn.",
+    "cover": "/images/bai-viet-tien-tri-goi-hon-chung-cu-tk.svg",
+    "date": "2021-01-30",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Sài Gòn",
+      "Quận 5",
+      "Kể Chuyện Ma"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/tien-tri-goi-hon-chung-cu-tk"
+  },
+  {
     "slug": "bo-lu-dong-cua-quy",
     "title": "Bộ Lư Đồng Của Quỷ: Hai Người Bạn Và Món Nợ Ở Mộ Hoang",
     "description": "Hai người bạn thuở nhỏ gặp lại nhau trên sông sau mấy chục năm, và chỉ một bộ lư đồng chôn ở mộ hoang là đủ để đổi mạng. Câu chuyện mở màn năm 2021 của Tân, do chính người trong cuộc gửi về.",
@@ -2496,6 +2546,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/bo-lu-dong-cua-quy"
+  },
+  {
+    "slug": "da-lat-oan-hon",
+    "title": "Đà Lạt oan hồn",
+    "description": "Một nhiếp ảnh trẻ theo đoàn quay MV lên Đà Lạt, ở khách sạn rẻ bất thường. Đêm đầu tiên, tiếng hát vọng xuống từ sân thượng và người đàn ông bên kia hành lang phải nhập viện.",
+    "cover": "/images/bai-viet-da-lat-oan-hon.svg",
+    "date": "2020-12-14",
+    "tags": [
+      "Tâm Linh",
+      "Đà Lạt",
+      "Khách Sạn",
+      "Quay Phim",
+      "Kể Chuyện Ma"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/da-lat-oan-hon"
   },
   {
     "slug": "ngai-nguoi-chung-cu-tk",
@@ -2995,6 +3062,22 @@
     "url": "/bai-viet/gap-ma-trong-chung-cu-tk"
   },
   {
+    "slug": "doi-giay-theu-hoa-chung-cu-tk",
+    "title": "Đôi giày thêu hoa ở chung cư TK",
+    "description": "Một bà cụ bán ve chai nhặt được đôi giày vải thêu hoa còn mới trong đống giấy vụn, rồi đêm ấy có người ngồi dưới chân giường. Phải nhờ một ông thầy người Hoa mới hỏi được cô ấy muốn gì.",
+    "cover": "/images/bai-viet-doi-giay-theu-hoa-chung-cu-tk.svg",
+    "date": "2020-05-09",
+    "tags": [
+      "Tâm Linh",
+      "Chung Cư TK",
+      "Sài Gòn",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/doi-giay-theu-hoa-chung-cu-tk"
+  },
+  {
     "slug": "buc-tranh-ghe-ron-chung-cu-tk",
     "title": "Bức tranh ghê rợn ở chung cư TK",
     "description": "Hai vợ chồng già bơm vá xe, bán thuốc lá dưới chân chung cư TK nuôi đứa cháu bệnh Down và bị cả xóm nói ngược đãi. Nhiều năm sau, một bức tranh gửi từ nước ngoài về cho thấy đứa bé đã nhìn thấy gì trong căn hộ lầu năm.",
@@ -3092,6 +3175,23 @@
     "author": "Dinglang Food and Horror",
     "type": "article",
     "url": "/bai-viet/huyet-mo-trong-khach-san-bo-hoang"
+  },
+  {
+    "slug": "chuyen-xe-dem",
+    "title": "Chuyến xe đêm và chiếc nón của người chết đuối",
+    "description": "Một bác tài chạy xe hợp đồng ở Nha Trang nhận cuốc khách Nga lúc nửa đêm, rồi trên đường về một mình nghe tiếng bolero trong gió và thấy người thứ sáu trong gương. Câu chuyện về chiếc nón mây không chịu rời khỏi xe.",
+    "cover": "/images/bai-viet-chuyen-xe-dem.svg",
+    "date": "2020-03-10",
+    "tags": [
+      "Tâm Linh",
+      "Nha Trang",
+      "Chết Đuối",
+      "Nhân Duyên",
+      "Kể Chuyện"
+    ],
+    "author": "Dinglang Food and Horror",
+    "type": "article",
+    "url": "/bai-viet/chuyen-xe-dem"
   },
   {
     "slug": "can-phong-so-2-doan-dien-gap-quy",
